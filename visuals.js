@@ -7,6 +7,13 @@ const brain=(x,y,w,a,b)=>`<use href="#a-brain" x="${x}" y="${y}" width="${w}" he
 const part=(c,i,s)=>`<g class="${c}" style="--i:${i}">${s}</g>`;
 
 const ICONS={
+walk:`<circle cx="27" cy="8" r="4"/><path d="M26 16l-5 13 8 5 2 10M21 29l-3 7-7 6M25 17l-10 4-3 7M27 18l5 7 7 1"/>`,
+pulse:`<path d="M4 26h9l5-14 9 26 6-18 3 6h8"/>`,
+bolt:`<path d="M28 4L10 27h12l-3 17 19-24H26z"/>`,
+nerve:`<circle cx="15" cy="15" r="7"/><path d="M20 20l12 12M10 9L6 4M9 18l-5 3M20 10l4-5M32 32l9-1M32 32l1 9M32 32l8 8"/>`,
+ribbon:`<path d="M15 43l16-26c3-5 0-12-7-12s-10 7-7 12l16 26"/>`,
+chat:`<path d="M7 9h34v24H22l-9 8v-8H7zM16 18h16M16 25h9"/>`,
+mail:`<rect x="5" y="11" width="38" height="27" rx="4"/><path d="M6 14l18 14 18-14"/>`,
 brain:brain(3,7,42,"#8a73c8","#fff"),
 care:heart(14,3,22,"#c583c4")+hand(3,28,42,"#5f489f"),
 coin:`<circle cx="24" cy="24" r="17"/><path d="M29.500 18c-2-3.500-10-3.500-10.500 1s10.500 4 10.500 8.500-9 4.500-11.500 1M24 12.500v23"/>`,
@@ -30,6 +37,7 @@ house:`<path d="M6 23L24 8l18 15M11 20v21h26V20M20 41V29h8v12"/>`,
 shield:`<path d="M24 5l16 6v11c0 11-7 17-16 21-9-4-16-10-16-21V11zM17 23l5 5 10-10"/>`,
 clock:`<circle cx="24" cy="24" r="18"/><path d="M24 13v11l8 5"/>`,
 office:`<rect x="10" y="6" width="28" height="36" rx="3"/><path d="M18 15h3M27 15h3M18 23h3M27 23h3M20 42v-9h8v9"/>`};
+const flat=n=>`<svg class="gl pi" viewBox="0 0 48 48" aria-hidden="true">${ICONS[n]}</svg>`;
 const ringed=n=>`<svg viewBox="0 0 96 96" aria-hidden="true"><circle class="disc" cx="48" cy="48" r="34"/><g class="ring"><circle cx="48" cy="48" r="43" pathLength="100" stroke-dasharray="80 20" transform="rotate(-72 48 48)"/>${heart(40.500,-2,15,"#c583c4")}</g><svg class="gl" x="26" y="26" width="44" height="44" viewBox="0 0 48 48">${ICONS[n]}</svg></svg>`;
 
 const rise=s=>`<g clip-path="url(#boxtop)">${s}</g>`;
@@ -64,7 +72,8 @@ print:["0 0 360 270",`<rect x="86" y="96" width="188" height="60" rx="14" fill="
 ask3:["0 0 360 270",`<path class="march" d="M62 66C150 40 120 150 180 136S230 220 288 200" fill="none" stroke="#8a73c8" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 13"/>`+[[62,66],[180,136]].map(([x,y],i)=>part("pop",i*3,`<circle cx="${x}" cy="${y}" r="36" fill="#fff"/><path class="tick" style="--i:${i*3+2}" pathLength="100" d="M${x-15} ${y+1}l11 12 20-24" fill="none" stroke="#5f489f" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>`)).join("")+part("pop",6,`<circle cx="288" cy="200" r="50" fill="#5f489f"/>`+part("beat",8,heart(258,171,60,"#e9c8ee")))],
 az:["0 0 360 270",[["A",22,"#fff","#5f489f",-6],["",128,"#5f489f","",0],["Z",234,"#283974","#e9c8ee",6]].map(([t,x,f,c,r],i)=>part("pop",i*2,`<g transform="rotate(${r} ${x+52} 135)"><rect x="${x}" y="73" width="104" height="124" rx="24" fill="${f}"/>${t?`<text x="${x+52}" y="162" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="600" font-size="78" fill="${c}">${t}</text>`:brain(x+12,102,80,"#dac6f0","#5f489f")}</g>`)).join("")],
 gather:["0 0 420 300",card(96,92,-24,"#dac6f0",0,"--x:-62px;--y:-70px;--r:-60deg")+card(262,92,24,"#e9c8ee",1,"--x:60px;--y:-62px;--r:70deg")+card(134,66,-12,"#f0d5f1",2,"--x:-80px;--y:96px;--r:50deg")+card(224,66,12,"#e3d5f5",3,"--x:84px;--y:86px;--r:-60deg")+card(179,56,0,"#283974",4,"--x:8px;--y:-34px;--r:36deg")+part("beat",9,heart(170,128,78,"#c583c4"))+hand(60,190,300,"#6a52ad")]};
-const scene=n=>`<svg class="scene" viewBox="${SCENES[n][0]}" aria-hidden="true">${SCENES[n][1]}</svg>`;
+let copy=0; /* each copy gets its own ids, so one picture can appear on several pages */
+const scene=n=>{const c=++copy;return`<svg class="scene" viewBox="${SCENES[n][0]}" aria-hidden="true">${SCENES[n][1].replace(/(id="|url\(#)(j[lr])/g,`$1$2${c}`)}</svg>`};
 
 /* ---------- motion ---------- */
 const root=document.documentElement,calm=matchMedia("(prefers-reduced-motion:reduce)");
@@ -74,7 +83,8 @@ function setMotion(on){root.classList.toggle("mo",on);const b=document.getElemen
 const eye=new IntersectionObserver(l=>l.forEach(({target:t,isIntersecting:s,intersectionRatio:q})=>{t.classList.toggle("on",s);if(s&&q>=.24&&!t.classList.contains("in")){t.classList.add("in");t.querySelectorAll("[data-count]").forEach(countUp)}}),{threshold:[0,.25]});
 function countUp(e){const n=+e.dataset.count;if(!root.classList.contains("mo"))return;const t0=performance.now();(function f(t){const k=Math.min(1,Math.max(0,(t-t0)/1300));e.textContent=Math.round(n*(1-(1-k)**3));if(k<1)requestAnimationFrame(f)})(t0)}
 function draw(el=document){
+  el.querySelectorAll("[data-flat]:empty").forEach(e=>e.innerHTML=flat(e.dataset.flat));
   el.querySelectorAll(".ic[data-ic]:empty").forEach(e=>{e.innerHTML=ringed(e.dataset.ic);eye.observe(e)});
   el.querySelectorAll("[data-scene]:empty").forEach(e=>{e.innerHTML=scene(e.dataset.scene);eye.observe(e.firstChild)});
-  el.querySelectorAll(".cond-grid,.doors,.tiles,.hearts").forEach(g=>[...g.children].forEach((c,i)=>{if(c.classList.contains("rise"))return;c.classList.add("rise");c.style.setProperty("--i",i%4);eye.observe(c)}));
+  el.querySelectorAll(".cond-grid,.doors,.tiles,.hearts,.joins").forEach(g=>[...g.children].forEach((c,i)=>{if(c.classList.contains("rise"))return;c.classList.add("rise");c.style.setProperty("--i",i%4);eye.observe(c)}));
 }

@@ -66,3 +66,7 @@ It is a matching tool, not generative AI. It compares the visitor's words with t
 - The movements are in the last part of `styles.css`.
 
 Animations stay still for visitors whose device asks for reduced motion. Anyone can stop them with "Pause animations" in the footer.
+
+## After changing a file
+
+In `index.html`, change the number after `?v=` (search for `?v=`) so visitors get the new version straight away.

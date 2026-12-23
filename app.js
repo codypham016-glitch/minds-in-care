@@ -197,8 +197,16 @@ $("#az-q").addEventListener("input",az);
 $("#az-g").addEventListener("click",e=>{const b=e.target.closest("[data-g]");if(!b)return;azG=b.dataset.g;az();$(`#az-g [data-g="${azG}"]`).focus()});
 az();
 $$("[data-groups]").forEach(e=>e.innerHTML=groupChips());
-$("#m-groups").innerHTML=Object.entries(GROUPS).map(([g,[n]])=>`<a href="#conditions-${g}">${n}</a>`).join("");
-$("#m-top").innerHTML=["alzheimers","parkinsons","cerebral-palsy","stroke","epilepsy","multiple-sclerosis","migraine","autism"].map(k=>`<a href="#${k}">${CONDITIONS[k].name}</a>`).join("");
+/* main menu: every section opens the same way. [link, icon, name, short note] */
+const GI={memory:"brain",movement:"walk",injury:"pulse",episodes:"bolt",immune:"shield",nerve:"nerve",child:"people",tumor:"ribbon"};
+const MENUS={
+cond:[Object.entries(GROUPS).map(([g,[n]])=>["conditions-"+g,GI[g],n]),"conditions","See every condition, A to Z"],
+hub:[[["caregivers","care","Caregiving","Daily help and time for yourself"],["financial","coin","Costs and benefits","Bills, rides, food and medicine"],["local","pin","Services near Houston","Local groups and programs"],["brain-health","bulb","Brain health","How the brain works"],["finder","list","Guided finder","Three questions, one short list"],["guides","book","Printable guides","Pages to take with you"],["find","lens","Search all resources","Filter every listing"],["assistant","chat","Ask the assistant","Quick answers from this site"]],"hub","Resource Hub overview"],
+init:[[["initiatives-caregiver","care","Caregiver packages","A thank-you for caregivers"],["initiatives-family","box","Family packages","Guides and supplies"],["initiatives-steps","truck","How a package travels","Four steps to a family"],["initiatives-status","clock","Where things stand","What is ready and what is next"]],"initiatives","All about our initiatives"],
+part:[[["partnerships-ways","link","Ways to collaborate","Four ways to take part"],["partnerships-join","office","Become a partner","Send a short form"],["partnerships-current","people","Our partners","Who we work with"],["contact","chat","Ask a question","Talk to us first"]],"partnerships","Partnerships overview"],
+give:[[["get-involved-ways","care","Ways to give","Time, supplies or knowledge"],["get-involved-volunteer","people","Volunteer","Help assemble packages"],["get-involved-give","bag","Donate or sponsor","Supplies and funding"],["suggest","list","Suggest a listing","Help the directory grow"]],"get-involved","Get involved overview"],
+about:[[["about-mission","award","Our mission","What we set out to do"],["about-why","bulb","Why we exist","The gap we are closing"],["about-leadership","people","Our leadership","Who runs Minds in Care"],["contact","mail","Contact","Send us a message"]],"about","About Minds in Care"]};
+Object.entries(MENUS).forEach(([k,[l,h,t]])=>{$("#m-"+k).innerHTML=`<ul>${l.map(([u,i,n,s])=>`<li><a href="#${u}">${flat(i)}<span><b>${n}</b>${s?`<small>${s}</small>`:""}</span></a></li>`).join("")}</ul><p><a href="#${h}">${t}</a></p>`});
 
 document.addEventListener("click",e=>{const a=e.target.closest("[data-collab]");if(a)$("#partner-collab").value=a.dataset.collab});
 document.addEventListener("click",e=>{const a=e.target.closest("[data-cond]");if(a){clear();$("#f-c").value=a.dataset.cond;run()}});
@@ -326,9 +334,10 @@ const terms=()=>{const q=$("#term-q").value.toLowerCase().trim(),a=TERMS.filter(
 $("#term-q").addEventListener("input",terms);terms();
 
 /* ---------- where to next ---------- */
+const NI={conditions:"brain",caregivers:"care",find:"lens",guides:"book",finder:"list",local:"pin",financial:"coin",initiatives:"box","get-involved":"people",partnerships:"link",about:"award",contact:"mail"};
 const NEXT={conditions:["caregivers","find","guides"],hub:["finder","conditions","local"],find:["finder","conditions","guides"],finder:["find","conditions","caregivers"],caregivers:["local","financial","guides"],financial:["local","caregivers","find"],local:["financial","caregivers","find"],"brain-health":["conditions","guides","find"],guides:["conditions","find","local"],guide:["guides","conditions","find"],suggest:["find","get-involved","contact"],initiatives:["get-involved","partnerships","about"],partnerships:["initiatives","get-involved","contact"],"get-involved":["initiatives","partnerships","about"],about:["initiatives","partnerships","contact"],contact:["find","get-involved","about"],condition:["caregivers","financial","local"],start:["caregivers","find","contact"]};
 const NAMEOF={conditions:["Conditions A to Z","Signs, daily life and who can help"],caregivers:["Caregiver resources","Practical steps and support for you"],find:["Search all resources","Filter by condition, place and type of help"],guides:["Printable guides","Take a sheet to your next appointment"],finder:["Guided finder","Three questions, then a short list"],local:["Services near Houston","Support close to home"],financial:["Financial assistance","Help with costs, food, rides and more"],initiatives:["Our initiatives","See the package programs"],"get-involved":["Get involved","Give time, supplies or knowledge"],partnerships:["Partnerships","Work with us as an organization"],about:["About us","Why Minds in Care exists"],contact:["Contact","Send us a message"]};
-function nextUp(p){const a=NEXT[p];$("#next").innerHTML=a?`<nav class="wrap" aria-label="Where to go next"><h2>Where to next?</h2><ul>${a.map(k=>`<li><a href="#${k}"><b>${NAMEOF[k][0]}</b> <span>${NAMEOF[k][1]}</span></a></li>`).join("")}</ul></nav>`:""}
+function nextUp(p){const a=NEXT[p];$("#next").innerHTML=a?`<nav class="wrap" aria-label="Where to go next"><h2>Where to next?</h2><ul>${a.map(k=>`<li><a href="#${k}">${flat(NI[k])}<b>${NAMEOF[k][0]}</b> <span>${NAMEOF[k][1]}</span></a></li>`).join("")}</ul></nav>`:""}
 
 /* ---------- assistant: matches questions to this site's own pages and listings.
    It runs in the visitor's browser. Nothing typed here is sent or saved. ---------- */
@@ -422,7 +431,7 @@ function route(){
   $$("[data-page]").forEach(s=>s.hidden=s.dataset.page!==page);
   const sec=$(`[data-page="${page}"]`),name=page==="condition"?CONDITIONS[ck].name:page==="guide"||page==="start"?$(`#${page} h1`).textContent:sec.dataset.title;
   document.title=page==="home"?"Minds in Care":`${name} | Minds in Care`;
-  const cur=page==="condition"||page==="start"?"conditions":HUBSET.includes(page)?"hub":page;
+  const cur=page==="condition"||page==="start"?"conditions":HUBSET.includes(page)?"hub":page==="contact"?"about":page;
   $$("#nav>a:not(.btn),#nav .drop>a").forEach(a=>a.getAttribute("href")==="#"+cur?a.setAttribute("aria-current",a.getAttribute("href")==="#"+page?"page":"true"):a.removeAttribute("aria-current"));
   closeDrops();$("#nav").classList.remove("open");$("#menu").setAttribute("aria-expanded","false");
   const t=anchor&&document.getElementById(anchor);if(t?.matches("details"))t.open=true;
@@ -438,7 +447,11 @@ $("#menu").addEventListener("click",()=>{const o=$("#nav").classList.toggle("ope
 document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.getAttribute("href")===location.hash)route()});
 addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#nav").classList.contains("open")){$("#menu").click();$("#menu").focus()}});
 const closeDrops=x=>$$(".drop.open").forEach(d=>{if(d!==x){d.classList.remove("open");d.querySelector("button").setAttribute("aria-expanded","false")}});
-$$(".drop>button").forEach(b=>b.addEventListener("click",()=>{const d=b.parentNode;closeDrops(d);b.setAttribute("aria-expanded",d.classList.toggle("open"))}));
+const openDrop=(d,o)=>{if(o)closeDrops(d);d.classList.toggle("open",o);d.querySelector("button").setAttribute("aria-expanded",o)};
+$$(".drop").forEach(d=>{let t,at=0;const wide=e=>e.pointerType==="mouse"&&innerWidth>=1280;
+  d.addEventListener("pointerenter",e=>{if(!wide(e))return;clearTimeout(t);if(!d.classList.contains("open"))t=setTimeout(()=>{at=Date.now();openDrop(d,true)},120)});
+  d.addEventListener("pointerleave",e=>{if(!wide(e))return;clearTimeout(t);t=setTimeout(()=>openDrop(d,false),250)});
+  d.querySelector("button").addEventListener("click",()=>{clearTimeout(t);if(Date.now()-at<600)return;openDrop(d,!d.classList.contains("open"))})});
 document.addEventListener("click",e=>{if(!e.target.closest(".drop"))closeDrops()});
 addEventListener("keydown",e=>{if(e.key!=="Escape")return;const d=$(".drop.open");if(d){d.querySelector("button").focus();closeDrops()}});
 document.addEventListener("click",e=>{if(e.target.closest("[data-focus-search]"))setTimeout(()=>$("#q").focus(),60)});
