@@ -268,3 +268,7 @@ footer{padding-bottom:96px}
 @media(max-width:900px){.row,.row.swap,.vmore{grid-template-columns:minmax(0,1fr)}.row.swap>.art{order:0}.row>.art{max-width:440px}.vmore{margin-top:24px}}
 @media(max-width:760px){.vm,.joins{grid-template-columns:minmax(0,1fr)}.vm>div{padding:0}.vm>div+div{border-left:0;border-top:2px solid var(--vio);padding:24px 0 0;margin-top:24px}.joins a{padding:20px 22px 26px}.joins .art{max-width:180px}}
 @media print{.head:before{display:none}}
+
+/* find page: search bar on top, filters fold away on small screens */
+.head.slim .search{margin-top:14px;max-width:760px}.fbox>summary{display:none}
+@media(max-width:900px){.dir{gap:20px}.fbox>summary{display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:0 20px;border:2px solid var(--navy);border-radius:999px;font:600 1.05rem var(--head);color:var(--navy);cursor:pointer;list-style:none}.fbox>summary::-webkit-details-marker{display:none}.fbox>summary:after{content:"";width:9px;height:9px;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:translateY(-2px) rotate(45deg)}.fbox[open]>summary:after{transform:translateY(2px) rotate(225deg)}.fbox[open] .filters{margin-top:12px}}

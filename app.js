@@ -92,11 +92,15 @@ function run(){
   if(f.c)list.sort((a,b)=>(b.r.c.includes(f.c)-a.r.c.includes(f.c))||(!a.r.c.includes("any")&&-1)||0);
   const n=list.length,q=$("#q").value,cs=findConds(q).slice(0,4),ps=findPages(q).slice(0,3);
   $("#pages").innerHTML=cs.length||ps.length?`<div class="hits"><h2>Pages on this site</h2><div class="chips">${cs.map(x=>`<a class="chip" href="#${x.k}">${x.c.name}</a>`).join("")}${ps.map(p=>`<a class="chip" href="#${p[1]}">${p[0]}</a>`).join("")}</div></div>`:"";
-  $("#count").textContent=!n?"No matches yet":!exact?`No exact matches. Here ${n===1?"is 1 close result":`are ${n} close results`}.`:`${n} ${n===1?"resource":"resources"}`;
+  $("#count").textContent=!n?"No matches yet":!exact?`No exact matches. Here ${n===1?"is 1 close result":`are ${n} close results`}.`:`${n} ${n===1?"resource":"resources"}${q.trim()?` for “${q.trim()}”`:""}`;
+  const on=Object.values(f).filter(Boolean).length+$("#f-s").checked;$("#f-n").textContent=on?`Filters (${on} on)`:"Filters";
   $("#results").innerHTML=n?listings(list.map(x=>x.r)):$("#f-s").checked&&!saved.size?`<p>You haven’t saved anything yet. Choose “Save” on a listing and it will appear here on this device.</p>`:`<p>Try fewer filters or a simpler word, such as “respite” or “food”. You can also dial 2-1-1 in Texas to speak with someone about local services.</p><p><button type="button" class="btn line" id="none-clear">Clear all filters</button></p>`;
 }
 const clear=()=>{$("#q").value="";$("#f-s").checked=false;for(const k in NAMES)$("#f-"+k).value="";run()};
 $("#filters").addEventListener("submit",e=>e.preventDefault());
+$("#q").addEventListener("input",run);
+$("#q-form").addEventListener("submit",e=>{e.preventDefault();run();if(innerWidth<=900)$("#q").blur();if($("#matches").getBoundingClientRect().top>innerHeight*.6||scrollY>200)$("#matches").scrollIntoView()});
+{const wide=matchMedia("(min-width:901px)"),fit=()=>$("#fbox").open=wide.matches;fit();wide.addEventListener("change",fit)}
 $("#filters").addEventListener("input",run);$("#filters").addEventListener("change",run);
 $("#f-clear").addEventListener("click",clear);
 $("#results").addEventListener("click",e=>{if(e.target.id==="none-clear")clear()});

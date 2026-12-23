@@ -11,7 +11,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fredoka:wght@500;600&display=swap">
-<link rel="stylesheet" href="styles.css?v=20261223">
+<link rel="stylesheet" href="styles.css?v=20261223b">
 </head>
 <body>
 <!-- artwork traced from the logo -->
@@ -19,7 +19,7 @@
 
 <a class="skip" href="#main" id="skip">Skip to main content</a>
 
-<div class="quickbar"><div class="wrap"><p><b>Help now</b> <a href="tel:911">911<span class="x">emergency</span></a> <a href="tel:988">988<span class="x">crisis support</span></a> <a href="tel:211">2-1-1<span class="x">Texas services</span></a></p></div></div>
+<div class="quickbar"><div class="wrap"><p><b>Help now</b> <a href="tel:911">9-1-1<span class="x">emergency</span></a> <a href="tel:988">9-8-8<span class="x">crisis support</span></a> <a href="tel:211">2-1-1<span class="x">Texas services</span></a></p></div></div>
 <header class="top">
   <div class="wrap bar">
     <a class="brand" href="#home"><img src="assets/logo.svg" alt="Minds in Care, home" width="104" height="84"></a>
@@ -214,19 +214,19 @@
 
 <!-- DIRECTORY -->
 <section data-page="find" data-title="Find resources" hidden>
-  <div class="head lavb slim"><div class="wrap"><h1>Find resources</h1></div></div>
+  <div class="head lavb slim"><div class="wrap"><h1>Find resources</h1>
+    <form class="search" id="q-form" role="search"><label for="q">Search conditions, services and support</label><div><input id="q" type="search" placeholder="Try “respite care near Houston”" autocomplete="off" enterkeyhint="search"><button class="btn">Search</button></div></form></div></div>
   <div class="band tight"><div class="wrap dir">
-    <form class="filters" id="filters" aria-label="Search and filter resources">
-      <div class="f wide"><label for="q">Search</label><input id="q" type="search" placeholder="Try “respite care near Houston”" autocomplete="off"></div>
+    <details class="fbox" id="fbox"><summary><span id="f-n">Filters</span></summary><form class="filters" id="filters" aria-label="Filter resources">
       <div class="f"><label for="f-c">Condition</label><select id="f-c"></select></div>
       <div class="f"><label for="f-t">Resource type</label><select id="f-t"></select></div>
       <div class="f"><label for="f-a">Audience</label><select id="f-a"></select></div>
       <div class="f"><label for="f-l">Location</label><select id="f-l"></select></div>
       <div class="f"><label for="f-h">Assistance type</label><select id="f-h"></select></div>
       <div class="f chk"><label for="f-s"><input id="f-s" type="checkbox"> Only my saved resources</label></div>
-      <button type="button" class="link" id="f-clear">Clear all filters</button>
-    </form>
-    <div><div id="pages"></div><p class="count" id="count" role="status"></p><div id="results"></div></div>
+      <button type="button" class="link" id="f-clear">Clear search and filters</button>
+    </form></details>
+    <div id="matches"><div id="pages"></div><p class="count" id="count" role="status"></p><div id="results"></div></div>
   </div></div>
 </section>
 
@@ -433,7 +433,7 @@
     <div><img src="assets/logo-light.svg" alt="Minds in Care" width="190" height="154" loading="lazy"><p>Educate. Support. Empower.</p></div>
     <nav aria-label="Resource Hub"><h2>Resource Hub</h2><a href="#find">Find resources</a><a href="#finder">Guided finder</a><a href="#conditions">Conditions</a><a href="#caregivers">Caregiver resources</a><a href="#financial">Financial assistance</a><a href="#local">Local services</a><a href="#guides">Printable guides</a></nav>
     <nav aria-label="Organization"><h2>Minds in Care</h2><a href="#about">About us</a><a href="#initiatives">Our initiatives</a><a href="#partnerships">Partnerships</a><a href="#get-involved">Get involved</a><a href="#contact">Contact</a><a href="#suggest">Suggest a listing</a><a href="#accessibility">Accessibility and privacy</a></nav>
-    <div class="urgent"><h2>Need help now?</h2><p><b>911</b> for a medical emergency</p><p><b>988</b> call or text for emotional crisis support</p><p><b>2-1-1</b> for local services in Texas</p><a class="btn line light small" href="#assistant">Ask the assistant</a></div>
+    <div class="urgent"><h2>Need help now?</h2><p><b>9-1-1</b> for a medical emergency</p><p><b>9-8-8</b> call or text for emotional crisis support</p><p><b>2-1-1</b> for local services in Texas</p><a class="btn line light small" href="#assistant">Ask the assistant</a></div>
   </div>
   <p class="wrap fine">Minds in Care shares educational information, not medical advice. Listings are independent resources and do not imply partnership or endorsement. <button type="button" class="link" id="motion">Pause animations</button></p>
 </footer>
@@ -445,13 +445,13 @@
 </section>
 <noscript><p class="callout">This site needs JavaScript to show its pages. For local help in Texas, dial 2-1-1. The Alzheimer’s Association helpline is 800-272-3900.</p></noscript>
 
-<script src="data/config.js?v=20261223"></script>
-<script src="data/resources.js?v=20261223"></script>
-<script src="data/conditions.js?v=20261223"></script>
-<script src="data/conditions-more.js?v=20261223"></script>
-<script src="assets/qrcode.js?v=20261223"></script>
-<script src="visuals.js?v=20261223"></script>
-<script src="app.js?v=20261223"></script>
+<script src="data/config.js?v=20261223b"></script>
+<script src="data/resources.js?v=20261223b"></script>
+<script src="data/conditions.js?v=20261223b"></script>
+<script src="data/conditions-more.js?v=20261223b"></script>
+<script src="assets/qrcode.js?v=20261223b"></script>
+<script src="visuals.js?v=20261223b"></script>
+<script src="app.js?v=20261223b"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
