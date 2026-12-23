@@ -1,10 +1,10 @@
 # Minds in Care website
 
-A plain website: no build step, no database, no accounts. Upload this whole folder to any static host
-(Netlify, Cloudflare Pages, GitHub Pages and similar) and `index.html` opens as the homepage.
+A plain website: no build step, no database, no accounts. It is hosted on GitHub Pages: every change saved to the
+`main` branch goes live within a few minutes. The same folder also works on any other static host.
 
-## Before launch
-Open `data/config.js` and fill in:
+## Settings
+Open `data/config.js` to change:
 
 | Setting | What it does |
 | --- | --- |
@@ -16,7 +16,7 @@ Open `data/config.js` and fill in:
 
 ## Connecting the forms
 1. Create an account at formspree.io with the inbox that should receive messages, and make one form there.
-2. Copy its address (it looks like `https://formspree.io/f/abcdwxyz`) into `formEndpoint` and upload the site again.
+2. Copy its address (it looks like `https://formspree.io/f/abcdwxyz`) into `formEndpoint`.
 3. On the live site, send one test through each form: Partnerships, Get Involved, Contact, and Suggest a listing.
    Each message includes a `form` line saying which one it came from.
 
@@ -25,6 +25,7 @@ Check Formspree's current monthly message limit for your plan. Forms send only f
 ## Where things are
 - `data/resources.js`: the directory. Copy an entry, change the text, give it a new `id`. The list at the top of the file explains each field. It appears in search, filters, the guided finder, and the financial and local pages automatically.
 - `data/conditions.js`: the first four condition pages and the four starter guides.
+- `print/partnership-overview.html`: source of the one-page partnership PDF in `assets/`. After editing it, print it to PDF again.
 - `index.html`: homepage, caregiver, initiatives, partnership, about and other page text.
 - `styles.css`: colors are at the top (`--navy`, `--deep`, `--vio`, `--lav`, `--pink`).
 - `app.js`: search, filters, finder, forms and page switching.
@@ -47,6 +48,10 @@ Copy a block in `data/conditions-more.js` and give it a new web name (such as `"
 - A new condition added there appears by itself in the A to Z, search, the assistant, the filters and the printable sheets.
 - To feature a condition in the Conditions menu, edit the `m-top` line in `app.js`.
 - The home page picker is the `PICK` list in `app.js`. The caregiver checklist is `TODO` and the brain tour is `TOUR`.
+
+## One page per condition for QR codes
+
+Every condition also has a starting page at `#start-` plus its web name, such as `#start-parkinsons`. It gathers the condition guide, caregiver help, local organizations, financial help and appointment questions. The QR code on each printed guide opens the matching page. It builds itself from the condition and listing data, so there is nothing extra to maintain.
 
 ## The assistant
 

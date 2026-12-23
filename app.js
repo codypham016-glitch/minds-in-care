@@ -27,7 +27,10 @@ const plain=h=>h.replace(/<[^>]+>/g,"");
 let saved=new Set(store.get("mic-saved",[]));
 const listing=r=>`<article class="res"><div><h3><a href="${esc(r.u)}" target="_blank" rel="noopener">${esc(r.n)}<span class="vh"> (opens in a new tab)</span></a></h3><p>${esc(r.d)}</p><p class="next"><b>Where to start:</b> ${esc(r.s)}</p></div>
 <dl class="facts">${[["Phone",r.p&&`<a href="${tel(r.p)}">${esc(r.p)}</a>`],["Area",esc(r.where)],["Eligibility",r.el&&esc(r.el)],["Cost",esc(r.cost)],["Applying",r.open&&esc(r.open)]].filter(x=>x[1]).map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
-<div class="ract"><button type="button" class="link" data-save="${r.id}" aria-pressed="${saved.has(r.id)}">${saved.has(r.id)?"Saved":"Save"}<span class="vh"> ${esc(r.n)}</span></button><button type="button" class="link" data-report="${r.id}">Report a problem<span class="vh"> with ${esc(r.n)}</span></button><small>Details checked ${esc(r.ck||CHECKED)}</small></div></article>`;
+<div class="ract"><button type="button" class="link" data-save="${r.id}" aria-pressed="${saved.has(r.id)}">${saved.has(r.id)?"Saved":"Save"}<span class="vh"> ${esc(r.n)}</span></button><button type="button" class="link" data-report="${r.id}">Report a problem<span class="vh"> with ${esc(r.n)}</span></button><small>Source: ${esc(orgOf(r))}. Last checked ${esc(r.ck||CHECKED)}.</small></div></article>`;
+/* the organization behind a listing, where its name does not already say so */
+const ORG={"haps.org":"Houston Area Parkinson Society","www.alz.org":"Alzheimer’s Association","eastersealshouston.org":"Easter Seals Greater Houston","www.thearcoftexas.org":"The Arc of Texas","www.houstonhealth.org":"Houston Health Department","www.h-gac.com":"Houston-Galveston Area Council","www.ridemetro.org":"METRO, Houston’s transit agency","www.fortbendcountytx.gov":"Fort Bend County","fortbendseniors.org":"Fort Bend Seniors","www.bcm.edu":"Baylor College of Medicine","med.uth.edu":"UTHealth Houston","www.211texas.org":"Texas Health and Human Services","apps.hhs.texas.gov":"Texas Health and Human Services","www.hhs.texas.gov":"Texas Health and Human Services","www.navigatelifetexas.org":"Texas Health and Human Services","www.shiphelp.org":"State Health Insurance Assistance Program","www.alzheimers.gov":"National Institute on Aging","www.parkinson.org":"Parkinson’s Foundation","www.ninds.nih.gov":"National Institute of Neurological Disorders and Stroke","www.nationalmssociety.org":"National Multiple Sclerosis Society","hdsa.org":"Huntington’s Disease Society of America","archrespite.org":"ARCH National Respite Network","www.aarp.org":"AARP","eldercare.acl.gov":"U.S. Administration for Community Living","www.usa.gov":"USA.gov, U.S. government","www.medicare.gov":"Medicare, U.S. government","medlineplus.gov":"National Library of Medicine","www.epilepsy.com":"Epilepsy Foundation","sleepeducation.org":"American Academy of Sleep Medicine","chadd.org":"CHADD"};
+const orgOf=r=>ORG[new URL(r.u).host]||r.n.split(":")[0];
 const listings=a=>a.map(listing).join("");
 $$("[data-list]").forEach(e=>e.innerHTML=listings(e.dataset.list.split(",").map(i=>byId[i])));
 $$("[data-note]").forEach(e=>e.outerHTML=NOTE);
@@ -137,7 +140,7 @@ function fullPage(k,c){
 <div class="band lilac" id="${k}-living"><div class="wrap"><h2>Living with the condition</h2>${pairs(c.living)}</div></div>
 <div class="band" id="${k}-care"><div class="wrap"><h2>Caregiver guidance</h2>${pairs(c.care)}<p class="after"><a href="#caregivers">More caregiver resources</a></p></div></div>
 <div class="band lilac" id="${k}-trusted"><div class="wrap"><h2>Trusted external resources</h2>${listings(c.res.map(i=>byId[i]))}</div></div>
-<div class="band pinkb" id="${k}-further"><div class="wrap split"><div><h2>Further assistance</h2><p>This page was written from information published by ${c.src.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n}<span class="vh"> (opens in a new tab)</span></a>`).join(", ")}. Details checked ${CHECKED}.</p></div><ul class="lines"><li><a href="#financial">Financial assistance and practical support</a></li><li><a href="#local">Local organizations and healthcare services</a></li><li><a href="#find" data-cond="${c.key}">All listings for ${low(c.name)}</a></li><li><a href="#${guideFor[k]||"sheet-"+k}">Printable guide</a></li></ul></div></div>`;
+<div class="band pinkb" id="${k}-further"><div class="wrap split"><div><h2>Further assistance</h2><p>This page was written from information published by ${c.src.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n}<span class="vh"> (opens in a new tab)</span></a>`).join(", ")}. Details checked ${CHECKED}.</p></div><ul class="lines"><li><a href="#start-${k}">Everything for ${low(c.name)} on one page</a></li><li><a href="#financial">Financial assistance and practical support</a></li><li><a href="#local">Local organizations and healthcare services</a></li><li><a href="#find" data-cond="${c.key}">All listings for ${low(c.name)}</a></li><li><a href="#${guideFor[k]||"sheet-"+k}">Printable guide</a></li></ul></div></div>`;
 }
 /* Newer pages come in three shapes: "action" leads with emergency steps, "answers" is question and
    answer with a help box beside it, "family" has tabs for each stage of life. */
@@ -149,7 +152,7 @@ document.addEventListener("keydown",e=>{const b=e.target.closest?.("[role=tab]")
 const ul=a=>`<ul class="dots">${a.map(s=>`<li>${s}</li>`).join("")}</ul>`,ps=a=>a.map(p=>`<p>${p}</p>`).join("");
 const NOTONE="<p>Having one of these does not mean someone has this condition. A health professional can look for the cause.</p>";
 const fold=(q,a,open)=>`<details class="qa" ${open?"open":""}><summary><h3>${q}</h3></summary><div>${a}</div></details>`;
-const actBox=c=>{const a=c.act;return`<div class="band act"><div class="wrap"><h2>${a.title}</h2>${a.kind==="letters"?`<ol class="letters">${a.items.map(([l,t,d])=>`<li><i aria-hidden="true">${l}</i><b>${t}</b><span>${d}</span></li>`).join("")}</ol>`:a.kind==="steps"?`<ol class="nums">${a.items.map(x=>`<li>${x[0]}</li>`).join("")}</ol>`:`<ul class="alerts">${a.items.map(x=>`<li>${x[0]}</li>`).join("")}</ul>`}<p class="actnote"><b>${a.note}</b></p></div></div>`};
+const actBox=c=>{const a=c.act;return`<div class="band act"><div class="wrap"><h2>${a.title}</h2>${a.kind==="letters"?`<ol class="letters">${a.items.map(([l,t,d])=>`<li><i aria-hidden="true">${l}</i> <b>${t}</b> <span>${d}</span></li>`).join("")}</ol>`:a.kind==="steps"?`<ol class="nums">${a.items.map(x=>`<li>${x[0]}</li>`).join("")}</ol>`:`<ul class="alerts">${a.items.map(x=>`<li>${x[0]}</li>`).join("")}</ul>`}<p class="actnote"><b>${a.note}</b></p></div></div>`};
 function askBox(k,c){return`<div class="askbox"><h2>Questions to ask the doctor</h2><ol>${c.ask.map(q=>`<li>${q}</li>`).join("")}</ol><p><a class="btn line" href="#sheet-${k}">Print a take-along sheet</a></p></div>`}
 function helpBox(c){const r=byId[c.res[0]];return`<aside class="helpbox"><h2>Talk to someone who knows</h2><p><b>${r.n}</b></p><p>${r.d}</p>${r.p?`<p class="tel"><a href="${tel(r.p)}">${r.p}</a></p>`:""}<p><a class="btn pink" href="${esc(r.u)}" target="_blank" rel="noopener">Visit website<span class="vh"> (opens in a new tab)</span></a></p></aside>`}
 function condition(k){const c=CONDITIONS[k];if(!c.lay)return fullPage(k,c);
@@ -166,7 +169,7 @@ function condition(k){const c=CONDITIONS[k];if(!c.lay)return fullPage(k,c);
     living=`<h2>Support at every age</h2>${tabs(k+"-age",c.stages.map(([t,d])=>[t,`<p class="big">${d}</p>`]),"Stage of life")}<h3 class="gap">Day to day</h3>${pairs(c.living)}`;
   }else{
     understand=`<div class="split even"><div><h2>Understanding ${n}</h2>${ps(c.what)}${c.cause?`<h3>${cause}</h3><p>${c.cause}</p>`:""}</div><div><h3>${signs}</h3>${ul(c.signs)}${NOTONE}</div></div>${types?`<div class="gap">${types}</div>`:""}`;
-    living=`<h2>Daily life and recovery</h2><ol class="steps three">${c.living.map(([t,d])=>`<li><b>${t}</b>${d}</li>`).join("")}</ol>`;
+    living=`<h2>Daily life and recovery</h2><ol class="steps three">${c.living.map(([t,d])=>`<li><b>${t}</b> ${d}</li>`).join("")}</ol>`;
   }
   $("#condition").innerHTML=`<div class="head ${HUE[h][1]}"><div class="wrap withart"><div><p class="crumb"><a href="#conditions">Conditions</a> / <a href="#conditions-${c.g}">${GROUPS[c.g][0]}</a></p><h1>${c.name}</h1><p class="lead">${c.lead}</p></div>${ART[h]}</div></div>
 ${c.act?actBox(c):""}
@@ -175,7 +178,7 @@ ${c.act?actBox(c):""}
 <div class="band lilac" id="${k}-living"><div class="wrap">${living}</div></div>
 <div class="band" id="${k}-care"><div class="wrap split even"><div><h2>For caregivers and family</h2><dl class="stack">${c.care.map(([t,d])=>`<div><dt>${t}</dt><dd>${d}</dd></div>`).join("")}</dl><p class="after"><a href="#caregivers">More caregiver resources</a></p></div>${askBox(k,c)}</div></div>
 <div class="band lilac" id="${k}-trusted"><div class="wrap"><h2>Who can help</h2>${listings(c.res.map(i=>byId[i]))}</div></div>
-<div class="band pinkb" id="${k}-further"><div class="wrap split"><div><h2>Further assistance</h2><p>This page was written from information published by ${srcOf(c).map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n}<span class="vh"> (opens in a new tab)</span></a>`).join(", ")}. Written December 2026.</p></div><ul class="lines"><li><a href="#financial">Financial assistance and practical support</a></li><li><a href="#local">Local organizations and healthcare services</a></li><li><a href="#find" data-cond="${c.key}">All listings for ${n}</a></li></ul></div>
+<div class="band pinkb" id="${k}-further"><div class="wrap split"><div><h2>Further assistance</h2><p>This page was written from information published by ${srcOf(c).map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n}<span class="vh"> (opens in a new tab)</span></a>`).join(", ")}. Written December 2026.</p></div><ul class="lines"><li><a href="#start-${k}">Everything for ${low(c.name)} on one page</a></li><li><a href="#financial">Financial assistance and practical support</a></li><li><a href="#local">Local organizations and healthcare services</a></li><li><a href="#find" data-cond="${c.key}">All listings for ${n}</a></li></ul></div>
 ${sib.length?`<div class="wrap sib"><h3>Related conditions</h3><div class="chips">${sib.slice(0,7).map(([x,y])=>`<a class="chip" href="#${x}">${y.name}</a>`).join("")}</div></div>`:""}</div>`;
 }
 
@@ -188,7 +191,7 @@ function az(){const q=$("#az-q").value.trim();
   const a=AZ.filter(([k,c])=>(!azG||c.g===azG)&&(!q||f.includes(k)||part&&(" "+norm(c.name+" "+c.aka)).includes(" "+part)));
   $("#az-n").textContent=a.length?`${a.length} ${a.length===1?"condition":"conditions"}${azG?" in "+GROUPS[azG][0].toLowerCase():""}`:"No match yet. Try a symptom or a shorter word.";
   const by={};a.forEach(x=>(by[x[1].name[0]]??=[]).push(x));
-  $("#az").innerHTML=Object.entries(by).map(([l,x])=>`<section><h2>${l}</h2><ul>${x.map(([k,c])=>`<li><a href="#${k}"><b>${c.name}</b><span>${GROUPS[c.g][0]}</span></a></li>`).join("")}</ul></section>`).join("")}
+  $("#az").innerHTML=Object.entries(by).map(([l,x])=>`<section><h2>${l}</h2><ul>${x.map(([k,c])=>`<li><a href="#${k}"><b>${c.name}</b> <span>${GROUPS[c.g][0]}</span></a></li>`).join("")}</ul></section>`).join("")}
 function azSet(g){azG=g;$("#az-q").value="";az()}
 $("#az-q").addEventListener("input",az);
 $("#az-g").addEventListener("click",e=>{const b=e.target.closest("[data-g]");if(!b)return;azG=b.dataset.g;az();$(`#az-g [data-g="${azG}"]`).focus()});
@@ -197,12 +200,13 @@ $$("[data-groups]").forEach(e=>e.innerHTML=groupChips());
 $("#m-groups").innerHTML=Object.entries(GROUPS).map(([g,[n]])=>`<a href="#conditions-${g}">${n}</a>`).join("");
 $("#m-top").innerHTML=["alzheimers","parkinsons","cerebral-palsy","stroke","epilepsy","multiple-sclerosis","migraine","autism"].map(k=>`<a href="#${k}">${CONDITIONS[k].name}</a>`).join("");
 
+document.addEventListener("click",e=>{const a=e.target.closest("[data-collab]");if(a)$("#partner-collab").value=a.dataset.collab});
 document.addEventListener("click",e=>{const a=e.target.closest("[data-cond]");if(a){clear();$("#f-c").value=a.dataset.cond;run()}});
 
 /* ---------- financial & local ---------- */
 const FIN={grants:"Financial assistance and grants",medical:"Medical and prescription costs",transport:"Transportation assistance",food:"Food and basic necessities",respite:"Respite care funding",disability:"Disability-related assistance",home:"Home accessibility and modifications",benefits:"Insurance and benefits navigation"};
 const FN={grants:"Direct help with bills",medical:"Medicines, copays and treatment",transport:"Rides to appointments",food:"Groceries and meals",respite:"A paid or free break",disability:"Services and equipment",home:"Ramps, repairs and safety",benefits:"Medicare, Medicaid and more"};
-$("#fin-jump").innerHTML=Object.entries(FIN).map(([k,n])=>`<a href="#financial-${k}"><b>${n}</b><span>${FN[k]}</span></a>`).join("");
+$("#fin-jump").innerHTML=Object.entries(FIN).map(([k,n])=>`<a href="#financial-${k}"><b>${n}</b> <span>${FN[k]}</span></a>`).join("");
 $("#fin").innerHTML=Object.entries(FIN).map(([k,n])=>{const a=RESOURCES.filter(r=>r.fin?.includes(k));return`<details class="fold" id="financial-${k}"><summary><h2>${n}</h2><span>${a.length} ${a.length===1?"program":"programs"}</span></summary>${listings(a)}</details>`}).join("");
 const LOC={caregiver:"Caregiver organizations",groups:"Support groups",respite:"Respite services",health:"Healthcare facilities",disability:"Disability services",transport:"Transportation",food:"Food assistance",community:"Community assistance"};
 function local(){const v=$("#place").value,pl=v==="sl"?"fb":v;
@@ -211,7 +215,7 @@ function local(){const v=$("#place").value,pl=v==="sl"?"fb":v;
 $("#place").addEventListener("change",local);local();
 
 /* ---------- guides ---------- */
-$("#guide-list").innerHTML=Object.entries(GUIDES).map(([k,g])=>`<li><a href="#${k}"><b>${g.title}</b><span>${g.for}</span></a></li>`).join("");
+$("#guide-list").innerHTML=Object.entries(GUIDES).map(([k,g])=>`<li><a href="#${k}"><b>${g.title}</b> <span>${g.for}</span></a></li>`).join("");
 const siteUrl=CONFIG.siteUrl||(!framed&&/^https?:/.test(location.protocol)?location.href.split("#")[0]:"");
 function sheet(k){const c=CONDITIONS[k];return{title:`${c.name}: take-along sheet`,for:"Appointments, school meetings and family conversations",intro:plain(c.lead),
   steps:["Write down each change you notice, when it started and how often it happens.","Bring a list of all medicines, including vitamins.","Choose your three most important questions and ask those first.","Before you leave, ask who to call if something changes.","Contact one organization on this sheet this week."],
@@ -220,8 +224,9 @@ $("#sheet-c").innerHTML=`<option value="">Choose a condition</option>`+AZ.map(([
 $("#sheet-form").addEventListener("submit",e=>{e.preventDefault();const v=$("#sheet-c").value;v?location.hash=v:$("#sheet-c").focus()});
 function guide(k,g=GUIDES[k]){
   const org=i=>{const r=byId[i];return`<div class="gorg"><b>${esc(r.n)}</b>${r.p?`, ${esc(r.p)}`:""}<br>${esc(r.d)}<br>${esc(r.u.replace(/^https:\/\/(www\.)?/,"").replace(/\/$/,""))}</div>`};
-  let qr=`<p><b>Find more in the Resource Hub.</b> Search and filter every listing on the Minds in Care website.</p>`;
-  if(siteUrl){const q=qrcode(0,"M");q.addData(siteUrl.replace(/#.*$/,"")+"#hub");q.make();qr=q.createSvgTag({cellSize:4,margin:8,scalable:true})+`<p><b>Scan to open the Resource Hub.</b><br>${esc(siteUrl)}</p>`}
+  const ck=k.startsWith("sheet-")?k.slice(6):{"guide-dementia":"dementia","guide-parkinsons":"parkinsons","guide-cerebral-palsy":"cerebral-palsy"}[k],to=ck?"start-"+ck:"financial",what=ck?`everything on ${low(CONDITIONS[ck].name)} in one place`:"help with costs, food, rides and more";
+  let qr=`<p><b>Find ${what}</b> on the Minds in Care website.</p>`;
+  if(siteUrl){const q=qrcode(0,"M");const at=siteUrl.replace(/#.*$/,"")+"#"+to;q.addData(at);q.make();qr=q.createSvgTag({cellSize:4,margin:8,scalable:true})+`<p><b>Scan for ${what}.</b><br>${esc(at)}</p>`}
   $("#guide").innerHTML=`<div class="guide"><p class="crumb noprint"><a href="#guides">All printable guides</a></p><p class="noprint">${framed?"Printing is available when this page is open on the live website.":`<button type="button" class="btn" id="print">Print or save as PDF</button>`}</p>
 <div class="gtop"><div><h1>${g.title}</h1><p>For: ${g.for}</p></div><img src="assets/logo.svg" alt="Minds in Care"></div><p>${g.intro}</p>
 <h2>First steps</h2><ol>${g.steps.map(s=>`<li>${s}</li>`).join("")}</ol>
@@ -234,15 +239,30 @@ ${g.groups.length?`<h2>${k==="guide-financial"?"Local agencies":"Support groups 
   $("#print")?.addEventListener("click",()=>print());
 }
 
+/* ---------- starting page for one condition: where the QR code on each printed guide leads ---------- */
+const CHILD=["easter-seals","navigate-tx","hope-for-three"],ADULT=["harris-aaa","hgac-aaa","tx211"];
+function start(k){const c=CONDITIONS[k],n=low(c.name),h=hueOf(c),ask=c.ask||GUIDES[guideFor[k]].ask,print=guideFor[k]||"sheet-"+k;
+  const own=RESOURCES.filter(r=>r.c.includes(c.key)),take=(a,b,m)=>[...new Set([...a,...b.map(i=>byId[i]).filter(Boolean)])].slice(0,m);
+  const near=take(own.filter(r=>r.l==="houston"),c.g==="child"||k==="cerebral-palsy"?CHILD:ADULT,5),money=take(own.filter(r=>r.t.includes("financial")&&!near.includes(r)),["bcu","paf","tx211"],4),list=a=>`<ul class="minis">${a.map(mini).join("")}</ul>`;
+  const part=(i,t,b)=>`<section class="part" id="start-${k}-${i}"><h2><i aria-hidden="true">${i}</i> ${t}</h2><div>${b}</div></section>`;
+  $("#start").innerHTML=`<div class="head ${HUE[h][1]}"><div class="wrap withart"><div><p class="crumb"><a href="#conditions">Conditions</a> / <a href="#${k}">${c.name}</a></p><h1>${c.name}: start here</h1><p class="lead">Guidance, people to call and questions to ask, gathered on one page. Take what you need today and come back for the rest.</p></div>${ART[h]}</div></div>
+<div class="band"><div class="wrap parts">
+${part(1,"Understand the condition",`<p>${c.lead}</p>${c.act?`<p class="callout warn"><b>In an emergency, call 911.</b> <a href="#${k}">See the urgent signs and steps</a></p>`:c.warn?`<p class="callout warn"><b>Important:</b> ${c.warn}</p>`:""}<p><a class="btn" href="#${k}">Read the ${n} guide</a></p>`)}
+${part(2,"Support for caregivers",`${pairs(c.care.slice(0,3))}<div class="chips gap"><a class="chip" href="#caregivers-first">First-week checklist</a><a class="chip" href="#caregivers-you">Looking after yourself</a><a class="chip" href="#caregivers">All caregiver resources</a></div>`)}
+${part(3,"People and organizations to call",`<h3>For ${n}</h3>${list(c.res.map(i=>byId[i]).filter(r=>!near.includes(r)).slice(0,3))}<h3>In and around Houston</h3>${list(near)}<p><a href="#local">All local services</a></p>`)}
+${part(4,"Help with costs and daily needs",`${list(money)}<div class="chips"><a class="chip" href="#financial-medical">Medical costs</a><a class="chip" href="#financial-transport">Rides</a><a class="chip" href="#financial-food">Food</a><a class="chip" href="#financial-respite">Respite care</a><a class="chip" href="#financial-benefits">Insurance and benefits</a></div><p class="gap">Only the provider can confirm whether you qualify.</p>`)}
+${part(5,"Questions for the next appointment",`<ul class="dots">${ask.map(q=>`<li>${q}</li>`).join("")}</ul><p><a class="btn" href="#${print}">Print these questions</a></p>`)}
+${NOTE}</div></div>`}
+
 /* ---------- partners, leaders, contact ---------- */
 const P=CONFIG.partners;
-$$("[data-partners]").forEach(e=>e.innerHTML=P.length?P.map(p=>`<div class="gorg"><h3>${/^https:/.test(p.url)?`<a href="${esc(p.url)}">${esc(p.name)}</a>`:esc(p.name)}</h3><p>${esc(p.does)}</p>${pairs([["What they contribute",esc(p.contributes)],["Initiative supported",esc(p.supports)],["How it helps families",esc(p.helps)]].filter(x=>x[1]))}</div>`).join(""):`<p>We are building our first partnerships now. Organizations will appear here once a collaboration has been formally agreed, with a short description of what they do, what they contribute and how it helps families.</p><p>Organizations in our Resource Hub are independent listings and are not partners unless they appear on this page.</p>${e.dataset.partners==="home"?`<p><a class="btn" href="#partnerships-join">Become a community partner</a></p>`:""}`);
-$("#leaders").innerHTML=CONFIG.leaders.length?CONFIG.leaders.map(p=>`<div class="gorg"><h3>${esc(p.name)}</h3><p><b>${esc(p.role)}</b></p><p>${esc(p.bio)}</p></div>`).join(""):`<p>Minds in Care is founded and led by young people. Profiles of our founder, adult advisor and other leaders will be added here with their consent.</p>`;
+$$("[data-partners]").forEach(e=>e.innerHTML=P.length?P.map(p=>`<div class="gorg"><h3>${/^https:/.test(p.url)?`<a href="${esc(p.url)}">${esc(p.name)}</a>`:esc(p.name)}</h3><p>${esc(p.does)}</p>${pairs([["What they contribute",esc(p.contributes)],["Initiative supported",esc(p.supports)],["How it helps families",esc(p.helps)]].filter(x=>x[1]))}</div>`).join(""):e.dataset.partners==="home"?"<p>We are looking for our first partners. An organization is named as a partner only after a collaboration is formally agreed.</p>":`<p>We are looking for our first partners. Organizations will appear here once a collaboration has been formally agreed, with a short description of what they do, what they contribute and how it helps families.</p><p>Organizations in our Resource Hub are independent listings and are not partners unless they appear on this page.</p>`);
+$("#leaders").innerHTML=CONFIG.leaders.length?CONFIG.leaders.map(p=>`<div class="gorg"><h3>${esc(p.name)}</h3><p><b>${esc(p.role)}</b></p><p>${esc(p.bio)}</p></div>`).join(""):`<div class="gorg"><h3>Founder &amp; President</h3><p>Leads Minds in Care, including the Resource Hub, the package programs and outreach to partner organizations.</p></div><p>Minds in Care is youth-led. We add names and introductions only with each person’s consent.</p>`;
 if(CONFIG.contactEmail)$("#mail").innerHTML=`Email us at <a href="mailto:${esc(CONFIG.contactEmail)}">${esc(CONFIG.contactEmail)}</a>, or use this form.`;else $("#mail").remove();
 
 /* ---------- forms: [id, label, type or options, required, full width] ---------- */
 const FORMS={
- partner:{title:"Partnership inquiry",f:[["org","Organization name","text",1],["name","Contact person","text",1],["email","Email","email",1],["type","Organization type",["Nonprofit","Healthcare provider","School or university","Business","Faith or community group","Government agency","Other"],1],["collab","Type of collaboration",["Educational partnership","Package development","Sponsorship","Community collaboration","Not sure yet"],1,1],["message","Brief message","area",1,1]]},
+ partner:{title:"Partnership inquiry",f:[["org","Organization name","text",1],["name","Contact person","text",1],["email","Email","email",1],["type","Organization type",["Nonprofit","Healthcare provider","School or university","Business","Faith or community group","Government agency","Other"],1],["collab","Type of collaboration",["Educational partnership","Package development or supplies","Sponsorship","Distribution and community outreach","Not sure yet"],1,1],["message","Brief message","area",1,1]]},
  volunteer:{title:"Volunteer and supply interest",f:[["name","Your name","text",1],["email","Email","email",1],["how","How would you like to help?",["Assemble packages","Donate supplies or sponsor","Check and update listings","Share information in the community","Something else"],1],["age","Age group",["18 or older","Under 18, with a parent or guardian’s permission"],1],["message","Anything else we should know?","area",0,1]]},
  contact:{title:"General message",f:[["name","Your name","text",1],["email","Email","email",1],["message","Message","area",1,1]]},
  suggest:{title:"Resource Hub update",f:[["kind","What would you like to do?",["Suggest a new listing","Correct a listing","Offer educational material"],1,1],["name","Organization or listing name","text",1],["link","Website","url",0],["message","What should we know?","area",1,1],["email","Your email, if we may follow up","email",0,1]]}
@@ -276,7 +296,7 @@ home:[
  ["I’m worried about costs","Look for help by the kind of cost you have.",[["Medical and prescription costs","financial-medical"],["Food and necessities","financial-food"],["Rides to appointments","financial-transport"],["Insurance and benefits","financial-benefits"]]],
  ["I want to help","There is a role for people and organizations.",[["Volunteer or give supplies","get-involved"],["Become a partner","partnerships-join"],["Suggest a resource","suggest"]]]],
 give:[
- ["Time","Help assemble packages, check listings in the Resource Hub, or share information in your community.",[["Fill in the volunteer form","get-involved-volunteer"]]],
+ ["Time","Sign up to help assemble our first packages, check listings in the Resource Hub, or share information in your community.",[["Fill in the volunteer form","get-involved-volunteer"]]],
  ["Supplies or funding","Contribute items such as notebooks and folders, or cover the cost of a group of packages.",[["How giving works","get-involved-give"],["Tell us what you have in mind","get-involved-volunteer"]]],
  ["Knowledge","Suggest a resource, correct a listing or offer educational material for review.",[["Open the resource form","suggest"]]],
  ["My organization’s support","Nonprofits, clinics, schools and faith groups can help shape and distribute our programs.",[["See ways to partner","partnerships"],["Start a conversation","partnerships-join"]]]]};
@@ -305,9 +325,9 @@ const terms=()=>{const q=$("#term-q").value.toLowerCase().trim(),a=TERMS.filter(
 $("#term-q").addEventListener("input",terms);terms();
 
 /* ---------- where to next ---------- */
-const NEXT={conditions:["caregivers","find","guides"],hub:["finder","conditions","local"],find:["finder","conditions","guides"],finder:["find","conditions","caregivers"],caregivers:["local","financial","guides"],financial:["local","caregivers","find"],local:["financial","caregivers","find"],"brain-health":["conditions","guides","find"],guides:["conditions","find","local"],guide:["guides","conditions","find"],suggest:["find","get-involved","contact"],initiatives:["get-involved","partnerships","about"],partnerships:["initiatives","get-involved","contact"],"get-involved":["initiatives","partnerships","about"],about:["initiatives","partnerships","contact"],contact:["find","get-involved","about"],condition:["caregivers","financial","local"]};
+const NEXT={conditions:["caregivers","find","guides"],hub:["finder","conditions","local"],find:["finder","conditions","guides"],finder:["find","conditions","caregivers"],caregivers:["local","financial","guides"],financial:["local","caregivers","find"],local:["financial","caregivers","find"],"brain-health":["conditions","guides","find"],guides:["conditions","find","local"],guide:["guides","conditions","find"],suggest:["find","get-involved","contact"],initiatives:["get-involved","partnerships","about"],partnerships:["initiatives","get-involved","contact"],"get-involved":["initiatives","partnerships","about"],about:["initiatives","partnerships","contact"],contact:["find","get-involved","about"],condition:["caregivers","financial","local"],start:["caregivers","find","contact"]};
 const NAMEOF={conditions:["Conditions A to Z","Signs, daily life and who can help"],caregivers:["Caregiver resources","Practical steps and support for you"],find:["Search all resources","Filter by condition, place and type of help"],guides:["Printable guides","Take a sheet to your next appointment"],finder:["Guided finder","Three questions, then a short list"],local:["Services near Houston","Support close to home"],financial:["Financial assistance","Help with costs, food, rides and more"],initiatives:["Our initiatives","See the package programs"],"get-involved":["Get involved","Give time, supplies or knowledge"],partnerships:["Partnerships","Work with us as an organization"],about:["About us","Why Minds in Care exists"],contact:["Contact","Send us a message"]};
-function nextUp(p){const a=NEXT[p];$("#next").innerHTML=a?`<nav class="wrap" aria-label="Where to go next"><h2>Where to next?</h2><ul>${a.map(k=>`<li><a href="#${k}"><b>${NAMEOF[k][0]}</b><span>${NAMEOF[k][1]}</span></a></li>`).join("")}</ul></nav>`:""}
+function nextUp(p){const a=NEXT[p];$("#next").innerHTML=a?`<nav class="wrap" aria-label="Where to go next"><h2>Where to next?</h2><ul>${a.map(k=>`<li><a href="#${k}"><b>${NAMEOF[k][0]}</b> <span>${NAMEOF[k][1]}</span></a></li>`).join("")}</ul></nav>`:""}
 
 /* ---------- assistant: matches questions to this site's own pages and listings.
    It runs in the visitor's browser. Nothing typed here is sent or saved. ---------- */
@@ -391,15 +411,16 @@ function route(){
   lastHash=h;let page=h,anchor;
   const ck=Object.keys(CONDITIONS).find(k=>h===k||h.startsWith(k+"-"));
   if(ck){if($("#condition").dataset.k!==ck){condition(ck);$("#condition").dataset.k=ck}page="condition";if(h!==ck)anchor=h}
+  else if(h.startsWith("start-")&&CONDITIONS[h.slice(6)]){start(h.slice(6));page="start"}
   else if(GUIDES[h]){guide(h);page="guide"}
   else if(guideFor[h.slice(6)]&&h.startsWith("sheet-")){guide(guideFor[h.slice(6)]);page="guide"}
   else if(h.startsWith("sheet-")&&CONDITIONS[h.slice(6)]){guide(h,sheet(h.slice(6)));page="guide"}
   else if(h.startsWith("conditions-")&&GROUPS[h.slice(11)]){azSet(h.slice(11));page="conditions"}
   else if(!$(`[data-page="${h}"]`)){const el=document.getElementById(h),s=el?.closest("[data-page]");page=s?s.dataset.page:"home";if(s)anchor=h}
   $$("[data-page]").forEach(s=>s.hidden=s.dataset.page!==page);
-  const sec=$(`[data-page="${page}"]`),name=page==="condition"?CONDITIONS[ck].name:page==="guide"?$("#guide h1").textContent:sec.dataset.title;
+  const sec=$(`[data-page="${page}"]`),name=page==="condition"?CONDITIONS[ck].name:page==="guide"||page==="start"?$(`#${page} h1`).textContent:sec.dataset.title;
   document.title=page==="home"?"Minds in Care":`${name} | Minds in Care`;
-  const cur=page==="condition"?"conditions":HUBSET.includes(page)?"hub":page;
+  const cur=page==="condition"||page==="start"?"conditions":HUBSET.includes(page)?"hub":page;
   $$("#nav>a:not(.btn),#nav .drop>a").forEach(a=>a.getAttribute("href")==="#"+cur?a.setAttribute("aria-current",a.getAttribute("href")==="#"+page?"page":"true"):a.removeAttribute("aria-current"));
   closeDrops();$("#nav").classList.remove("open");$("#menu").setAttribute("aria-expanded","false");
   const t=anchor&&document.getElementById(anchor);if(t?.matches("details"))t.open=true;

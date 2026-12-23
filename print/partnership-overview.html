@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Minds in Care: partnership overview</title><meta name="robots" content="noindex">
+<!-- Source for assets/minds-in-care-partnership-overview.pdf. Open in Chrome and print to PDF (Letter, no margins, background graphics on). -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600&display=swap">
+<style>
+@page{size:Letter;margin:0}*{box-sizing:border-box;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+body{margin:0 auto;width:8.5in;height:11in;font:10.1pt/1.38 "Atkinson Hyperlegible",Verdana,sans-serif;color:#1f2a52;display:flex;flex-direction:column}
+h1,h2,h3{font-family:Fredoka,sans-serif;font-weight:600;color:#283974;margin:0;line-height:1.12}p{margin:0}
+header{background:#dac6f0;padding:.32in .65in .28in;display:grid;grid-template-columns:1fr 1.3in;gap:.4in;align-items:center}header img{width:100%}h1{font-size:27pt;margin-bottom:8pt}header p{font-size:12pt;color:#283974}
+main{padding:.26in .65in 0;flex:1;display:flex;flex-direction:column;justify-content:space-between}h2{font-size:15.5pt;margin-bottom:6pt}h3{font-size:12.5pt;margin-bottom:3pt}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:.4in}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:.17in}.three>div{border-radius:14pt;padding:10pt 12pt;background:#f0d5f1}.three>div:nth-child(2){background:#dac6f0}
+.now{display:grid;grid-template-columns:repeat(3,1fr);gap:.25in}.now>div{border-top:3pt solid #8a73c8;padding-top:7pt}.now b{color:#5f489f;display:block}
+footer{background:#283974;color:#fff;padding:.2in .65in;margin-top:.22in;display:grid;grid-template-columns:1fr .98in;gap:.4in;align-items:center}footer h2{color:#fff}footer a{color:#fff}footer .q{background:#fff;border-radius:8pt;padding:5pt}footer svg{display:block;width:100%;height:auto}small{font-size:8.6pt;display:block;margin-top:7pt;color:#e4dcf3}
+</style></head><body>
+<header><div><h1>Help families find the support that already exists</h1><p>Minds in Care is a youth-led community organization for individuals, families and caregivers affected by neurological conditions, with a local focus on Greater Houston.</p></div><img src="../assets/logo.svg" alt="Minds in Care"></header>
+<main>
+<div class="two"><div><h2>The problem</h2><p>Many excellent organizations already serve people with neurological conditions. The hard part is finding the right one, understanding what it offers, and knowing which page or phone number to use, all while caring for someone.</p></div>
+<div><h2>What we do</h2><p>We make those resources easier to find through a free online Resource Hub. We are developing packages that bring the same help to families on paper, with practical supplies.</p></div></div>
+<div><h2>Where things stand</h2><div class="now">
+<div><h3>Resource Hub</h3><p><b>Online now</b>NCOND condition pages, NRES listings, a guided finder and printable guides. No account or fee.</p></div>
+<div><h3>Caregiver Appreciation Packages</h3><p><b>In development</b>A thank-you for family caregivers, with small comforts and support contacts.</p></div>
+<div><h3>Family Resource Packages</h3><p><b>In development</b>Education and supplies for a specific condition, with a QR code to a matching page.</p></div></div></div>
+<div><h2>Where your organization fits</h2><div class="three">
+<div><h3>Educational partners</h3><p>Review educational materials, contribute verified resources, and help families navigate neurological conditions. Clinical reviewers are especially welcome.</p></div>
+<div><h3>Package partners</h3><p>Help develop package contents, contribute supplies, sponsor production, or coordinate assembly.</p></div>
+<div><h3>Distribution partners</h3><p>Connect Minds in Care with families and caregivers who could benefit from the packages and Resource Hub.</p></div></div></div>
+<div class="two"><div><h2>How a package will reach a family</h2><p><b>Plan</b> with partner organizations. <b>Source</b> supplies from businesses and donors. <b>Assemble</b> with volunteers. <b>Distribute</b> through community partners.</p></div>
+<div><h2>Our commitments</h2><p>We name an organization as a partner only after a collaboration is formally agreed. We share education, not medical advice, and our finder never asks for names, diagnoses or medical histories.</p></div></div>
+</main>
+<footer><div><h2>Start a conversation</h2><p>Scan the code or visit the Partnerships page to send us a short message. A rough idea is enough.</p><p><a href="https://codypham016-glitch.github.io/minds-in-care/#partnerships-join">codypham016-glitch.github.io/minds-in-care/#partnerships-join</a></p><small>December 2026. Listings in the Resource Hub are independent and do not imply partnership or endorsement.</small></div><div class="q" id="q"></div></footer>
+<script src="../assets/qrcode.js"></script><script src="../data/config.js"></script><script src="../data/resources.js"></script><script src="../data/conditions.js"></script><script src="../data/conditions-more.js"></script>
+<script>const q=qrcode(0,"M");q.addData("https://codypham016-glitch.github.io/minds-in-care/#partnerships-join");q.make();document.getElementById("q").innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true});
+document.querySelectorAll(".now p").forEach(p=>p.innerHTML=p.innerHTML.replace("NCOND",Object.keys(CONDITIONS).length).replace("NRES",RESOURCES.length))</script>
+</body></html>

@@ -1,4 +1,4 @@
-/* Site settings. Edit the values between the quotes, save, and re-upload. */
+/* Site settings. Edit the values between the quotes and save. */
 const CONFIG = {
   // Full address of the published site, e.g. "https://www.mindsincare.org/".
   // Used for the QR code on printable guides. Left blank, the site uses the address it is opened from.
