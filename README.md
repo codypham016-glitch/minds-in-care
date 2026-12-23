@@ -1,0 +1,53 @@
+# Minds in Care website
+
+A plain website: no build step, no database, no accounts. Upload this whole folder to any static host
+(Netlify, Cloudflare Pages, GitHub Pages and similar) and `index.html` opens as the homepage.
+
+## Before launch
+Open `data/config.js` and fill in:
+
+| Setting | What it does |
+| --- | --- |
+| `contactEmail` | Public address shown on the Contact page |
+| `formEndpoint` | Address from a form service such as Formspree. Until this is set, forms tell visitors that nothing was sent |
+| `siteUrl` | Your final web address, used for the QR code on printed guides |
+| `partners` | Organizations with a formal agreement. Leave empty until then |
+| `leaders` | Founder, adviser and others who have agreed to be listed |
+
+## Connecting the forms
+1. Create an account at formspree.io with the inbox that should receive messages, and make one form there.
+2. Copy its address (it looks like `https://formspree.io/f/abcdwxyz`) into `formEndpoint` and upload the site again.
+3. On the live site, send one test through each form: Partnerships, Get Involved, Contact, and Suggest a listing.
+   Each message includes a `form` line saying which one it came from.
+
+Check Formspree's current monthly message limit for your plan. Forms send only from the live website, not from the Claude preview.
+
+## Where things are
+- `data/resources.js`: the directory. Copy an entry, change the text, give it a new `id`. The list at the top of the file explains each field. It appears in search, filters, the guided finder, and the financial and local pages automatically.
+- `data/conditions.js`: the first four condition pages and the four starter guides.
+- `index.html`: homepage, caregiver, initiatives, partnership, about and other page text.
+- `styles.css`: colors are at the top (`--navy`, `--deep`, `--vio`, `--lav`, `--pink`).
+- `app.js`: search, filters, finder, forms and page switching.
+- `assets/logo.svg`, `assets/logo-light.svg`: your logo as scalable artwork, for white and dark backgrounds.
+
+## Keeping listings accurate
+Details were gathered in December 2026 from information the organizations and public directories publish online.
+Open each link and call each number before launch. Update `CHECKED` in `data/resources.js` after a full review,
+or add `ck:"March 2027"` to a single entry. Have a health professional read the condition pages before launch.
+
+## Adding a condition
+Copy a block in `data/conditions-more.js` and give it a new web name (such as `"narcolepsy"`) and a matching `key`.
+
+## Version 2: what was added
+
+- `data/conditions-more.js` holds 40 more condition pages, the condition groups used in the menus, and the glossary (`TERMS`).
+  - `lay` picks the page shape: `action` (emergency steps first), `answers` (questions and answers), `family` (tabs for each age).
+  - `g` is the group, `aka` lists other names people search for, `res` lists the organizations by their `id` in `data/resources.js`.
+  - `mp` and `src` are the pages the text was written from. Check them when you review or update a page.
+- A new condition added there appears by itself in the A to Z, search, the assistant, the filters and the printable sheets.
+- To feature a condition in the Conditions menu, edit the `m-top` line in `app.js`.
+- The home page picker is the `PICK` list in `app.js`. The caregiver checklist is `TODO` and the brain tour is `TOUR`.
+
+## The assistant
+
+It is a matching tool, not generative AI. It compares the visitor's words with the pages, listings and glossary on this site, so it needs no account, key or fee, and nothing typed is sent anywhere. Its emergency, crisis and "no medical advice" replies are in the `RX` list and the `reply` function in `app.js`. Test those replies again if you change them.
