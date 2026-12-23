@@ -7,6 +7,7 @@ const brain=(x,y,w,a,b)=>`<use href="#a-brain" x="${x}" y="${y}" width="${w}" he
 const part=(c,i,s)=>`<g class="${c}" style="--i:${i}">${s}</g>`;
 
 const ICONS={
+tick:`<path d="M10 25l10 10 19-22"/>`,
 walk:`<circle cx="27" cy="8" r="4"/><path d="M26 16l-5 13 8 5 2 10M21 29l-3 7-7 6M25 17l-10 4-3 7M27 18l5 7 7 1"/>`,
 pulse:`<path d="M4 26h9l5-14 9 26 6-18 3 6h8"/>`,
 bolt:`<path d="M28 4L10 27h12l-3 17 19-24H26z"/>`,

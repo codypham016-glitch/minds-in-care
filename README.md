@@ -12,7 +12,7 @@ Open `data/config.js` to change:
 | `formEndpoint` | Address from a form service such as Formspree. Until this is set, forms tell visitors that nothing was sent |
 | `siteUrl` | Your final web address, used for the QR code on printed guides |
 | `partners` | Organizations with a formal agreement. Leave empty until then |
-| `leaders` | Founder, adviser and others who have agreed to be listed |
+| `leaders` | Founder, adviser and others who have agreed to be listed. `link` takes a LinkedIn address |
 
 ## Connecting the forms
 1. Create an account at formspree.io with the inbox that should receive messages, and make one form there.
@@ -55,7 +55,9 @@ Every condition also has a starting page at `#start-` plus its web name, such as
 
 ## The assistant
 
-It is a matching tool, not generative AI. It compares the visitor's words with the pages, listings and glossary on this site, so it needs no account, key or fee, and nothing typed is sent anywhere. Its emergency, crisis and "no medical advice" replies are in the `RX` list and the `reply` function in `app.js`. Test those replies again if you change them.
+It is a matching tool, not generative AI. It compares the visitor's words with the pages, listings and glossary on this site, so it needs no account, key or fee. Short answers about the organization are in the `ANSWERS` list in `app.js`; keep them true to the pages they link to.
+
+When the site has no answer, the assistant offers "Search the web". Only after the visitor chooses it does the question go to Wikipedia's free public search, with a MedlinePlus link beside the result. Crisis, emergency and medical-advice questions are never sent. Its emergency, crisis and "no medical advice" replies are in the `RX` list and the `reply` function in `app.js`. Test those replies again if you change them.
 
 ## Pictures and animation
 
