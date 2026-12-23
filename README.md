@@ -53,6 +53,12 @@ Copy a block in `data/conditions-more.js` and give it a new web name (such as `"
 
 Every condition also has a starting page at `#start-` plus its web name, such as `#start-parkinsons`. It gathers the condition guide, caregiver help, local organizations, financial help and appointment questions. The QR code on each printed guide opens the matching page. It builds itself from the condition and listing data, so there is nothing extra to maintain.
 
+## Programs and their labels
+
+The five program areas are listed under "Our programs at a glance" on the initiatives page in `index.html`. Each has a label: `st open` (Open now), `st dev` (In development) or `st plan` (Planned). Volunteer roles on the Get Involved page use the same labels. When a program starts, change its label in both places, then update the matching reply in `ANSWERS` in `app.js` and the overview in `print/partnership-overview.html`.
+
+Do not collect Caregiver Voices answers until an adult advisor has reviewed the questions and the privacy plan.
+
 ## The assistant
 
 It is a matching tool, not generative AI. It compares the visitor's words with the pages, listings and glossary on this site, so it needs no account, key or fee. Short answers about the organization are in the `ANSWERS` list in `app.js`; keep them true to the pages they link to.
