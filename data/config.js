@@ -26,8 +26,28 @@ const CONFIG = {
         "Cody founded Minds in Care to make it easier for families and caregivers to find help after a neurological diagnosis.",
         "Many good organizations already exist. Cody’s goal is to make the right one easier to find, understand and contact, all in one place."
       ],
-      leads: ["Building the Resource Hub", "Planning the caregiver and family packages", "Reaching out to our first partner organizations"],
+      leads: ["Setting our direction and long-term growth", "Building and guiding the leadership team", "Overseeing partnerships"],
       link: "https://www.linkedin.com/in/codytpham"
     }
+  ],
+
+  // Leadership roles. A role with no people shows as "Open position".
+  // When someone agrees to be listed, add them: people: [{ name: "", note: "" }]
+  team: [
+    { role: "Executive Vice President", icon: "award", people: [],
+      about: "Second-in-command, who keeps daily work moving.",
+      does: ["Oversee internal operations", "Coordinate the directors", "Track deadlines and project progress", "Help put plans into action"] },
+    { role: "Director of Partnerships & Outreach", icon: "link", people: [],
+      does: ["Contact nonprofits and healthcare organizations", "Look after partner relationships", "Find business sponsors", "Coordinate agreements and follow-ups"] },
+    { role: "Director of Programs & Community Support", icon: "box", people: [],
+      does: ["Oversee both package programs", "Coordinate supply drives and assembly", "Work with distribution partners", "Coordinate the Caregiver Voices Project"] },
+    { role: "Director of Research & Resources", icon: "lens", people: [],
+      does: ["Maintain the Resource Hub", "Research established organizations", "Review listings for accuracy", "Coordinate resource submissions", "Help develop condition guides"] },
+    { role: "Director of Technology & Data", icon: "bolt", people: [],
+      does: ["Maintain the website and guided finder", "Improve accessibility and ease of use", "Build reports that show our progress"] },
+    { role: "Director of Communications", icon: "chat", people: [],
+      does: ["Manage social media", "Create educational content and graphics", "Publish program updates", "Help share our impact"] },
+    { role: "Director of Finance & Sponsorships", icon: "coin", people: [],
+      does: ["Develop package budgets", "Track donations and donated supplies", "Help prepare sponsorship proposals", "Keep financial records for each project"] }
   ]
 };

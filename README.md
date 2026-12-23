@@ -13,6 +13,7 @@ Open `data/config.js` to change:
 | `siteUrl` | Your final web address, used for the QR code on printed guides |
 | `partners` | Organizations with a formal agreement. Leave empty until then |
 | `leaders` | Founder, adviser and others who have agreed to be listed. `link` takes a LinkedIn address |
+| `team` | Leadership roles. A role shows as "Open position" until you add someone to its `people` list |
 
 ## Connecting the forms
 1. Create an account at formspree.io with the inbox that should receive messages, and make one form there.
