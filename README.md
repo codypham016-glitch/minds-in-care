@@ -60,6 +60,10 @@ The five program areas are listed under "Our programs at a glance" on the initia
 
 Do not collect Caregiver Voices answers until an adult advisor has reviewed the questions and the privacy plan.
 
+## Reading pages for search engines and AI tools
+
+`conditions/`, `resources.html`, `about.html` and the other pages listed in `site-map.html` are plain copies of the main site. They let search engines and AI tools read content that `app.js` normally draws. Do not edit them by hand. After any content change, run `node tools/build-pages.js`, which rebuilds them and `sitemap.xml`. Their extra styles are in `pages.css`.
+
 ## The assistant
 
 It is a matching tool, not generative AI. It compares the visitor's words with the pages, listings and glossary on this site, so it needs no account, key or fee. Short answers about the organization are in the `ANSWERS` list in `app.js`; keep them true to the pages they link to.

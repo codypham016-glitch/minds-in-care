@@ -1,0 +1,8 @@
+/* Extra styles for the plain reading pages made by tools/build-pages.js */
+.phead{background:#fff;border-bottom:1px solid var(--lav)}.phead .wrap{display:flex;align-items:center;gap:12px 28px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}.phead nav{display:flex;flex-wrap:wrap;gap:4px 24px;flex:1}.phead nav a{padding:8px 0;font:600 1.05rem var(--head);color:var(--navy);text-decoration:none}.phead nav a:hover{text-decoration:underline}
+.plain .withart{display:block}.plain .withart>img{display:none}.plain .dir{display:block}.pfoot{padding-top:32px;padding-bottom:32px}.pfoot p{max-width:70ch}.pfoot a{margin-right:20px}
+.plist{list-style:none;padding:0;margin:20px 0 48px;columns:3 240px;column-gap:40px}.plist li{break-inside:avoid;margin:0;padding:6px 0}
+/* these pages have no icons or pictures, so close the space kept for them */
+.plain .count-on li,.plain .prog>div,.plain .row,.plain .row.swap,.plain .leader{display:block}.plain .row p{max-width:44em}.plain .road3 li:before{display:none}.plain .road3 .tag{margin:0 0 .4em}.plain .roles li{grid-template-columns:minmax(0,1fr) auto}.plain .team h3{min-height:0}.plain .team>li:first-child{display:block}.plain .team>li:first-child .dots{margin:18px 0 0}
+@media(max-width:700px){.phead .wrap{justify-content:space-between}.phead nav{order:3;flex:1 0 100%;gap:0 20px}.plain .roles li{display:block}.plain .roles li .btn{margin-top:14px}}
+.plain .tiles a{display:block}.plain .tabs.side{display:block;columns:2 320px;column-gap:48px}.plain .tabs.side>div{break-inside:avoid;padding:0 0 28px;background:none}.plain .todo{list-style:disc;padding-left:22px}.plain .todo li{margin:0 0 10px}
