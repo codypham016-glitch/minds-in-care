@@ -206,7 +206,8 @@ document.addEventListener("click",e=>{const a=e.target.closest("[data-cond]");if
 /* ---------- financial & local ---------- */
 const FIN={grants:"Financial assistance and grants",medical:"Medical and prescription costs",transport:"Transportation assistance",food:"Food and basic necessities",respite:"Respite care funding",disability:"Disability-related assistance",home:"Home accessibility and modifications",benefits:"Insurance and benefits navigation"};
 const FN={grants:"Direct help with bills",medical:"Medicines, copays and treatment",transport:"Rides to appointments",food:"Groceries and meals",respite:"A paid or free break",disability:"Services and equipment",home:"Ramps, repairs and safety",benefits:"Medicare, Medicaid and more"};
-$("#fin-jump").innerHTML=Object.entries(FIN).map(([k,n])=>`<a href="#financial-${k}"><b>${n}</b> <span>${FN[k]}</span></a>`).join("");
+const FI={grants:"coin",medical:"pill",transport:"bus",food:"bowl",respite:"moon",disability:"access",home:"house",benefits:"shield"};
+$("#fin-jump").innerHTML=Object.entries(FIN).map(([k,n])=>`<a href="#financial-${k}"><i class="ic" data-ic="${FI[k]}"></i><b>${n}</b> <span>${FN[k]}</span></a>`).join("");
 $("#fin").innerHTML=Object.entries(FIN).map(([k,n])=>{const a=RESOURCES.filter(r=>r.fin?.includes(k));return`<details class="fold" id="financial-${k}"><summary><h2>${n}</h2><span>${a.length} ${a.length===1?"program":"programs"}</span></summary>${listings(a)}</details>`}).join("");
 const LOC={caregiver:"Caregiver organizations",groups:"Support groups",respite:"Respite services",health:"Healthcare facilities",disability:"Disability services",transport:"Transportation",food:"Food assistance",community:"Community assistance"};
 function local(){const v=$("#place").value,pl=v==="sl"?"fb":v;
@@ -396,12 +397,9 @@ const asks=()=>`<div class="chips">${CHIPS.map(c=>`<button type="button" class="
 function say(html,me){const d=document.createElement("div");d.className=me?"me":"bot";if(me)d.textContent=html;else d.innerHTML=html;const l=$("#chat-log");l.append(d);l.scrollTop=me||l.children.length<2?l.scrollHeight:d.offsetTop-l.offsetTop-60}
 let opener;const seen=e=>e&&e.isConnected&&e.checkVisibility({visibilityProperty:true});
 function chat(open){const p=$("#chat");if(p.hidden!==open)return;if(open)opener=document.activeElement;p.hidden=!open;$("#chat-open").setAttribute("aria-expanded",open);
-  if(open){if(!$("#chat-log").children.length)say(`<p><b>What can I help you find?</b></p><p>I’m an automated helper that searches this website. I’m not a person or a doctor, and what you type stays on your device.</p>`+asks());$("#chat-q").focus()}else([opener!==document.body&&opener,$("#chat-open"),$("#hero-q")].find(seen)||document.body).focus()}
+  if(open){if(!$("#chat-log").children.length)say(`<p><b>What can I help you find?</b></p><p>I’m an automated helper that searches this website. I’m not a person or a doctor, and what you type stays on your device.</p>`+asks());$("#chat-q").focus()}else([opener!==document.body&&opener,$("#chat-open")].find(seen)||document.body).focus()}
 function send(q){q=q.trim().slice(0,300);if(!q)return;say(q,true);say(reply(q));$("#chat-q").value=""}
 $("#chat-open").addEventListener("click",()=>chat($("#chat").hidden));$("#chat-x").addEventListener("click",()=>chat(false));
-/* the homepage question box opens the same assistant; the floating button steps aside while that box is on screen */
-$("#hero-ask").addEventListener("submit",e=>{e.preventDefault();const i=$("#hero-q"),q=i.value;chat(true);send(q);i.value=""});
-new IntersectionObserver(([x])=>$("#chat-open").classList.toggle("away",x.isIntersecting),{threshold:.6}).observe($("#hero-ask"));
 $("#chat-f").addEventListener("submit",e=>{e.preventDefault();send($("#chat-q").value)});
 $("#chat").addEventListener("keydown",e=>{if(e.key==="Escape"){e.stopPropagation();chat(false)}});
 $("#chat-log").addEventListener("click",e=>{const b=e.target.closest("[data-say]");if(b)return send(b.dataset.say);if(e.target.closest('a[href^="#"]')&&innerWidth<900)chat(false)});
@@ -444,6 +442,12 @@ $$(".drop>button").forEach(b=>b.addEventListener("click",()=>{const d=b.parentNo
 document.addEventListener("click",e=>{if(!e.target.closest(".drop"))closeDrops()});
 addEventListener("keydown",e=>{if(e.key!=="Escape")return;const d=$(".drop.open");if(d){d.querySelector("button").focus();closeDrops()}});
 document.addEventListener("click",e=>{if(e.target.closest("[data-focus-search]"))setTimeout(()=>$("#q").focus(),60)});
+/* pictures, icons and motion: see visuals.js */
+const COUNTS={cond:[NC,"#e9c8ee"],res:[RESOURCES.length,"#fff"],fin:[Object.keys(FIN).length,"#dac6f0"],ask:[3,"#fff"]};
+$$("[data-heart]").forEach(e=>{const[n,f]=COUNTS[e.dataset.heart];e.insertAdjacentHTML("afterbegin",`<i><svg viewBox="0 0 112 104" aria-hidden="true">${heart(0,-4,112,f)}</svg><b data-count="${n}">${n}</b></i>`)});
+draw();$$("[data-eye]").forEach(e=>eye.observe(e));
+setMotion(motionPref()?motionPref()==="on":!calm.matches);
+$("#motion").addEventListener("click",()=>{const on=!document.documentElement.classList.contains("mo");setMotion(on);try{localStorage.setItem("mic-motion",on?"on":"off")}catch{}});
 addEventListener("beforeprint",()=>$$("details").forEach(d=>d.open=true));
 route();
 }

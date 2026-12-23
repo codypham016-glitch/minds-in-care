@@ -56,3 +56,13 @@ Every condition also has a starting page at `#start-` plus its web name, such as
 ## The assistant
 
 It is a matching tool, not generative AI. It compares the visitor's words with the pages, listings and glossary on this site, so it needs no account, key or fee, and nothing typed is sent anywhere. Its emergency, crisis and "no medical advice" replies are in the `RX` list and the `reply` function in `app.js`. Test those replies again if you change them.
+
+## Pictures and animation
+
+`visuals.js` holds every icon and moving picture. They are drawn in code from the logo's shapes, with no photos.
+
+- Icon: `<i class="ic" data-ic="pin"></i>` (names are in `ICONS`)
+- Picture: `<div class="art" data-scene="map"></div>` (names are in `SCENES`)
+- The movements are in the last part of `styles.css`.
+
+Animations stay still for visitors whose device asks for reduced motion. Anyone can stop them with "Pause animations" in the footer.
