@@ -394,10 +394,14 @@ function found(q,cond){const{l,near}=lookFor(q,cond);if(!l.length)return`<p>I di
   return`<p>${near?`Here ${l.length===1?"is a place":"are places"} to start${cond?` for ${esc(low(cond.name))}`:""}.`:"I didn’t find a local listing for that, but these can help from anywhere."}</p><ul class="minis">${l.slice(0,3).map(mini).join("")}</ul><p>Confirm cost and eligibility with each one.</p>`}
 const asks=()=>`<div class="chips">${CHIPS.map(c=>`<button type="button" class="chip" data-say="${c}">${c}</button>`).join("")}</div>`;
 function say(html,me){const d=document.createElement("div");d.className=me?"me":"bot";if(me)d.textContent=html;else d.innerHTML=html;const l=$("#chat-log");l.append(d);l.scrollTop=me||l.children.length<2?l.scrollHeight:d.offsetTop-l.offsetTop-60}
-function chat(open){const p=$("#chat");if(p.hidden!==open)return;p.hidden=!open;$("#chat-open").setAttribute("aria-expanded",open);
-  if(open){if(!$("#chat-log").children.length)say(`<p><b>What can I help you find?</b></p><p>I’m an automated helper that searches this website. I’m not a person or a doctor, and what you type stays on your device.</p>`+asks());$("#chat-q").focus()}else $("#chat-open").focus()}
+let opener;const seen=e=>e&&e.isConnected&&e.checkVisibility({visibilityProperty:true});
+function chat(open){const p=$("#chat");if(p.hidden!==open)return;if(open)opener=document.activeElement;p.hidden=!open;$("#chat-open").setAttribute("aria-expanded",open);
+  if(open){if(!$("#chat-log").children.length)say(`<p><b>What can I help you find?</b></p><p>I’m an automated helper that searches this website. I’m not a person or a doctor, and what you type stays on your device.</p>`+asks());$("#chat-q").focus()}else([opener!==document.body&&opener,$("#chat-open"),$("#hero-q")].find(seen)||document.body).focus()}
 function send(q){q=q.trim().slice(0,300);if(!q)return;say(q,true);say(reply(q));$("#chat-q").value=""}
 $("#chat-open").addEventListener("click",()=>chat($("#chat").hidden));$("#chat-x").addEventListener("click",()=>chat(false));
+/* the homepage question box opens the same assistant; the floating button steps aside while that box is on screen */
+$("#hero-ask").addEventListener("submit",e=>{e.preventDefault();const i=$("#hero-q"),q=i.value;chat(true);send(q);i.value=""});
+new IntersectionObserver(([x])=>$("#chat-open").classList.toggle("away",x.isIntersecting),{threshold:.6}).observe($("#hero-ask"));
 $("#chat-f").addEventListener("submit",e=>{e.preventDefault();send($("#chat-q").value)});
 $("#chat").addEventListener("keydown",e=>{if(e.key==="Escape"){e.stopPropagation();chat(false)}});
 $("#chat-log").addEventListener("click",e=>{const b=e.target.closest("[data-say]");if(b)return send(b.dataset.say);if(e.target.closest('a[href^="#"]')&&innerWidth<900)chat(false)});

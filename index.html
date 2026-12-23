@@ -64,7 +64,12 @@
       <div class="hero-t">
         <h1><span>Supporting families.</span> <span>Empowering caregivers.</span> <span>Making resources accessible.</span></h1>
         <p class="lead">Minds in Care is a youth-led community organization working to improve access to neurological health education, caregiver support, and practical resources for individuals and families affected by neurological conditions.</p>
-        <p class="acts"><a class="btn" href="#hub">Explore the Resource Hub</a><a class="btn line" href="#initiatives">Learn about our initiatives</a></p>
+        <form class="heroask" id="hero-ask">
+          <label for="hero-q"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" fill="currentColor"/></svg>What do you need help with?</label>
+          <div><input id="hero-q" autocomplete="off" maxlength="300" placeholder="Try: respite care near Houston" aria-describedby="hero-n"><button class="btn">Ask</button></div>
+          <p id="hero-n">Our automated assistant finds matching pages and services on this site. It can’t give medical advice.</p>
+        </form>
+        <p class="acts"><a class="btn line" href="#hub">Explore the Resource Hub</a><a class="btn line" href="#initiatives">Learn about our initiatives</a></p>
         <p class="more"><a href="#partnerships-join">Become a community partner</a></p>
       </div>
       <svg class="hero-art" viewBox="0 0 760 700" aria-hidden="true">
@@ -438,7 +443,7 @@
   </div>
   <p class="wrap fine">Minds in Care shares educational information, not medical advice. Listings are independent resources and do not imply partnership or endorsement.</p>
 </footer>
-<button type="button" class="chat-btn noprint" id="chat-open" aria-expanded="false" aria-controls="chat"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" fill="currentColor"/></svg><span>Ask<span class="y"> for help</span></span></button>
+<button type="button" class="chat-btn noprint" id="chat-open" aria-expanded="false" aria-controls="chat"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" fill="currentColor"/></svg><span>Ask for help</span></button>
 <section class="chat noprint" id="chat" role="dialog" aria-labelledby="chat-h" hidden>
   <header><h2 id="chat-h">Minds in Care assistant</h2><button type="button" id="chat-x" aria-label="Close the assistant">Close</button></header>
   <div class="log" id="chat-log" role="log" aria-live="polite" tabindex="0" aria-label="Conversation"></div>
