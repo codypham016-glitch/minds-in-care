@@ -15,8 +15,8 @@ const CONFIG = {
   // Database for business applications, offers and products. See "Benefits and the admin dashboard" in README.md.
   // Left blank, the site uses data/benefits.js and the admin page explains how to connect.
   // Use only the "publishable" (or "anon") key here. Never paste a "secret" or "service_role" key.
-  supabaseUrl: "",
-  supabaseKey: "",
+  supabaseUrl: "https://ftbixeqqufnkbktapull.supabase.co",
+  supabaseKey: "sb_publishable_NvFknMiXq08QtUViQ3yU6g_xR7CKPUg",
 
   // Partners that have formally agreed to collaborate. Each entry looks like:
   // { name: "", url: "", does: "", contributes: "", supports: "", helps: "" }

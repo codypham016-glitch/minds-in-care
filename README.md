@@ -76,7 +76,7 @@ The Benefits section is drawn by `benefits.js` from `data/benefits.js`. The rule
 - A product's price is hidden 45 days after it was checked. Products run from lowest to highest price. Affiliate and sponsored items get a label and never move up.
 - Use a logo or product picture only with permission. Without one, an icon is shown.
 
-**Turning on the dashboard (free).** The dashboard is at `/admin.html`. It is not linked from the site.
+**The dashboard** is at `/admin.html`. It is not linked from the site. The database is a free Supabase project named `minds-in-care`, and steps 2 and 5 below are done for it. The full list is here in case the project ever has to be set up again.
 
 1. Create a free project at supabase.com.
 2. In the SQL editor, run `supabase/schema.sql`, then `supabase/seed.sql`, which copies in the listings already on the site.

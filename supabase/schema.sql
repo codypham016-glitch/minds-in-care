@@ -211,6 +211,7 @@ create policy "anyone can apply" on public.partnership_applications for insert t
   with check (status = 'pending' and consent and notes = '' and partner_id is null);
 
 revoke execute on function public.is_admin(), public.stamp(), public.limit_applications() from public, anon;
+revoke execute on function public.stamp(), public.limit_applications() from authenticated;
 grant execute on function public.is_admin() to authenticated;
 grant execute on function public.site_today() to authenticated;
 
