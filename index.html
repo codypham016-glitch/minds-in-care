@@ -12,7 +12,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fredoka:wght@500;600&display=swap">
-<link rel="stylesheet" href="styles.css?v=20261224d">
+<link rel="stylesheet" href="styles.css?v=20261224e">
 </head>
 <body>
 <!-- artwork traced from the logo -->
@@ -47,9 +47,14 @@
   <div class="hero">
     <div class="wrap hero-in">
       <div class="hero-t">
-        <h1><span>Supporting families.</span> <span>Empowering caregivers.</span> <span>Making resources accessible.</span></h1>
-        <p class="lead">Minds in Care is a youth-led community organization working to improve access to neurological health education, caregiver support, and practical resources for individuals and families affected by neurological conditions.</p>
-        <p class="acts"><a class="btn" href="#hub">Explore the Resource Hub</a><a class="btn line" href="#initiatives">Learn about our initiatives</a></p>
+        <p class="home-kicker">Neurological health &amp; family support</p>
+        <h1>Find support for the next step.</h1>
+        <p class="lead">Explore plain-language condition guides, caregiver support, financial assistance and local services from Minds in Care, a youth-led community organization.</p>
+        <form class="search home-search" data-search role="search" aria-label="Search resources">
+          <label for="home-q">Search conditions, services and support</label>
+          <div><input id="home-q" type="search" placeholder="Try “caregiver respite”" autocomplete="off"><button class="btn">Search</button></div>
+        </form>
+        <p class="acts"><a class="btn" href="#finder">Use the guided finder</a><a class="btn line" href="#hub">Explore the Resource Hub</a></p>
         <p class="more"><a href="#partnerships-join">Become a community partner</a></p>
       </div>
       <svg class="hero-art scene" data-eye viewBox="0 0 760 700" aria-hidden="true">
@@ -69,11 +74,8 @@
 
   <div class="band navy">
     <div class="wrap">
-      <h2>Find support quickly</h2>
-      <form class="search" data-search role="search">
-        <label for="home-q">Search conditions, services and support</label>
-        <div><input id="home-q" type="search" placeholder="Try “respite care near Houston”" autocomplete="off"><button class="btn pink">Search</button></div>
-      </form>
+      <h2>Browse support by need</h2>
+      <p class="home-intro">Choose a starting point for the information or help you need.</p>
       <ul class="quick">
         <li><a href="#conditions"><i class="ic" data-ic="brain"></i><b>Understanding neurological conditions</b> <span>Plain-language guides to symptoms, daily life and care</span></a></li>
         <li><a href="#caregivers"><i class="ic" data-ic="care"></i><b>Finding caregiver support</b> <span>Getting started, daily guidance, respite and support groups</span></a></li>
