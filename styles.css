@@ -306,7 +306,7 @@ footer{padding-bottom:96px}
 .team .dots{list-style:disc}.team h3{word-spacing:.08em}@media(min-width:681px) and (max-width:1000px){.team>li:first-child{grid-column:1/-1}}
 
 /* ---------- benefits and everyday support ---------- */
-.wide{display:none}@media(max-width:1279px),(min-width:1600px){.wide{display:inline}}
+#nav .wide{display:none}#nav .drop,#nav a{flex:none}@media(max-width:1279px){#nav .wide{display:inline}#nav .drop>a{flex:1}}
 .doors.four .door{padding:30px 34px}.doors .ic{margin-bottom:12px}
 .kind{display:inline-flex;align-items:center;min-height:32px;padding:.2em .85em;border-radius:999px;border:2px solid var(--vio);background:#fff;color:var(--navy);font:600 1rem/1.2 var(--head)}.kind.partner{background:var(--navy);border-color:var(--navy);color:#fff}.kind.affiliate{background:var(--pinkh);border-color:#b06fb0}.kind.sponsored{background:#fff3cf;border-color:#a67c00}
 .kinds{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}.note .kind{margin-right:6px}
