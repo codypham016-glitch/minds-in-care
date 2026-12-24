@@ -2,7 +2,7 @@
 const CONFIG = {
   // Full address of the published site, e.g. "https://www.mindsincare.org/".
   // Used for the QR code on printable guides. Left blank, the site uses the address it is opened from.
-  siteUrl: "",
+  siteUrl: "https://mindsincare.org/",
 
   // Public contact address. Left blank, no email address is shown anywhere.
   contactEmail: "",

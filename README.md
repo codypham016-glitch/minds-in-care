@@ -3,6 +3,11 @@
 A plain website: no build step, no database, no accounts. It is hosted on GitHub Pages: every change saved to the
 `main` branch goes live within a few minutes. The same folder also works on any other static host.
 
+The address is `mindsincare.org`, registered at Porkbun. Its DNS records there point to `codypham016-glitch.github.io`,
+and the `CNAME` file here tells GitHub Pages which domain to use, so keep that file. If the address ever changes, update
+`CNAME`, `siteUrl` in `data/config.js`, `SITE` in `tools/build-pages.js`, the canonical link in `index.html` and the
+partnership PDF, then rebuild the reading pages.
+
 ## Settings
 Open `data/config.js` to change:
 

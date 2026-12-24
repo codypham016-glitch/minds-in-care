@@ -2,7 +2,7 @@
    from the main site, so search engines and AI tools can read content that app.js normally draws.
    Run from the repository folder after any content change:  node tools/build-pages.js   (needs Playwright) */
 const fs=require("fs"),path=require("path"),http=require("http"),{chromium}=require("playwright");
-const ROOT=path.resolve(__dirname,".."),SITE="https://codypham016-glitch.github.io/minds-in-care/",TODAY=new Date().toISOString().slice(0,10);
+const ROOT=path.resolve(__dirname,".."),SITE="https://mindsincare.org/",TODAY=new Date().toISOString().slice(0,10);
 const PAGES={conditions:"conditions/index.html",find:"resources.html",caregivers:"caregivers.html",financial:"financial-assistance.html",local:"local-services.html","brain-health":"brain-health.html",initiatives:"initiatives.html",network:"resource-network.html",partnerships:"partnerships.html","get-involved":"get-involved.html",about:"about.html",contact:"contact.html",accessibility:"accessibility-and-privacy.html"};
 const TITLES={find:"Resource directory",conditions:"Neurological conditions, A to Z"};
 const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
