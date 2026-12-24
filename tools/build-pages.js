@@ -3,7 +3,7 @@
    Run from the repository folder after any content change:  node tools/build-pages.js   (needs Playwright) */
 const fs=require("fs"),path=require("path"),http=require("http"),{chromium}=require("playwright");
 const ROOT=path.resolve(__dirname,".."),SITE="https://mindsincare.org/",TODAY=new Date().toISOString().slice(0,10);
-const PAGES={conditions:"conditions/index.html",find:"resources.html",caregivers:"caregivers.html",financial:"financial-assistance.html",local:"local-services.html","brain-health":"brain-health.html",initiatives:"initiatives.html",network:"resource-network.html",partnerships:"partnerships.html","get-involved":"get-involved.html",about:"about.html",contact:"contact.html",accessibility:"accessibility-and-privacy.html"};
+const PAGES={conditions:"conditions/index.html",find:"resources.html",caregivers:"caregivers.html",financial:"financial-assistance.html",local:"local-services.html","brain-health":"brain-health.html",benefits:"benefits.html",relax:"relaxation-and-respite.html",supplies:"everyday-care-supplies.html",offers:"caregiver-discounts.html",products:"recommended-products.html","benefits-card":"benefits-card.html",business:"partner-with-us.html",initiatives:"initiatives.html",network:"resource-network.html",partnerships:"partnerships.html","get-involved":"get-involved.html",about:"about.html",contact:"contact.html",accessibility:"accessibility-and-privacy.html"};
 const TITLES={find:"Resource directory",conditions:"Neurological conditions, A to Z"};
 const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 const TYPES={".html":"text/html",".js":"text/javascript",".css":"text/css",".svg":"image/svg+xml"};
@@ -30,12 +30,12 @@ return `<!DOCTYPE html>
 <a class="skip" href="#main">Skip to main content</a>
 <div class="quickbar"><div class="wrap"><p><b>Help now</b> <a href="tel:911">9-1-1<span class="x">emergency</span></a> <a href="tel:988">9-8-8<span class="x">crisis support</span></a> <a href="tel:211">2-1-1<span class="x">Texas services</span></a></p></div></div>
 <header class="phead"><div class="wrap"><a class="brand" href="${up||"./"}"><img src="${up}assets/logo.svg" alt="Minds in Care, home" width="104" height="84"></a>
-<nav aria-label="Main"><a href="${up}conditions/">Conditions</a><a href="${up}resources.html">Resources</a><a href="${up}caregivers.html">Caregivers</a><a href="${up}about.html">About us</a><a href="${up}site-map.html">All pages</a></nav>
+<nav aria-label="Main"><a href="${up}conditions/">Conditions</a><a href="${up}resources.html">Resources</a><a href="${up}caregivers.html">Caregivers</a><a href="${up}benefits.html">Benefits</a><a href="${up}about.html">About us</a><a href="${up}site-map.html">All pages</a></nav>
 <a class="btn small" href="${up||"./"}${live}">Open the full website</a></div></header>
 <main id="main">
 ${body}
 </main>
-<footer><div class="wrap pfoot"><p><b>Minds in Care.</b> Educate. Support. Empower.</p><p>Minds in Care shares educational information, not medical advice. Listings are independent resources and do not imply partnership or endorsement.</p><p><a href="${up||"./"}">Home</a> <a href="${up}site-map.html">All pages</a> <a href="${up}contact.html">Contact</a></p></div></footer>
+<footer><div class="wrap pfoot"><p><b>Minds in Care.</b> Educate. Support. Empower.</p><p>Minds in Care shares educational information, not medical advice. Listings are independent resources and do not imply partnership or endorsement. Affiliate links and sponsored items are always labeled.</p><p><a href="${up||"./"}">Home</a> <a href="${up}site-map.html">All pages</a> <a href="${up}contact.html">Contact</a></p></div></footer>
 </body>
 </html>
 `}
@@ -61,6 +61,8 @@ for(const v of Object.keys(FILE)){
     const map=h=>{let f=FILE[h],a="";if(!f){const k=conds.find(k=>h.startsWith(k+"-"));if(k){f=FILE[k];a="#"+h}else if(h.startsWith("conditions-")){f=FILE.conditions}else if(h==="suggest"){return base+"#suggest"}else if(FILE[idPage[h]]){f=FILE[idPage[h]];a="#"+h}}
       if(!f)return base+(h==="home"?"":"#"+h);if(f===file)return a||"#main";return (up+f).replace(/index\.html$/,"")+a};
     $$("form").forEach(f=>{const id=f.closest("[id]:not(form)")?.id;if(!f.dataset.form)return f.remove();const d=document.createElement("p");d.innerHTML=`<a class="btn" href="${base}#${id&&idPage[id]?id:v}">Open the form</a>`;f.replaceWith(d)});
+    /* these copies do not refresh themselves, so leave out prices and say when offers were copied */
+    if(v==="products"||v==="offers"||v==="relax"){$$(".price").forEach(e=>e.classList.add("noprint"));const n=document.createElement("p");n.className="callout";n.innerHTML=`This is a copy made on ${new Date().toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric"})}. <a href="${base}#${v}">Open the live page</a> for ${v==="products"?"prices":"current offers"}.`;$$(".band .wrap")[0].prepend(n)}
     $$("svg,.art,.noprint,.jump,button,input,select,textarea,script,.vh,#fbox,#az-g,[role=status],.azf,template").forEach(e=>e.remove());
     $$("[hidden]").forEach(e=>e.classList.contains("panel")||e.getAttribute("role")==="tabpanel"?e.removeAttribute("hidden"):e.remove());
     $$("details").forEach(e=>e.setAttribute("open",""));

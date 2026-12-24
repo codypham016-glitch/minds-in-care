@@ -1,6 +1,7 @@
 # Minds in Care website
 
-A plain website: no build step, no database, no accounts. It is hosted on GitHub Pages: every change saved to the
+A plain website: no build step, and it works without a database. An optional free database runs the
+benefits dashboard (see "Benefits and the admin dashboard"). It is hosted on GitHub Pages: every change saved to the
 `main` branch goes live within a few minutes. The same folder also works on any other static host.
 
 The address is `mindsincare.org`, registered at Porkbun. Its DNS records there point to `codypham016-glitch.github.io`,
@@ -16,6 +17,7 @@ Open `data/config.js` to change:
 | `contactEmail` | Public address shown on the Contact page |
 | `formEndpoint` | Address from a form service such as Formspree. Until this is set, forms tell visitors that nothing was sent |
 | `siteUrl` | Your final web address, used for the QR code on printed guides |
+| `supabaseUrl`, `supabaseKey` | The optional database. Use only the publishable (or anon) key |
 | `partners` | Organizations with a formal agreement. Leave empty until then |
 | `leaders` | Founder, adviser and others who have agreed to be listed. `link` takes a LinkedIn address |
 | `team` | Leadership roles. A role shows as "Open position" until you add someone to its `people` list |
@@ -23,7 +25,7 @@ Open `data/config.js` to change:
 ## Connecting the forms
 1. Create an account at formspree.io with the inbox that should receive messages, and make one form there.
 2. Copy its address (it looks like `https://formspree.io/f/abcdwxyz`) into `formEndpoint`.
-3. On the live site, send one test through each form: Partnerships, Get Involved, Contact, and Suggest a listing.
+3. On the live site, send one test through each form: Partnerships, Partner With Minds in Care, Get Involved, Contact, and Suggest a listing.
    Each message includes a `form` line saying which one it came from.
 
 Check Formspree's current monthly message limit for your plan. Forms send only from the live website, not from the Claude preview.
@@ -64,6 +66,37 @@ Every condition also has a starting page at `#start-` plus its web name, such as
 The five program areas are listed under "Our programs at a glance" on the initiatives page in `index.html`. Each has a label: `st open` (Open now), `st dev` (In development) or `st plan` (Planned). Volunteer roles on the Get Involved page use the same labels. When a program starts, change its label in both places, then update the matching reply in `ANSWERS` in `app.js` and the overview in `print/partnership-overview.html`.
 
 Do not collect Caregiver Voices answers until an adult advisor has reviewed the questions and the privacy plan.
+
+## Benefits and the admin dashboard
+
+The Benefits section is drawn by `benefits.js` from `data/benefits.js`. The rules at the top of that file explain every field. In short:
+
+- List only offers and products you have confirmed. No samples, and no partner without a dated agreement.
+- An offer shows only while its status is `active` and its last day has not passed. After 120 days it says "Due for a recheck".
+- A product's price is hidden 45 days after it was checked. Products run from lowest to highest price. Affiliate and sponsored items get a label and never move up.
+- Use a logo or product picture only with permission. Without one, an icon is shown.
+
+**Turning on the dashboard (free).** The dashboard is at `/admin.html`. It is not linked from the site.
+
+1. Create a free project at supabase.com.
+2. In the SQL editor, run `supabase/schema.sql`, then `supabase/seed.sql`, which copies in the listings already on the site.
+3. Under Authentication, turn off new sign-ups. Then add your own user with a strong password.
+4. Run the last line of `schema.sql` with that user's email address to make the login an administrator.
+5. Put the project address and the **publishable** key in `data/config.js`. Never use a `secret` or `service_role` key: this repository is public.
+
+From then on the site reads offers and products from the database. If the database cannot be reached, it shows `data/benefits.js` instead, so when you take down a listing that is also in that file, take it out there too. Supabase pauses free projects after about a week with little activity. Business requests still arrive by email through Formspree while it is paused.
+
+| Table | Holds | Who can read it |
+| --- | --- | --- |
+| `partnership_applications` | What businesses send through the form | Administrators |
+| `business_partners` | Businesses, contact details, agreement date | Administrators. Visitors see active partners without contact details |
+| `offers` | Discounts, how to redeem them, last day | Administrators. Visitors see active, in-date offers |
+| `products` | Products, price, date checked | Administrators. Visitors see active products |
+| `affiliate_links`, `sponsored_placements` | Paid relationships. An active one adds the label | Administrators |
+| `admins` | Which logins are administrators | Each user sees only their own row |
+
+The access rules are in the database itself, not only in the page. If you change `schema.sql`, test that a signed-out visitor still cannot read applications.
+After editing `data/benefits.js`, run `node tools/build-seed.js` to refresh `seed.sql`.
 
 ## Reading pages for search engines and AI tools
 

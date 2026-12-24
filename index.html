@@ -12,7 +12,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fredoka:wght@500;600&display=swap">
-<link rel="stylesheet" href="styles.css?v=20261224a">
+<link rel="stylesheet" href="styles.css?v=20261224b">
 </head>
 <body>
 <!-- artwork traced from the logo -->
@@ -30,6 +30,7 @@
       <a href="#home">Home</a>
       <div class="drop"><a href="#conditions">Conditions</a><button type="button" aria-expanded="false" aria-controls="m-cond" aria-label="Show the Conditions menu"></button><div class="panel" id="m-cond"></div></div>
       <div class="drop"><a href="#hub">Resource Hub</a><button type="button" aria-expanded="false" aria-controls="m-hub" aria-label="Show the Resource Hub menu"></button><div class="panel" id="m-hub"></div></div>
+      <div class="drop"><a href="#benefits">Benefits<span class="wide"> &amp; Everyday Support</span></a><button type="button" aria-expanded="false" aria-controls="m-ben" aria-label="Show the Benefits menu"></button><div class="panel" id="m-ben"></div></div>
       <div class="drop"><a href="#initiatives">Our Initiatives</a><button type="button" aria-expanded="false" aria-controls="m-init" aria-label="Show the Our Initiatives menu"></button><div class="panel" id="m-init"></div></div>
       <div class="drop"><a href="#partnerships">Partnerships</a><button type="button" aria-expanded="false" aria-controls="m-part" aria-label="Show the Partnerships menu"></button><div class="panel" id="m-part"></div></div>
       <div class="drop"><a href="#get-involved">Get Involved</a><button type="button" aria-expanded="false" aria-controls="m-give" aria-label="Show the Get Involved menu"></button><div class="panel" id="m-give"></div></div>
@@ -113,6 +114,18 @@
         <li><a href="#financial" data-heart="fin"><span>kinds of help with costs</span></a></li>
         <li><a href="#finder" data-heart="ask"><span>questions to reach your own short list</span></a></li>
       </ul>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap">
+      <h2>Everyday support for caregivers</h2>
+      <div class="tiles">
+        <a href="#relax"><i class="ic" data-ic="cup"></i><b>Take a break</b> <span>Low-cost outings and respite care</span></a>
+        <a href="#supplies"><i class="ic" data-ic="bag"></i><b>Care supplies</b> <span>What helps and what to compare</span></a>
+        <a href="#offers"><i class="ic" data-ic="tag"></i><b>Save money</b> <span>Confirmed discounts and offers</span></a>
+        <a href="#products"><i class="ic" data-ic="box"></i><b>Compare products</b> <span>Practical items by everyday need</span></a>
+      </div>
     </div>
   </div>
 
@@ -332,13 +345,94 @@
 <section data-page="start" hidden><div id="start"></div></section>
 <section data-page="guide" hidden><div class="band"><div class="wrap" id="guide"></div></div></section>
 
+<!-- BENEFITS & EVERYDAY SUPPORT -->
+<section data-page="benefits" data-title="Benefits &amp; Everyday Support" hidden>
+  <div class="head pinkh"><div class="wrap withart"><div><h1>Benefits &amp; Everyday Support</h1><p class="lead">Caring for someone takes time, energy and money. Find a way to rest, supplies that help at home, and savings you can use.</p></div><div class="art" data-scene="perks"></div></div></div>
+  <div class="band"><div class="wrap"><h2>What would help today?</h2>
+    <div class="doors four">
+      <a class="door lavb" href="#relax"><i class="ic" data-ic="cup"></i><b>Relaxation and respite</b> <span>Low-cost outings, and people who can step in while you rest.</span></a>
+      <a class="door pinkb" href="#supplies"><i class="ic" data-ic="bag"></i><b>Everyday care supplies</b> <span>What each item is for and what to compare before you buy.</span></a>
+      <a class="door pinkb" href="#offers"><i class="ic" data-ic="tag"></i><b>Discounts and offers</b> <span><span data-ben="offers"></span> confirmed ways to save, with who qualifies and how to use each one.</span></a>
+      <a class="door lavb" href="#products"><i class="ic" data-ic="box"></i><b>Recommended products</b> <span><span data-ben="products"></span> practical items, grouped by everyday need.</span></a>
+    </div></div></div>
+  <div class="band lilac" id="benefits-labels"><div class="wrap"><h2>Know what you are looking at</h2><p class="sub">Every offer carries one of these labels.</p><dl class="kindlist" id="kinds"></dl></div></div>
+  <div class="band deepb" id="benefits-promise"><div class="wrap"><h2>What you can count on</h2>
+    <ul class="count-on">
+      <li><i data-flat="shield"></i><div><h3>Your health stays private</h3><p>We do not sell or share health information with businesses, and we never ask for a diagnosis here.</p></div></li>
+      <li><i data-flat="tick"></i><div><h3>Confirmed before it is listed</h3><p>Each offer shows the date we confirmed it. Offers past their end date are hidden.</p></div></li>
+      <li><i data-flat="coin"></i><div><h3>Money does not move the list</h3><p>Payment never changes the order of offers or products, or what the Resource Hub recommends.</p></div></li>
+      <li><i data-flat="tag"></i><div><h3>Paid links are marked</h3><p>Affiliate links and sponsored items are labeled beside the link. There are none on the site today.</p></div></li>
+      <li><i data-flat="pulse"></i><div><h3>No medical claims</h3><p>Products here are everyday aids. They are not treatments, and we do not say what suits your condition.</p></div></li>
+      <li><i data-flat="chat"></i><div><h3>Easy to correct</h3><p>Choose “Report a problem” on any listing if a price or offer has changed.</p></div></li>
+    </ul></div></div>
+  <div class="band"><div class="wrap doors">
+    <a class="door lavb" href="#benefits-card"><i class="ic" data-ic="card"></i><b>Benefits Card</b> <span>One place for partner offers and how to use them. It is ready for our first business partners.</span></a>
+    <a class="door pinkb" href="#business"><i class="ic" data-ic="office"></i><b>Partner With Minds in Care</b> <span>Own or work for a business? Offer something kind to caregivers near you.</span></a>
+  </div></div>
+</section>
+
+<section data-page="relax" data-title="Relaxation and respite" hidden>
+  <div class="head lavb"><div class="wrap withart"><div><p class="crumb"><a href="#benefits">Benefits &amp; Everyday Support</a></p><h1>Relaxation and respite</h1><p class="lead">An hour outdoors, a quiet afternoon or a call with someone who understands. Rest is part of caring well.</p></div><div class="art" data-scene="mug"></div></div></div>
+  <div class="band"><div class="wrap"><h2>Low-cost ways to take a break</h2><p class="sub">These are open to the public. None of these organizations is a Minds in Care partner.</p><div class="deals" id="rl-list"></div></div></div>
+  <div class="band lilac" id="relax-respite"><div class="wrap"><h2>Someone to step in while you rest</h2><p class="sub">Respite care gives you time away while your family member is looked after.</p><div data-list="carepartners,haps-respite,easter-seals-respite,arch"></div><p class="acts"><a class="btn line" href="#financial-respite">Help paying for respite care</a></p></div></div>
+  <div class="band pinkb" id="relax-local"><div class="wrap"><h2>Treats we hope to add</h2><p class="sub">We are inviting Houston-area businesses to offer something for caregivers. Offers will appear here once a business has agreed and we have confirmed the details.</p><ul class="wants" id="rl-want"></ul><p class="acts"><a class="btn" href="#business">Partner With Minds in Care</a></p></div></div>
+</section>
+
+<section data-page="supplies" data-title="Everyday care supplies" hidden>
+  <div class="head navyb"><div class="wrap withart"><div><p class="crumb"><a href="#benefits">Benefits &amp; Everyday Support</a></p><h1>Everyday care supplies</h1><p class="lead">A plain guide to the things that make care at home easier, and what to compare before you spend money.</p></div><div class="art" data-scene="shelf"></div></div></div>
+  <div class="jump"><nav class="wrap scroll" aria-label="On this page"><a href="#supplies-guide">Supplies</a><a href="#supplies-changes">By everyday change</a><a href="#supplies-ask">Ask first</a><a href="#supplies-save">Pay less</a></nav></div>
+  <div class="band" id="supplies-guide"><div class="wrap"><h2>What do you need help with?</h2><div class="chips" id="su-chips" role="group" aria-label="Choose an everyday situation"></div><p class="count gap" id="su-n" role="status"></p><div id="su-list"></div></div></div>
+  <div class="band lilac" id="supplies-changes"><div class="wrap split"><div><h2>Ideas for everyday changes</h2><p>Several conditions can bring the same daily challenge. These are general ideas to talk over, not advice for one person.</p></div><div id="su-change"></div></div></div>
+  <div class="band deepb" id="supplies-ask"><div class="wrap split"><div><h2>Ask a professional before you buy these</h2><p>The wrong type or fit can cause harm. A doctor, pharmacist, or occupational or physical therapist can help you choose.</p></div><ul class="dots"><li>Medicines, eye drops, vitamins and supplements</li><li>Wheelchairs, walkers, lifts and braces</li><li>Bed rails, which can trap or injure someone</li><li>Special cushions or mattresses for pressure sores, and wound supplies</li><li>Thickened drinks and feeding equipment</li><li>Compression stockings</li></ul></div><div class="wrap"><p class="after">Learn more from MedlinePlus: <a href="https://medlineplus.gov/assistivedevices.html" target="_blank" rel="noopener">assistive devices</a> and <a href="https://medlineplus.gov/urinaryincontinence.html" target="_blank" rel="noopener">bladder leaks</a>.</p></div></div>
+  <div class="band" id="supplies-save"><div class="wrap"><h2>Ways to pay less</h2><ul class="dots"><li>Ask Medicaid, Medicare or your health plan whether it covers a supply before you buy it.</li><li>Ask for samples, and check the return policy on anything that has to fit.</li><li>Call one of these services and ask about free supplies or equipment near you.</li></ul><div data-list="tx211,harris-aaa,hgac-aaa"></div><p class="acts"><a class="btn" href="#financial">All help with costs</a><a class="btn line" href="#products">Compare products</a></p></div></div>
+</section>
+
+<section data-page="offers" data-title="Discounts and offers" hidden>
+  <div class="head pinkh slim"><div class="wrap withart"><div><p class="crumb"><a href="#benefits">Benefits &amp; Everyday Support</a></p><h1>Caregiver discounts and offers</h1>
+    <form class="search" id="of-form" role="search"><label for="of-q">Search discounts and offers</label><div><input id="of-q" type="search" placeholder="Try “parks” or “phone”" autocomplete="off" enterkeyhint="search"><button class="btn">Search</button></div></form></div><div class="art" data-scene="tags"></div></div></div>
+  <div class="band tight"><div class="wrap"><form class="ofilters" id="of-filters" aria-label="Filter offers"></form>
+    <p class="count" id="of-count" role="status"></p><div class="deals" id="of-list"></div>
+    <p class="callout gap">The organization decides who qualifies, and offers can change without notice. Please confirm before you travel or pay. <a href="#benefits-labels">What the labels mean</a></p></div></div>
+</section>
+
+<section data-page="products" data-title="Recommended products" hidden>
+  <div class="head lavb"><div class="wrap withart"><div><p class="crumb"><a href="#benefits">Benefits &amp; Everyday Support</a></p><h1>Recommended products</h1><p class="lead">Practical items for daily care, with a lower-cost choice marked where we list more than one.</p></div><div class="art" data-scene="lens"></div></div></div>
+  <div class="band tight"><div class="wrap"><div class="howpick"><p><b>How we choose.</b> We look for everyday items with clear descriptions and a listed price. We have not tested them, and we earn nothing from these links today.</p><p>Items run from the lowest price to the highest. Payment never changes the order. Products are not treatments, so <a href="#supplies-ask">ask a professional about health equipment</a>.</p></div>
+    <div class="chips" id="pr-chips" role="group" aria-label="Choose an everyday need"></div><div id="pr-list"></div></div></div>
+</section>
+
+<section data-page="benefits-card" data-title="Benefits Card" hidden>
+  <div class="head deepb"><div class="wrap cardhead"><div><p class="crumb"><a href="#benefits">Benefits &amp; Everyday Support</a></p><h1>Minds in Care Benefits Card</h1><p class="lead">Open this page at a partner business to see its caregiver offer and how to use it. No sign-up is needed.</p></div>
+    <div class="bcard"><div><img src="assets/logo-light.svg" alt="" width="104" height="84"><b>Benefits Card</b></div><p>For family caregivers</p><p class="bstate" id="bc-state"></p></div></div></div>
+  <div class="band"><div class="wrap"><h2>Partner offers</h2><div id="bc-list"></div></div></div>
+  <div class="band lilac"><div class="wrap"><h2>How it will work</h2><ol class="steps three numd"><li><i class="ic" data-ic="office"></i><h3>A business agrees</h3> <p>It tells us in writing what it will offer, who can use it and when it ends.</p></li><li><i class="ic" data-ic="tick"></i><h3>We confirm it</h3> <p>Someone at Minds in Care reviews the details before the offer is listed.</p></li><li><i class="ic" data-ic="card"></i><h3>You show this page</h3> <p>Follow the steps beside the offer, such as showing the page or giving a code.</p></li></ol></div></div>
+  <div class="band"><div class="wrap split"><div><h2>Good to know</h2></div><ul class="dots"><li>This card is not a guarantee. Only the businesses listed on this page have agreed to give an offer.</li><li>It is not insurance, a payment card or proof of identity.</li><li>We do not ask for your name or keep a record of what you use.</li><li>A member check may be added later. We will explain it here first.</li></ul></div></div>
+</section>
+
+<section data-page="business" data-title="Partner With Minds in Care" hidden>
+  <div class="head navyb"><div class="wrap withart"><div><p class="crumb"><a href="#benefits">Benefits &amp; Everyday Support</a></p><h1>Partner With Minds in Care</h1><p class="lead">We welcome businesses that want to make life a little easier for caregivers and families. A small, reliable offer is a good place to start.</p><p class="acts"><a class="btn pink" href="#business-apply">Tell us your idea</a></p></div><div class="art" data-scene="shop"></div></div></div>
+  <div class="band" id="business-ways"><div class="wrap"><h2>Ways to take part</h2>
+    <dl class="topics six">
+      <div><i class="ic" data-ic="tag"></i><dt>Give a discount</dt><dd>Offer caregivers a set saving, in person or online.</dd></div>
+      <div><i class="ic" data-ic="cup"></i><dt>Offer a service or experience</dt><dd>A free coffee, a massage, a class or a meal.</dd></div>
+      <div><i class="ic" data-ic="bag"></i><dt>Donate products or supplies</dt><dd>Everyday items that families use, given in kind.</dd></div>
+      <div><i class="ic" data-ic="care"></i><dt>Sponsor caregiver appreciation</dt><dd>Help fund the thank-you packages we are developing.</dd></div>
+      <div><i class="ic" data-ic="box"></i><dt>Support Family Resource Packages</dt><dd>Contribute items or printing for families after a diagnosis.</dd></div>
+      <div><i class="ic" data-ic="people"></i><dt>Join a community campaign</dt><dd>Host a supply drive or help raise awareness locally.</dd></div>
+      <div><i class="ic" data-ic="link"></i><dt>Set up an affiliate relationship</dt><dd>A labeled link that may support our work when someone buys.</dd></div>
+    </dl></div></div>
+  <div class="band lilac" id="business-steps"><div class="wrap"><h2>What happens after you write to us</h2><ol class="steps numd"><li><h3>We read it</h3> <p>Your request goes to our team. Nothing is published automatically.</p></li><li><h3>We talk</h3> <p>We ask questions and agree on the offer, the terms and any end date.</p></li><li><h3>You approve</h3> <p>You confirm the wording, and permission for your logo, in writing.</p></li><li><h3>It goes live</h3> <p>We list the offer, then check it again over time.</p></li></ol></div></div>
+  <div class="band deepb"><div class="wrap split"><div><h2>What we protect</h2><p>Caregivers trust us because these lines do not move.</p></div><ul class="dots"><li>Payment cannot influence the Resource Hub or our health information.</li><li>We do not sell or share visitors’ health information.</li><li>Sponsored items and affiliate links are always labeled.</li><li>We do not publish medical claims about products.</li></ul></div></div>
+  <div class="band" id="business-apply"><div class="wrap formwrap"><div><h2>Start a conversation</h2><p>Tell us about your business and what you have in mind. A rough idea is enough.</p><p>Please send business details only, and leave out anyone’s health information.</p><p>Are you a nonprofit, clinic or school? <a href="#partnerships-join">Use the partnership form.</a></p></div><form data-form="business" novalidate></form></div></div>
+</section>
+
 <!-- INITIATIVES -->
 <section data-page="initiatives" data-title="Our initiatives" hidden>
   <div class="head deepb"><div class="wrap withart"><div><h1>Our initiatives</h1><p class="lead">We work to make reliable neurological health resources easier to find, and practical support easier for families and caregivers to receive.</p></div><div class="art" data-scene="gift"></div></div></div>
   <div class="band" id="initiatives-status"><div class="wrap"><h2>Our programs at a glance</h2><p class="sub">Each program is labeled so you know what you can use today and what is still ahead.</p>
     <div class="progs">
       <div class="prog"><div><i data-flat="lens"></i><h3>Digital Resource Access</h3><p>Clear information and trusted services in one free place.</p></div><ul><li><a href="#hub">Resource Hub</a><span class="st open">Open now</span></li><li><a href="#finder">Guided resource finder</a><span class="st open">Open now</span></li><li><a href="#conditions">Condition guides</a><span class="st open">Open now</span></li><li><a href="#financial">Financial assistance directory</a><span class="st open">Open now</span></li><li><a href="#local">Local support directory</a><span class="st open">Open now</span></li></ul></div>
-      <div class="prog"><div><i data-flat="box"></i><h3>Family and Caregiver Support</h3><p>Recognition and practical help that people can hold.</p></div><ul><li><a href="#initiatives-caregiver">Caregiver Appreciation Packages</a><span class="st dev">In development</span></li><li><a href="#initiatives-family">Family Resource Packages</a><span class="st dev">In development</span></li><li><a href="#initiatives-voices">Caregiver Voices Project</a><span class="st plan">Planned</span></li><li><a href="#initiatives-steps">Package requests and delivery</a><span class="st plan">Planned</span></li></ul></div>
+      <div class="prog"><div><i data-flat="box"></i><h3>Family and Caregiver Support</h3><p>Recognition and practical help that people can hold.</p></div><ul><li><a href="#initiatives-caregiver">Caregiver Appreciation Packages</a><span class="st dev">In development</span></li><li><a href="#initiatives-family">Family Resource Packages</a><span class="st dev">In development</span></li><li><a href="#benefits">Everyday supplies and discounts directory</a><span class="st open">Open now</span></li><li><a href="#benefits-card">Benefits Card and business offers</a><span class="st dev">In development</span></li><li><a href="#initiatives-voices">Caregiver Voices Project</a><span class="st plan">Planned</span></li><li><a href="#initiatives-steps">Package requests and delivery</a><span class="st plan">Planned</span></li></ul></div>
       <div class="prog"><div><i data-flat="bulb"></i><h3>Education and Awareness</h3><p>Free learning, led by people qualified to teach it.</p></div><ul><li><a href="#guides">Printable guides and materials</a><span class="st open">Open now</span></li><li><a href="#initiatives-education">Brain Health Education Program</a><span class="st plan">Planned</span></li><li><a href="#initiatives-education">Expert-led virtual presentations</a><span class="st plan">Planned</span></li><li><a href="#initiatives-education">Awareness campaigns</a><span class="st plan">Planned</span></li></ul></div>
       <div class="prog"><div><i data-flat="people"></i><h3>Community Engagement</h3><p>Hands-on ways for students and neighbors to help.</p></div><ul><li><a href="#get-involved-roles">Resource Research Volunteers</a><span class="st open">Open now</span></li><li><a href="#get-involved-roles">Community Care Package Drives</a><span class="st dev">In development</span></li><li><a href="#get-involved-roles">Brain Health Awareness Projects</a><span class="st plan">Planned</span></li><li><a href="#get-involved-roles">Caregiver Appreciation Campaign</a><span class="st plan">Planned</span></li><li><a href="#get-involved-roles">Educational Event Volunteers</a><span class="st plan">Planned</span></li></ul></div>
       <div class="prog"><div><i data-flat="link"></i><h3>Resource Network</h3><p>Organizations and volunteers who keep the Hub useful and accurate.</p></div><ul><li><a href="#network">Resource submissions</a><span class="st open">Open now</span></li><li><a href="#network-steps">Listing reviews and updates</a><span class="st open">Open now</span></li><li><a href="#partnerships">Nonprofit and healthcare partnerships</a><span class="st dev">In development</span></li><li><a href="#partnerships-ways">Distribution partnerships</a><span class="st dev">In development</span></li></ul></div>
@@ -396,7 +490,7 @@
       <div><i class="ic" data-ic="bulb"></i><dt>Education sessions</dt><dd>Provide a qualified speaker or host a session as we plan our education program.</dd></div>
     </dl></div></div>
   <div class="band lilac" id="partnerships-current"><div class="wrap split"><div><h2>Our community partners</h2></div><div data-partners="full"></div></div></div>
-  <div class="band" id="partnerships-join"><div class="wrap formwrap"><div><h2>Become a partner</h2><p>Tell us about your organization and what you have in mind. A rough idea is enough to start.</p><p>Want to help without a formal partnership? <a href="#get-involved">Volunteer or donate supplies.</a></p></div><form data-form="partner" novalidate></form></div></div>
+  <div class="band" id="partnerships-join"><div class="wrap formwrap"><div><h2>Become a partner</h2><p>Tell us about your organization and what you have in mind. A rough idea is enough to start.</p><p>Do you run a business? <a href="#business">See how businesses can take part.</a></p><p>Want to help without a formal partnership? <a href="#get-involved">Volunteer or donate supplies.</a></p></div><form data-form="partner" novalidate></form></div></div>
 </section>
 
 <!-- GET INVOLVED -->
@@ -501,7 +595,8 @@
   <div class="head lavb"><div class="wrap"><h1>Accessibility and privacy</h1></div></div>
   <div class="band"><div class="wrap split"><div><h2>Accessibility</h2></div><div class="prose"><p>This site is built to work with keyboards, screen readers and browser zoom. Body text is set in Atkinson Hyperlegible, a typeface designed by the Braille Institute for readers with low vision.</p><p>If something is hard to use, <a href="#contact">please tell us</a> which page and what happened.</p></div></div></div>
   <div class="band lilac"><div class="wrap split"><div><h2>Privacy</h2></div><div class="prose"><p>The guided finder, search and assistant do not ask for names, diagnoses or medical histories, and what you type or choose is not sent to us. Saved resources and checklist ticks are kept only in your own browser. The assistant is an automated helper that searches this website. If you choose “Search the web”, it sends that question, and later ones this site can’t answer, to Wikipedia until you leave or reload the page. Wikipedia’s own privacy policy then applies. It is not a person.</p><p>If you send a form, it reaches us through an outside form delivery service, and we receive what you type in it. Please leave out private health information. Fonts are loaded from Google Fonts, and links to other organizations follow their own privacy policies.</p></div></div></div>
-  <div class="band"><div class="wrap split"><div><h2>Medical information</h2></div><div class="prose"><p>Content on this site is for general education. It is not medical advice, diagnosis or treatment, and Minds in Care does not provide clinical guidance. Always speak with a qualified health professional about your situation.</p></div></div></div>
+  <div class="band"><div class="wrap split"><div><h2>Businesses, offers and products</h2></div><div class="prose"><p>We do not sell visitor information or share health information with businesses. We do not collect diagnoses or medical histories for marketing. Looking at an offer or the Benefits Card does not tell us who you are. If you follow a link, that business’s own privacy policy applies.</p><p>Affiliate links and sponsored items are labeled where they appear. Payment does not change the order of offers or products, or what the Resource Hub includes.</p><p>When a business fills in the partnership form, we use the details to review and answer the request. An offer is published only after someone at Minds in Care has reviewed and approved it.</p></div></div></div>
+  <div class="band lilac"><div class="wrap split"><div><h2>Medical information</h2></div><div class="prose"><p>Content on this site is for general education. It is not medical advice, diagnosis or treatment, and Minds in Care does not provide clinical guidance. Always speak with a qualified health professional about your situation.</p></div></div></div>
 </section>
 <div class="onward noprint" id="next"></div>
 </main>
@@ -509,11 +604,11 @@
 <footer>
   <div class="wrap foot">
     <div><img src="assets/logo-light.svg" alt="Minds in Care" width="190" height="154" loading="lazy"><p>Educate. Support. Empower.</p></div>
-    <nav aria-label="Resource Hub"><h2>Resource Hub</h2><a href="#find">Find resources</a><a href="#finder">Guided finder</a><a href="#conditions">Conditions</a><a href="#caregivers">Caregiver resources</a><a href="#financial">Financial assistance</a><a href="#local">Local services</a><a href="#guides">Printable guides</a></nav>
-    <nav aria-label="Organization"><h2>Minds in Care</h2><a href="#about">About us</a><a href="#initiatives">Our initiatives</a><a href="#partnerships">Partnerships</a><a href="#get-involved">Get involved</a><a href="#contact">Contact</a><a href="#network">Resource Network</a><a href="#accessibility">Accessibility and privacy</a><a href="site-map.html">All pages</a></nav>
+    <nav aria-label="Resource Hub"><h2>Resource Hub</h2><a href="#find">Find resources</a><a href="#finder">Guided finder</a><a href="#conditions">Conditions</a><a href="#caregivers">Caregiver resources</a><a href="#financial">Financial assistance</a><a href="#local">Local services</a><a href="#guides">Printable guides</a><a href="#supplies">Care supplies</a><a href="#offers">Discounts and offers</a></nav>
+    <nav aria-label="Organization"><h2>Minds in Care</h2><a href="#about">About us</a><a href="#initiatives">Our initiatives</a><a href="#partnerships">Partnerships</a><a href="#get-involved">Get involved</a><a href="#contact">Contact</a><a href="#business">For businesses</a><a href="#network">Resource Network</a><a href="#accessibility">Accessibility and privacy</a><a href="site-map.html">All pages</a></nav>
     <div class="urgent"><h2>Need help now?</h2><p><b>9-1-1</b> for a medical emergency</p><p><b>9-8-8</b> call or text for emotional crisis support</p><p><b>2-1-1</b> for local services in Texas</p><a class="btn line light small" href="#assistant">Ask the assistant</a></div>
   </div>
-  <p class="wrap fine">Minds in Care shares educational information, not medical advice. Listings are independent resources and do not imply partnership or endorsement. <button type="button" class="link" id="motion">Pause animations</button></p>
+  <p class="wrap fine">Minds in Care shares educational information, not medical advice. Listings are independent resources and do not imply partnership or endorsement. Affiliate links and sponsored items are always labeled. <button type="button" class="link" id="motion">Pause animations</button></p>
 </footer>
 <button type="button" class="chat-btn noprint" id="chat-open" aria-expanded="false" aria-controls="chat"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" fill="currentColor"/></svg><span>Ask for help</span></button>
 <section class="chat noprint" id="chat" role="dialog" aria-labelledby="chat-h" hidden>
@@ -523,12 +618,14 @@
 </section>
 <noscript><p class="callout">This page needs JavaScript. You can read everything without it on our <a href="site-map.html">simple pages</a>, including <a href="conditions/">conditions</a>, <a href="resources.html">resources</a> and <a href="about.html">about us</a>. For local help in Texas, dial 2-1-1. The Alzheimer’s Association helpline is 800-272-3900.</p></noscript>
 
-<script src="data/config.js?v=20261224a"></script>
-<script src="data/resources.js?v=20261224a"></script>
-<script src="data/conditions.js?v=20261224a"></script>
-<script src="data/conditions-more.js?v=20261224a"></script>
-<script src="assets/qrcode.js?v=20261224a"></script>
-<script src="visuals.js?v=20261224a"></script>
-<script src="app.js?v=20261224a"></script>
+<script src="data/config.js?v=20261224b"></script>
+<script src="data/resources.js?v=20261224b"></script>
+<script src="data/conditions.js?v=20261224b"></script>
+<script src="data/conditions-more.js?v=20261224b"></script>
+<script src="data/benefits.js?v=20261224b"></script>
+<script src="assets/qrcode.js?v=20261224b"></script>
+<script src="visuals.js?v=20261224b"></script>
+<script src="benefits.js?v=20261224b"></script>
+<script src="app.js?v=20261224b"></script>
 </body>
 </html>

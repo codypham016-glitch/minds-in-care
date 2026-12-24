@@ -12,6 +12,12 @@ const CONFIG = {
   // Left blank, forms say plainly that nothing was sent and offer the message to copy.
   formEndpoint: "https://formspree.io/f/mljnonzj",
 
+  // Database for business applications, offers and products. See "Benefits and the admin dashboard" in README.md.
+  // Left blank, the site uses data/benefits.js and the admin page explains how to connect.
+  // Use only the "publishable" (or "anon") key here. Never paste a "secret" or "service_role" key.
+  supabaseUrl: "",
+  supabaseKey: "",
+
   // Partners that have formally agreed to collaborate. Each entry looks like:
   // { name: "", url: "", does: "", contributes: "", supports: "", helps: "" }
   partners: [],
