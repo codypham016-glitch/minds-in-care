@@ -109,25 +109,39 @@ $$("[data-search]").forEach(f=>f.addEventListener("submit",e=>{e.preventDefault(
 run();
 
 /* ---------- guided finder ---------- */
+/* Conditions the finder offers by name. Each one gathers the listings tagged with any of its condition pages,
+   plus the organizations those pages list in "res". The general caregiver listings in FINDGEN fill in below them. */
+const FINDC={stroke:[["stroke","aphasia"],"stroke"],injury:[["traumatic-brain-injury","concussion","spinal-cord-injury"],"traumatic-brain-injury"],ms:[["multiple-sclerosis"],"multiple-sclerosis"],als:[["als"],"als"],epilepsy:[["epilepsy"],"epilepsy"]};
+/* General caregiver help shown under a condition that has few listings of its own */
+const FINDGEN=["harris-aaa","hgac-aaa","tx211","take-time","hhs-caregivers","fca-texas","fca","can","arch","eldercare","paf","usagov"];
+const FINDLIST=Object.entries(CONDITIONS).sort((a,b)=>a[1].name.localeCompare(b[1].name));
 const QS=[
  ["who","Who are you looking for resources for?",[["caregivers","Myself as a caregiver"],["family","A family member"],["individuals","Myself, as someone affected by a condition"]]],
- ["need","What are you looking for?",[["dem","Dementia and Alzheimer’s resources"],["pd","Parkinson’s resources"],["cp","Cerebral palsy resources"],["money","Financial assistance"],["respite","Caregiver support and respite"],["any","General family resources"]]],
+ ["need","What are you looking for?",[["dem","Dementia and Alzheimer’s resources"],["pd","Parkinson’s resources"],["cp","Cerebral palsy resources"],["stroke","Stroke resources"],["injury","Brain or spinal cord injury resources"],["ms","Multiple sclerosis resources"],["als","ALS resources"],["epilepsy","Epilepsy and seizure resources"],["other","Another condition"],["money","Financial assistance"],["respite","Caregiver support and respite"],["any","General family resources"]]],
  ["place","Where are you located?",[["houston","Greater Houston or Fort Bend"],["texas","Elsewhere in Texas"],["national","Outside Texas"]]]];
-$("#finder-form").innerHTML=QS.map(([n,q,o])=>`<fieldset><legend>${q}</legend>${o.map(([v,t],i)=>`<label class="radio" for="${n}-${i}"><input type="radio" id="${n}-${i}" name="${n}" value="${v}">${t}</label>`).join("")}</fieldset>`).join("")+`<div><button class="btn">Find resources</button> <span class="err" id="finder-err" role="alert"></span></div>`;
+const otherPick=`<div class="finder-other" hidden><label for="finder-cond">Which condition?</label><select id="finder-cond" disabled><option value="">Choose a condition</option>${FINDLIST.map(([k,c])=>`<option value="${k}">${c.name}</option>`).join("")}</select></div>`;
+$("#finder-form").innerHTML=QS.map(([n,q,o])=>`<fieldset><legend>${q}</legend>${o.map(([v,t],i)=>`<label class="radio" for="${n}-${i}"><input type="radio" id="${n}-${i}" name="${n}" value="${v}">${t}</label>`).join("")}${n==="need"?otherPick:""}</fieldset>`).join("")+`<div><button class="btn">Find resources</button> <span class="err" id="finder-err" role="alert"></span></div>`;
+$("#finder-form").addEventListener("change",e=>{if(e.target.name!=="need")return;const on=e.target.value==="other",box=$(".finder-other");box.hidden=!on;$("#finder-cond").disabled=!on;if(on)$("#finder-cond").focus()});
 $("#finder-form").addEventListener("submit",e=>{
-  e.preventDefault();const d=new FormData(e.target),who=d.get("who"),need=d.get("need"),place=d.get("place");
+  e.preventDefault();const d=new FormData(e.target),who=d.get("who"),need=d.get("need"),place=d.get("place"),pickC=need==="other"?$("#finder-cond").value:"";
   const miss=[!who&&"first",!need&&"second",!place&&"third"].filter(Boolean);
-  $("#finder-err").textContent=miss.length?miss.length===3?"Please answer all three questions.":`Please answer the ${miss.join(" and ")} question${miss.length>1?"s":""}.`:"";
-  if(miss.length)return;
+  $("#finder-err").textContent=miss.length?miss.length===3?"Please answer all three questions.":`Please answer the ${miss.join(" and ")} question${miss.length>1?"s":""}.`:need==="other"&&!pickC?"Please choose a condition from the list.":"";
+  if(miss.length||(need==="other"&&!pickC))return;
   const reach={houston:["houston","texas","national"],texas:["texas","national"],national:["national"]}[place];
-  const fit=r=>need==="money"?r.t.includes("financial")||r.h.includes("money")||r.h.includes("benefits"):need==="respite"?r.a.includes("caregivers")&&(r.h.includes("respite")||["fca","can","aarp","alz-helpline","pf-helpline"].includes(r.id)):need==="any"?r.c.includes("any"):need==="dem"?r.c.includes("dem")||r.c.includes("alz"):r.c.includes(need);
-  const sc=r=>(r.t.includes("helpline")?1:0)+(r.t.includes("services")?2:0)+(need==="money"&&r.t.includes("financial")?2:0)+(need==="respite"&&r.h.includes("respite")?r.h[0]==="respite"?5:2:0)+(r.c.includes("any")&&["dem","pd","cp"].includes(need)?-3:0);
+  /* A named condition: its pages, the tags those pages use, and the organizations they list */
+  const cset=FINDC[need]?FINDC[need][0]:pickC?[pickC]:null;
+  const ctags=cset&&new Set(cset.flatMap(k=>[k,CONDITIONS[k].key].filter(Boolean))),cres=cset&&new Set(cset.flatMap(k=>CONDITIONS[k].res||[]));
+  const onC=r=>r.c.some(x=>ctags.has(x))||cres.has(r.id);
+  const fit=r=>cset?onC(r)||FINDGEN.includes(r.id):need==="money"?r.t.includes("financial")||r.h.includes("money")||r.h.includes("benefits"):need==="respite"?r.a.includes("caregivers")&&(r.h.includes("respite")||["fca","can","aarp","alz-helpline","pf-helpline"].includes(r.id)):need==="any"?r.c.includes("any"):need==="dem"?r.c.includes("dem")||r.c.includes("alz"):r.c.includes(need);
+  const sc=r=>(cset&&onC(r)?10:0)+(r.t.includes("helpline")?1:0)+(r.t.includes("services")?2:0)+(need==="money"&&r.t.includes("financial")?2:0)+(need==="respite"&&r.h.includes("respite")?r.h[0]==="respite"?5:2:0)+(r.c.includes("any")&&(["dem","pd","cp"].includes(need)||cset)?-3:0);
   const pick=RESOURCES.filter(r=>reach.includes(r.l)&&r.a.includes(who)&&fit(r));
   const T={houston:"In Greater Houston",texas:"Across Texas",national:"Nationwide"};
-  const rel={dem:["guide-dementia"],pd:["guide-parkinsons"],cp:["guide-cerebral-palsy"],money:["guide-financial"]}[need];
-  const cond={dem:["dementia","our dementia page"],pd:["parkinsons","our Parkinson’s page"],cp:["cerebral-palsy","our cerebral palsy page"],money:["financial","all financial assistance listings"],respite:["caregivers","our caregiver guidance"],any:["hub","the full Resource Hub"]}[need];
+  const ck=FINDC[need]?FINDC[need][1]:pickC;
+  const rel=ck?[guideFor[ck]||"sheet-"+ck]:{dem:["guide-dementia"],pd:["guide-parkinsons"],cp:["guide-cerebral-palsy"],money:["guide-financial"]}[need];
+  const cond=ck?[ck,`our ${low(CONDITIONS[ck].name)} page`]:{dem:["dementia","our dementia page"],pd:["parkinsons","our Parkinson’s page"],cp:["cerebral-palsy","our cerebral palsy page"],money:["financial","all financial assistance listings"],respite:["caregivers","our caregiver guidance"],any:["hub","the full Resource Hub"]}[need];
+  const few=cset&&pick.filter(onC).length<3?`<p>We list only a few organizations for this condition so far, so general caregiver support is included below them.</p>`:"";
   const out=$("#finder-out");
-  out.innerHTML=`<h2 class="gap">Your suggested resources</h2><p>${place==="national"?"These organizations serve people across the country.":"Closest options come first."} You can also read <a href="#${cond[0]}">${cond[1]}</a>${rel?` or <a href="#${rel[0]}">print a guide</a>`:""}.</p>`+
+  out.innerHTML=`<h2 class="gap">Your suggested resources</h2><p>${place==="national"?"These organizations serve people across the country.":"Closest options come first."} You can also read <a href="#${cond[0]}">${cond[1]}</a>${rel?` or <a href="#${rel[0]}">print a guide</a>`:""}.</p>`+few+
    reach.map(l=>{const a=pick.filter(r=>r.l===l).sort((x,y)=>sc(y)-sc(x)).slice(0,5);return a.length?`<div class="group"><h2>${T[l]}</h2>${listings(a)}</div>`:""}).join("");
   out.focus({preventScroll:true});out.scrollIntoView({block:"start"});
 });
