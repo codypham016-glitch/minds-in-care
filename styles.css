@@ -341,3 +341,19 @@ footer{padding-bottom:96px}
 [data-page="home"] .home-intro{color:#dfe2f5;margin:0}
 [data-page="home"] .home-intro+.quick{margin-top:18px}
 @media(max-width:680px){[data-page="home"] .hero-art{max-width:260px;justify-self:center}}
+
+/* caregiver stories */
+.stories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:24px}
+.story{background:#fff;border:2px solid var(--lav);border-radius:28px;padding:26px 28px 20px}
+.story h3{margin:0 0 .5em;font-size:1.35rem;color:var(--navy)}
+.story p{overflow-wrap:anywhere}
+.story .by{display:flex;flex-wrap:wrap;gap:4px 16px;border-top:2px solid var(--lav);padding-top:12px;margin:16px 0 0;color:var(--mute);font-size:1rem}
+.story .by b{color:var(--navy)}
+.helpeds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:24px}
+.helped{margin:0;background:#fff;border-radius:24px 24px 24px 6px;padding:22px 26px}
+.helped blockquote{margin:0;font:500 1.15rem/1.4 var(--head);color:var(--navy)}
+.helped figcaption{margin-top:10px;color:var(--mute)}
+#st-form{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-content:start}
+#st-form .hint{margin:0 0 .4em;color:var(--mute);font-size:1rem}
+#st-form fieldset .err{clear:both}
+@media(max-width:900px){.stories,.helpeds{grid-template-columns:minmax(0,1fr)}}

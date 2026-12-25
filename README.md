@@ -15,6 +15,7 @@ Open `data/config.js` to change:
 | Setting | What it does |
 | --- | --- |
 | `contactEmail` | Public address shown on the Contact page |
+| `storiesOpen` | Opens the caregiver stories form. Leave `false` until it has been reviewed (see "Caregiver stories") |
 | `formEndpoint` | Address from a form service such as Formspree. Until this is set, forms tell visitors that nothing was sent |
 | `siteUrl` | Your final web address, used for the QR code on printed guides |
 | `supabaseUrl`, `supabaseKey` | The optional database. Use only the publishable (or anon) key |
@@ -79,7 +80,7 @@ The Benefits section is drawn by `benefits.js` from `data/benefits.js`. The rule
 **The dashboard** is at `/admin.html`. It is not linked from the site. The database is a free Supabase project named `minds-in-care`, and steps 2 and 5 below are done for it. The full list is here in case the project ever has to be set up again.
 
 1. Create a free project at supabase.com.
-2. In the SQL editor, run `supabase/schema.sql`, then `supabase/seed.sql`, which copies in the listings already on the site.
+2. In the SQL editor, run `supabase/schema.sql`, then `supabase/seed.sql`, which copies in the listings already on the site, then `supabase/stories.sql` for caregiver stories.
 3. Under Authentication, turn off new sign-ups. Then add your own user with a strong password.
 4. Run the last line of `schema.sql` with that user's email address to make the login an administrator.
 5. Put the project address and the **publishable** key in `data/config.js`. Never use a `secret` or `service_role` key: this repository is public.
@@ -93,10 +94,22 @@ From then on the site reads offers and products from the database. If the databa
 | `offers` | Discounts, how to redeem them, last day | Administrators. Visitors see active, in-date offers |
 | `products` | Products, price, date checked | Administrators. Visitors see active products |
 | `affiliate_links`, `sponsored_placements` | Paid relationships. An active one adds the label | Administrators |
+| `caregiver_stories` | Stories sent through the Caregiver stories form | Administrators. Visitors see published stories, without private fields |
 | `admins` | Which logins are administrators | Each user sees only their own row |
 
 The access rules are in the database itself, not only in the page. If you change `schema.sql`, test that a signed-out visitor still cannot read applications.
 After editing `data/benefits.js`, run `node tools/build-seed.js` to refresh `seed.sql`.
+
+## Caregiver stories
+
+The `#stories` page shows stories that caregivers chose to share. It is drawn by `stories.js`, and the rules are in `supabase/stories.sql`.
+
+- A new story is saved in the database only, never emailed, and starts as Pending. Nothing is published by itself.
+- Review stories in the dashboard's **Caregiver stories** tab. You can edit the text to take out identifying details, then choose **Publish**, **Reject** or **Delete**.
+- A story signed "anonymously" never shows a name, even if one was typed.
+- The "How Minds in Care helped" part is shown only when the writer filled it in and you tick **Show the part about how Minds in Care helped**. That section stays hidden until at least one is shown. Never add sample or made-up stories.
+- The form asks people to confirm they are 13 or older, to agree to publishing, and to leave out full names. It shows the 988 line.
+- The form stays closed until `storiesOpen` is `true` in `data/config.js`. Before switching it on, run `supabase/stories.sql` once in the Supabase SQL editor, and have an adult advisor review the form and privacy plan, as the site promises for caregiver answers.
 
 ## Reading pages for search engines and AI tools
 

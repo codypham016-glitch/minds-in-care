@@ -18,6 +18,10 @@ const CONFIG = {
   supabaseUrl: "https://ftbixeqqufnkbktapull.supabase.co",
   supabaseKey: "sb_publishable_NvFknMiXq08QtUViQ3yU6g_xR7CKPUg",
 
+  // Caregiver stories form (the #stories page). Leave false until an adult advisor has reviewed the form and the
+  // privacy plan, and supabase/stories.sql has been run. While false, the page shows published stories and says the form is closed.
+  storiesOpen: false,
+
   // Partners that have formally agreed to collaborate. Each entry looks like:
   // { name: "", url: "", does: "", contributes: "", supports: "", helps: "" }
   partners: [],
