@@ -162,3 +162,9 @@ not a diagnosis, only a doctor can diagnose, and call 911 for sudden face droopi
 first seizure. The notice text is `DX` near the top of `app.js`. A shorter notice sits under each search box in `index.html`
 (class `dx-mini`), and the "Not diagnosed yet?" page (`#not-diagnosed`) explains how to get checked. The words that count
 as symptoms are `SYMPT` in `app.js`.
+
+## Finding your way
+
+The home page's first band, "Where would you like to go?", links every main part of the site in plain words (the `quick`
+list in `index.html`). The Conditions menu starts with "Not diagnosed yet?", and the Resource Hub menu includes
+"Caregiver stories" (menus are `MENUS` in `app.js`). Keep these in step when a main page is added.
