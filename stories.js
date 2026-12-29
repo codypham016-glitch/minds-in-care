@@ -67,5 +67,7 @@ ${field("help","Did Minds in Care help you? Tell us how",`<textarea ${at("help",
     catch{out.innerHTML=`<p class="err">Your story could not be sent, so nothing was saved. Please try again later. Your words are still in the form.</p>`;b.disabled=false}})}
 
 if($("#st-form-wrap"))OPEN?form():closed();
+/* the "Share your story" button at the top shows only while the form is open */
+if($("#st-share-btn"))$("#st-share-btn").hidden=!OPEN;
 return{load,open:OPEN}
 })();
