@@ -253,3 +253,6 @@ grant select on public.public_partners, public.public_offers, public.public_prod
 -- ---------- after you create your own login (Authentication > Users > Add user) ----------
 -- Make that login an administrator. Replace the address, then run only this line:
 --   insert into public.admins (user_id) select id from auth.users where email = 'you@example.org';
+
+-- ---------- caregiver stories ----------
+-- After this file and seed.sql, run supabase/stories.sql for the Caregiver stories page.
