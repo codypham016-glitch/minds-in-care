@@ -12,7 +12,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fredoka:wght@500;600&display=swap">
-<link rel="stylesheet" href="styles.css?v=20261229a">
+<link rel="stylesheet" href="styles.css?v=20261229b">
 </head>
 <body>
 <!-- artwork traced from the logo -->
@@ -603,20 +603,20 @@
 </section>
 <div class="onward noprint" id="next"></div>
 <section class="rate noprint" id="rate" aria-labelledby="rate-h">
-  <form class="wrap rate-in" id="rate-f" novalidate>
+  <form class="wrap rate-in rate-form" id="rate-f" novalidate>
     <fieldset aria-describedby="rate-s"><legend id="rate-h">How is this website working for you?</legend>
       <p class="sub" id="rate-s">Rate Minds in Care from 1 to 5 stars. Your rating goes only to our team and is never posted.</p>
       <div class="stars"><input type="radio" class="vh" name="stars" id="rate-1" value="1"><label for="rate-1"><svg viewBox="0 0 24 24" width="36" height="36" aria-hidden="true" focusable="false"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9z"/></svg><span class="vh">1 star, poor</span></label><input type="radio" class="vh" name="stars" id="rate-2" value="2"><label for="rate-2"><svg viewBox="0 0 24 24" width="36" height="36" aria-hidden="true" focusable="false"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9z"/></svg><span class="vh">2 stars</span></label><input type="radio" class="vh" name="stars" id="rate-3" value="3"><label for="rate-3"><svg viewBox="0 0 24 24" width="36" height="36" aria-hidden="true" focusable="false"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9z"/></svg><span class="vh">3 stars</span></label><input type="radio" class="vh" name="stars" id="rate-4" value="4"><label for="rate-4"><svg viewBox="0 0 24 24" width="36" height="36" aria-hidden="true" focusable="false"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9z"/></svg><span class="vh">4 stars</span></label><input type="radio" class="vh" name="stars" id="rate-5" value="5"><label for="rate-5"><svg viewBox="0 0 24 24" width="36" height="36" aria-hidden="true" focusable="false"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9z"/></svg><span class="vh">5 stars, excellent</span></label></div>
-      <p class="note" id="rate-done" hidden>You rated this site before on this device. You are welcome to rate it again.</p>
+      <p class="note rate-done" id="rate-done" hidden>You rated this site before on this device. You are welcome to rate it again.</p>
     </fieldset>
-    <div id="rate-more" hidden>
+    <div class="rate-more" id="rate-more" hidden>
       <label for="rate-c">Anything we should fix or add? (optional)</label>
       <textarea id="rate-c" name="comment" maxlength="1000" aria-describedby="rate-n"></textarea>
       <p class="note" id="rate-n">Please leave out names, health details and anything else private.</p>
       <div hidden><input name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true"></div>
       <button class="btn">Send rating</button>
     </div>
-    <div id="rate-out" role="status"></div>
+    <div class="rate-out" id="rate-out" role="status"></div>
   </form>
 </section>
 </main>
@@ -630,6 +630,25 @@
   </div>
   <p class="wrap fine">Minds in Care shares educational information, not medical advice. Listings are independent resources and do not imply partnership or endorsement. Affiliate links and sponsored items are always labeled. <button type="button" class="link" id="motion">Pause animations</button></p>
 </footer>
+<button type="button" class="rate-tab noprint" id="rate-open" aria-expanded="false" aria-controls="rate-pop" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9z"/></svg><span>Rate this site</span></button>
+<section class="rate-pop noprint" id="rate-pop" role="dialog" aria-labelledby="rp-h" hidden>
+  <form class="rate-form" id="rp-f" novalidate>
+    <div class="rp-top"><h2 id="rp-h">How is this website working for you?</h2><button type="button" class="link" id="rate-x">Close</button></div>
+    <fieldset aria-describedby="rp-s"><legend class="vh">Rate Minds in Care from 1 to 5 stars</legend>
+      <p class="sub" id="rp-s">Choose 1 to 5 stars. Only our team sees your answer.</p>
+      <div class="stars"><input type="radio" class="vh" name="stars" id="rp-1" value="1"><label for="rp-1"><svg viewBox="0 0 24 24" width="36" height="36" aria-hidden="true" focusable="false"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9z"/></svg><span class="vh">1 star, poor</span></label><input type="radio" class="vh" name="stars" id="rp-2" value="2"><label for="rp-2"><svg viewBox="0 0 24 24" width="36" height="36" aria-hidden="true" focusable="false"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9z"/></svg><span class="vh">2 stars</span></label><input type="radio" class="vh" name="stars" id="rp-3" value="3"><label for="rp-3"><svg viewBox="0 0 24 24" width="36" height="36" aria-hidden="true" focusable="false"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9z"/></svg><span class="vh">3 stars</span></label><input type="radio" class="vh" name="stars" id="rp-4" value="4"><label for="rp-4"><svg viewBox="0 0 24 24" width="36" height="36" aria-hidden="true" focusable="false"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9z"/></svg><span class="vh">4 stars</span></label><input type="radio" class="vh" name="stars" id="rp-5" value="5"><label for="rp-5"><svg viewBox="0 0 24 24" width="36" height="36" aria-hidden="true" focusable="false"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9z"/></svg><span class="vh">5 stars, excellent</span></label></div>
+    </fieldset>
+    <div class="rate-more" hidden>
+      <label for="rp-c">Anything we should fix or add? (optional)</label>
+      <textarea id="rp-c" name="comment" maxlength="1000" aria-describedby="rp-n"></textarea>
+      <p class="note" id="rp-n">Please leave out names, health details and anything else private.</p>
+      <div hidden><input name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true"></div>
+      <button class="btn small">Send rating</button>
+    </div>
+    <div class="rate-out" role="status"></div>
+    <p class="rp-later"><button type="button" class="link" id="rate-later">Not now, hide this button</button></p>
+  </form>
+</section>
 <button type="button" class="chat-btn noprint" id="chat-open" aria-expanded="false" aria-controls="chat"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" fill="currentColor"/></svg><span>Ask for help</span></button>
 <section class="chat noprint" id="chat" role="dialog" aria-labelledby="chat-h" hidden>
   <header><h2 id="chat-h">Minds in Care assistant</h2><button type="button" id="chat-x" aria-label="Close the assistant">Close</button></header>
@@ -638,15 +657,15 @@
 </section>
 <noscript><p class="callout">This page needs JavaScript. You can read everything without it on our <a href="site-map.html">simple pages</a>, including <a href="conditions/">conditions</a>, <a href="resources.html">resources</a> and <a href="about.html">about us</a>. For local help in Texas, dial 2-1-1. The Alzheimer’s Association helpline is 800-272-3900.</p></noscript>
 
-<script src="data/config.js?v=20261229a"></script>
-<script src="data/resources.js?v=20261229a"></script>
-<script src="data/conditions.js?v=20261229a"></script>
-<script src="data/conditions-more.js?v=20261229a"></script>
-<script src="data/benefits.js?v=20261229a"></script>
-<script src="assets/qrcode.js?v=20261229a"></script>
-<script src="visuals.js?v=20261229a"></script>
-<script src="benefits.js?v=20261229a"></script>
-<script src="app.js?v=20261229a"></script>
-<script src="feedback.js?v=20261229a"></script>
+<script src="data/config.js?v=20261229b"></script>
+<script src="data/resources.js?v=20261229b"></script>
+<script src="data/conditions.js?v=20261229b"></script>
+<script src="data/conditions-more.js?v=20261229b"></script>
+<script src="data/benefits.js?v=20261229b"></script>
+<script src="assets/qrcode.js?v=20261229b"></script>
+<script src="visuals.js?v=20261229b"></script>
+<script src="benefits.js?v=20261229b"></script>
+<script src="app.js?v=20261229b"></script>
+<script src="feedback.js?v=20261229b"></script>
 </body>
 </html>

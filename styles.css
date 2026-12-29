@@ -365,3 +365,23 @@ footer{padding-bottom:96px}
 .voices blockquote{margin:0}.voices blockquote p{font-size:1.12rem;margin:0}
 .voices .who{margin:12px 0 0;color:var(--mute);font-weight:700}
 @media(forced-colors:active){.stars label.on svg{fill:CanvasText}}
+/* the small "Rate this site" button and its panel, bottom left, opposite the assistant */
+.rate-tab{position:fixed;left:18px;bottom:18px;z-index:9;display:flex;gap:8px;align-items:center;min-height:44px;padding:0 16px 0 12px;border-radius:999px;border:2px solid var(--lav);background:#fff;color:var(--deep);font:600 .98rem var(--head);cursor:pointer;box-shadow:0 4px 12px -4px #28397440}
+.rate-tab svg{fill:var(--lav);stroke:var(--deep);stroke-width:1.6;stroke-linejoin:round}
+.rate-tab:hover{border-color:var(--vio);background:var(--lilac)}
+.rate-tab:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+.rate-pop{position:fixed;left:18px;bottom:18px;z-index:12;width:min(380px,calc(100vw - 24px));max-height:calc(100dvh - 36px);overflow-y:auto;background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:0 18px 50px -12px #28397480;padding:18px 22px 14px}
+.rp-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.rp-top h2{font-size:1.15rem;margin:.4em 0 .2em}
+.rate-pop fieldset{padding:0;background:none;border-radius:0}
+.rate-pop .sub{margin:0 0 4px;font-size:1rem}
+.rate-pop label[for=rp-c]{display:block;font-weight:700;margin-top:8px}
+.rate-pop textarea{min-height:90px;margin-block:6px 8px}
+.rate-pop .sent{margin:8px 0 0;padding:14px 16px}
+.rp-later{margin:6px 0 0;font-size:.95rem}
+@media(max-width:680px){
+  .rate-tab{left:12px;bottom:12px;width:50px;height:50px;padding:0;justify-content:center}
+  .rate-tab span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .rate-pop{left:12px;bottom:12px}
+}
+@media print{.rate-tab,.rate-pop{display:none!important}}
