@@ -152,3 +152,19 @@ In `index.html`, change the number after `?v=` (search for `?v=`) so visitors ge
 
 Both kinds of feedback use the same Formspree form as the other forms, so they count toward its monthly message limit.
 In Formspree you can filter or sort submissions by the `form` line.
+
+## Symptom searches and the not-a-diagnosis notice
+
+Minds in Care does not diagnose. When someone searches with everyday symptom words (such as "memory loss", "shaking hands"
+or "seizures") in the directory search, the A to Z search or the assistant, the site shows condition pages that mention
+those words, listed A to Z, under "Pages that may be helpful to read". A bold navy notice always sits above them: this is
+not a diagnosis, only a doctor can diagnose, and call 911 for sudden face drooping, arm weakness, trouble speaking or a
+first seizure. The notice text is `DX` near the top of `app.js`. A shorter notice sits under each search box in `index.html`
+(class `dx-mini`), and the "Not diagnosed yet?" page (`#not-diagnosed`) explains how to get checked. The words that count
+as symptoms are `SYMPT` in `app.js`.
+
+## Finding your way
+
+The home page's first band, "Where would you like to go?", links every main part of the site in plain words (the `quick`
+list in `index.html`). The Conditions menu starts with "Not diagnosed yet?", and the Resource Hub menu includes
+"Caregiver stories" (menus are `MENUS` in `app.js`). Keep these in step when a main page is added.
