@@ -12,7 +12,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fredoka:wght@500;600&display=swap">
-<link rel="stylesheet" href="styles.css?v=20261229c">
+<link rel="stylesheet" href="styles.css?v=20261229d">
 </head>
 <body>
 <!-- artwork traced from the logo -->
@@ -48,13 +48,12 @@
       <div class="hero-t">
         <p class="home-kicker">Neurological health &amp; family support</p>
         <h1>Find support for the next step.</h1>
-        <p class="lead">Explore plain-language condition guides, caregiver support, financial assistance and local services from Minds in Care, a youth-led community organization.</p>
+        <p class="lead">Plain-language condition guides, plus where to find caregiver support, help with costs and local services. From Minds in Care, a youth-led community organization.</p>
         <form class="search home-search" data-search role="search" aria-label="Search resources">
           <label for="home-q">Search conditions, services and support</label>
           <div><input id="home-q" type="search" placeholder="Try “caregiver respite”" autocomplete="off"><button class="btn">Search</button></div>
         </form>
         <p class="acts"><a class="btn" href="#finder">Use the guided finder</a><a class="btn line" href="#hub">Explore the Resource Hub</a></p>
-        <p class="more"><a href="#partnerships-join">Become a community partner</a></p>
       </div>
       <svg class="hero-art scene" data-eye viewBox="0 0 760 700" aria-hidden="true">
         <circle cx="395" cy="330" r="318" fill="#f1e9fc"/>
@@ -73,7 +72,8 @@
 
   <div class="band deepb">
     <div class="wrap">
-      <h2>Ready to use today, free of charge</h2>
+      <h2>Ready to use today</h2>
+      <p class="home-intro">This website is free to use. No account needed.</p>
       <ul class="hearts">
         <li><a href="#conditions" data-heart="cond"><span>conditions explained in plain language</span></a></li>
         <li><a href="#find" data-heart="res"><span>organizations and services listed</span></a></li>
@@ -94,12 +94,12 @@
     <div class="wrap">
       <h2>Featured conditions</h2>
       <div class="cond-grid">
-        <a class="cond deep tall" href="#alzheimers"><svg aria-hidden="true" viewBox="556 28 434 346"><use href="#a-brain" x="556" y="28" width="434" height="346"/></svg><h3>Alzheimer’s &amp; dementia</h3><p>Understanding cognitive changes, caregiving, and support resources.</p></a>
-        <a class="cond lav" href="#parkinsons"><svg aria-hidden="true" viewBox="0 0 632 204"><use href="#a-hand" width="632" height="204" fill="#8a73c8"/></svg><h3>Parkinson’s disease</h3><p>Education, daily living, care partners, and community services.</p></a>
-        <a class="cond pinkf" href="#cerebral-palsy"><svg aria-hidden="true" viewBox="0 0 200 150"><use href="#a-heart" x="4" y="14" width="130" height="130" fill="#c583c4"/><use href="#a-heart2" x="118" y="6" width="74" height="72" fill="#8a73c8"/></svg><h3>Cerebral palsy</h3><p>Family support, accessibility, and disability resources.</p></a>
-        <a class="cond navyf wide" href="#brain-health"><svg aria-hidden="true" viewBox="0 0 560 360" style="--b1:#a68dd4;--b2:#283974"><use href="#a-brain" x="0" y="20" width="410" height="327"/><use href="#a-rays" x="412" y="20" width="130" height="118" fill="#e9c8ee"/></svg><h3>Brain health</h3><p>Brain health education and neurological wellbeing.</p></a>
+        <a class="cond deep tall" href="#alzheimers"><svg aria-hidden="true" viewBox="556 28 434 346"><use href="#a-brain" x="556" y="28" width="434" height="346"/></svg><h3>Alzheimer’s &amp; dementia</h3><p>Signs, daily life and caregiving.</p></a>
+        <a class="cond lav" href="#parkinsons"><svg aria-hidden="true" viewBox="0 0 632 204"><use href="#a-hand" width="632" height="204" fill="#8a73c8"/></svg><h3>Parkinson’s disease</h3><p>Signs, daily life and care partners.</p></a>
+        <a class="cond pinkf" href="#cerebral-palsy"><svg aria-hidden="true" viewBox="0 0 200 150"><use href="#a-heart" x="4" y="14" width="130" height="130" fill="#c583c4"/><use href="#a-heart2" x="118" y="6" width="74" height="72" fill="#8a73c8"/></svg><h3>Cerebral palsy</h3><p>Family support and accessibility.</p></a>
+        <a class="cond navyf wide" href="#brain-health"><svg aria-hidden="true" viewBox="0 0 560 360" style="--b1:#a68dd4;--b2:#283974"><use href="#a-brain" x="0" y="20" width="410" height="327"/><use href="#a-rays" x="412" y="20" width="130" height="118" fill="#e9c8ee"/></svg><h3>Brain health</h3><p>How the brain works and when to get help.</p></a>
       </div>
-      <div class="byg"><h3>Find another condition</h3><div class="chips" data-groups></div><p class="after"><a class="btn line" href="#conditions"><span>See all <span data-n="cond"></span> conditions, A to Z</span></a></p></div>
+      <div class="byg"><p class="after"><a class="btn line" href="#conditions"><span>See all <span data-n="cond"></span> conditions, A to Z</span></a></p></div>
     </div>
   </div>
 
@@ -107,10 +107,10 @@
     <div class="wrap split">
       <div><h2>Common questions</h2><p>Still stuck? <a href="#assistant">Ask the assistant</a> or <a href="#contact">send us a message</a>.</p></div>
       <div class="faq">
-        <details><summary>Does it cost anything to use this website?</summary><p>No. Every page, guide and listing is free, and you don’t need an account. Some of the organizations we list charge for their services, and each listing says what we know about cost.</p></details>
-        <details><summary>I don’t know which condition we are dealing with. Where do I start?</summary><p>Start with a doctor, and write down the changes you have noticed and when they began. The <a href="#brain-health">brain health page</a> explains which changes need urgent care. The <a href="#caregivers">caregiver section</a> is useful with or without a diagnosis.</p></details>
+        <details><summary>Does it cost anything to use this website?</summary><p>No, and you don’t need an account. Some organizations we list do charge. Each listing shows what we know about cost.</p></details>
+        <details><summary>I don’t know which condition we are dealing with. Where do I start?</summary><p>Start with a doctor. Write down the changes you have noticed and when they began. The <a href="#brain-health">brain health page</a> explains which changes need urgent care.</p></details>
         <details><summary>How do I find help near me?</summary><p>Open <a href="#local">local services</a> for Sugar Land, Fort Bend, Harris County and Greater Houston. Elsewhere in Texas, dial 2-1-1 at any time.</p></details>
-        <details><summary>Can Minds in Care give medical advice?</summary><p>No. We share general education from established sources. A health professional can answer questions about your own situation.</p></details>
+        <details><summary>Can Minds in Care give medical advice?</summary><p>No. We are not a medical organization. Each condition page lists the health sources it came from. Ask a health professional about your own situation.</p></details>
         <details><summary>Do you store what I search for?</summary><p>No. We don’t receive what you type in search, the guided finder or the assistant. If you choose “Search the web” in the assistant, your question goes to Wikipedia.</p></details>
       </div>
     </div>
@@ -123,10 +123,8 @@
       <div><h2>Get involved</h2><p>There is a role for businesses, nonprofits, clinicians, students and neighbors.</p><p><a class="btn" href="#get-involved">See ways to help</a></p></div>
       <ul class="lines">
         <li><a href="#partnerships-join">Become a community partner</a></li>
-        <li><a href="#get-involved-give">Sponsor package supplies</a></li>
-        <li><a href="#suggest">Contribute educational resources</a></li>
-        <li><a href="#get-involved-volunteer">Volunteer for package assembly</a></li>
-        <li><a href="#suggest">Help expand the Resource Hub</a></li>
+        <li><a href="#get-involved-volunteer">Register interest in volunteering</a></li>
+        <li><a href="#suggest">Suggest a resource</a></li>
       </ul>
     </div>
   </div>
@@ -134,13 +132,12 @@
   <div class="band navy">
     <div class="wrap">
       <h2>Browse support by need</h2>
-      <p class="home-intro">Choose a starting point for the information or help you need.</p>
       <ul class="quick">
-        <li><a href="#conditions"><i class="ic" data-ic="brain"></i><b>Understanding neurological conditions</b> <span>Plain-language guides to symptoms, daily life and care</span></a></li>
-        <li><a href="#caregivers"><i class="ic" data-ic="care"></i><b>Finding caregiver support</b> <span>Getting started, daily guidance, respite and support groups</span></a></li>
-        <li><a href="#financial"><i class="ic" data-ic="coin"></i><b>Financial assistance</b> <span>Benefits, medical costs, transportation, food and home access</span></a></li>
-        <li><a href="#local"><i class="ic" data-ic="pin"></i><b>Local organizations and services</b> <span>Sugar Land, Fort Bend, Harris County and Greater Houston</span></a></li>
-        <li><a href="#finder"><i class="ic" data-ic="people"></i><b>Family resources</b> <span>Answer three questions and get a short list for your family</span></a></li>
+        <li><a href="#conditions"><i class="ic" data-ic="brain"></i><b>Understanding neurological conditions</b> <span>Signs, daily life and care</span></a></li>
+        <li><a href="#caregivers"><i class="ic" data-ic="care"></i><b>Finding caregiver support</b> <span>First steps, respite and groups</span></a></li>
+        <li><a href="#financial"><i class="ic" data-ic="coin"></i><b>Financial assistance</b> <span>Medical costs, rides, food and benefits</span></a></li>
+        <li><a href="#local"><i class="ic" data-ic="pin"></i><b>Local organizations and services</b> <span>Sugar Land, Fort Bend and Greater Houston</span></a></li>
+        <li><a href="#finder"><i class="ic" data-ic="people"></i><b>Not sure where to start?</b> <span>Answer three questions, get a short list</span></a></li>
         <li><a href="#brain-health"><i class="ic" data-ic="bulb"></i><b>Brain health education</b> <span>How the brain works and how to look after it</span></a></li>
       </ul>
     </div>
@@ -627,16 +624,16 @@
 </section>
 <noscript><p class="callout">This page needs JavaScript. You can read everything without it on our <a href="site-map.html">simple pages</a>, including <a href="conditions/">conditions</a>, <a href="resources.html">resources</a> and <a href="about.html">about us</a>. For local help in Texas, dial 2-1-1. The Alzheimer’s Association helpline is 800-272-3900.</p></noscript>
 
-<script src="data/config.js?v=20261229c"></script>
-<script src="data/resources.js?v=20261229c"></script>
-<script src="data/conditions.js?v=20261229c"></script>
-<script src="data/conditions-more.js?v=20261229c"></script>
-<script src="data/benefits.js?v=20261229c"></script>
-<script src="assets/qrcode.js?v=20261229c"></script>
-<script src="visuals.js?v=20261229c"></script>
-<script src="benefits.js?v=20261229c"></script>
-<script src="stories.js?v=20261229c"></script>
-<script src="app.js?v=20261229c"></script>
-<script src="feedback.js?v=20261229c"></script>
+<script src="data/config.js?v=20261229d"></script>
+<script src="data/resources.js?v=20261229d"></script>
+<script src="data/conditions.js?v=20261229d"></script>
+<script src="data/conditions-more.js?v=20261229d"></script>
+<script src="data/benefits.js?v=20261229d"></script>
+<script src="assets/qrcode.js?v=20261229d"></script>
+<script src="visuals.js?v=20261229d"></script>
+<script src="benefits.js?v=20261229d"></script>
+<script src="stories.js?v=20261229d"></script>
+<script src="app.js?v=20261229d"></script>
+<script src="feedback.js?v=20261229d"></script>
 </body>
 </html>

@@ -72,7 +72,7 @@ for(const v of Object.keys(FILE)){
     if(up)$$("a[href]").forEach(a=>{const h=a.getAttribute("href");if(/^(assets|print|data)\//.test(h))a.setAttribute("href",up+h)});
     c.querySelectorAll("*").forEach(e=>{for(const a of [...e.attributes])if(/^(data-|aria-(controls|expanded|pressed|live|current|labelledby)|style$|tabindex$|role$|download$)/.test(a.name))e.removeAttribute(a.name);e.classList.remove("rise","on","in");if(!e.getAttribute("class"))e.removeAttribute("class")});
     for(let n=1;n;){n=0;$$("p,div,ul,span,nav,section").forEach(e=>{if(!e.children.length&&!e.textContent.trim()){e.remove();n++}})}
-    const lead=c.querySelector(".lead"),h1=c.querySelector("h1");
+    const lead=c.querySelector(".lead")?.cloneNode(true),h1=c.querySelector("h1");lead?.querySelectorAll(".cite").forEach(e=>e.remove());
     return{h1:h1.textContent.trim(),lead:lead?lead.textContent.trim():"",html:c.innerHTML.replace(" Your ticks are saved on this device only.","").replace("Choose a part to see what it does and which conditions can affect it.","What each part does and which conditions can affect it.").replace(/\n\s*\n+/g,"\n").trim(),words:c.textContent.split(/\s+/).length}},{v,FILE,idPage,up,file});
   const title=TITLES[v]||r.h1;
   const desc=(v==="find"?"Organizations and programs for people with neurological conditions, their families and caregivers, with phone numbers, cost, area and eligibility.":v==="about"?"Minds in Care is a youth-led community organization. Read about its mission, founder, leadership team and progress.":r.lead||`${r.h1}, from Minds in Care.`).replace(/\s+/g," ");
