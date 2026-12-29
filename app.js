@@ -19,7 +19,7 @@ const L={
 };
 
 /* every condition page becomes a filter, and its organizations are tagged with it */
-for(const[k,c]of Object.entries(CONDITIONS)){L.c[c.key]??=c.name;if(c.mp)c.res.forEach(i=>byId[i].c.includes(c.key)||byId[i].c.push(c.key))}
+for(const[k,c]of Object.entries(CONDITIONS)){L.c[c.key]??=c.name;if(c.lay)c.res.forEach(i=>byId[i].c.includes(c.key)||byId[i].c.push(c.key))}
 const NC=Object.keys(CONDITIONS).length,AZ=Object.entries(CONDITIONS).sort((a,b)=>a[1].name.localeCompare(b[1].name));
 $$("[data-n=cond]").forEach(e=>e.textContent=NC);$$("[data-n=res]").forEach(e=>e.textContent=RESOURCES.length);
 const low=n=>/^(Alzheimer|Parkinson|Huntington|Lewy|Tourette|Guillain|Charcot|Bell|Rett|Chiari|ALS|ADHD)/.test(n)?n:n[0].toLowerCase()+n.slice(1);
@@ -27,13 +27,17 @@ const plain=h=>h.replace(/<[^>]+>/g,"");
 
 /* ---------- resource listing ---------- */
 let saved=new Set(store.get("mic-saved",[]));
-const listing=r=>`<article class="res"><div><h3><a href="${esc(r.u)}" target="_blank" rel="noopener">${esc(r.n)}<span class="vh"> (opens in a new tab)</span></a></h3><p>${esc(r.d)}</p><p class="next"><b>Where to start:</b> ${esc(r.s)}</p></div>
-<dl class="facts">${[["Phone",r.p&&`<a href="${tel(r.p)}">${esc(r.p)}</a>`],["Area",esc(r.where)],["Eligibility",r.el&&esc(r.el)],["Cost",esc(r.cost)],["Applying",r.open&&esc(r.open)]].filter(x=>x[1]).map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
-<div class="ract"><button type="button" class="link" data-save="${r.id}" aria-pressed="${saved.has(r.id)}">${saved.has(r.id)?"Saved":"Save"}<span class="vh"> ${esc(r.n)}</span></button><button type="button" class="link" data-report="${r.id}">Report a problem<span class="vh"> with ${esc(r.n)}</span></button><span class="helpful noprint" data-helpful="${r.id}"><span aria-hidden="true">Was this helpful?</span><button type="button" class="link" data-v="Yes">Yes<span class="vh">, ${esc(r.n)} was helpful</span></button><button type="button" class="link" data-v="No">No<span class="vh">, ${esc(r.n)} was not helpful</span></button></span><small>Source: ${esc(orgOf(r))}. Last checked ${esc(r.ck||CHECKED)}.</small></div></article>`;
+const listing=r=>`<article class="res"><h3><a href="${esc(r.u)}" target="_blank" rel="noopener">${esc(r.n)}<span class="vh"> (opens in a new tab)</span></a></h3><p>${esc(r.d)}</p>
+<p class="quickfacts"><span><b>Cost:</b> ${esc(r.cost)}</span><span><b>Area:</b> ${esc(r.where)}</span></p>
+<div class="resgo">${r.p?`<a class="btn small" href="${tel(r.p)}">Call ${esc(r.p)}</a>`:""}<a class="btn small line" href="${esc(r.u)}" target="_blank" rel="noopener">Visit website<span class="vh"> of ${esc(r.n)} (opens in a new tab)</span></a><button type="button" class="link" data-save="${r.id}" aria-pressed="${saved.has(r.id)}">${saved.has(r.id)?"Saved":"Save"}<span class="vh"> ${esc(r.n)}</span></button></div>
+<details class="resmore"><summary>More details<span class="vh"> about ${esc(r.n)}</span></summary><dl class="facts">${[["Where to start",esc(r.s)],["Eligibility",r.el&&esc(r.el)],["Applying",r.open&&esc(r.open)],["Source",`${esc(orgOf(r))}. Last checked ${esc(r.ck||CHECKED)}.`]].filter(x=>x[1]).map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
+<div class="ract"><span class="helpful noprint" data-helpful="${r.id}"><span aria-hidden="true">Was this helpful?</span><button type="button" class="link" data-v="Yes">Yes<span class="vh">, ${esc(r.n)} was helpful</span></button><button type="button" class="link" data-v="No">No<span class="vh">, ${esc(r.n)} was not helpful</span></button></span><button type="button" class="link" data-report="${r.id}">Report a problem<span class="vh"> with ${esc(r.n)}</span></button></div></details></article>`;
 /* the organization behind a listing, where its name does not already say so */
 const ORG={"haps.org":"Houston Area Parkinson Society","www.alz.org":"Alzheimer’s Association","eastersealshouston.org":"Easter Seals Greater Houston","www.thearcoftexas.org":"The Arc of Texas","www.houstonhealth.org":"Houston Health Department","www.h-gac.com":"Houston-Galveston Area Council","www.ridemetro.org":"METRO, Houston’s transit agency","www.fortbendcountytx.gov":"Fort Bend County","fortbendseniors.org":"Fort Bend Seniors","www.bcm.edu":"Baylor College of Medicine","med.uth.edu":"UTHealth Houston","www.211texas.org":"Texas Health and Human Services","apps.hhs.texas.gov":"Texas Health and Human Services","www.hhs.texas.gov":"Texas Health and Human Services","www.navigatelifetexas.org":"Texas Health and Human Services","www.shiphelp.org":"State Health Insurance Assistance Program","www.alzheimers.gov":"National Institute on Aging","www.parkinson.org":"Parkinson’s Foundation","www.ninds.nih.gov":"National Institute of Neurological Disorders and Stroke","www.nationalmssociety.org":"National Multiple Sclerosis Society","hdsa.org":"Huntington’s Disease Society of America","archrespite.org":"ARCH National Respite Network","www.aarp.org":"AARP","eldercare.acl.gov":"U.S. Administration for Community Living","www.usa.gov":"USA.gov, U.S. government","www.medicare.gov":"Medicare, U.S. government","medlineplus.gov":"National Library of Medicine","www.epilepsy.com":"Epilepsy Foundation","sleepeducation.org":"American Academy of Sleep Medicine","chadd.org":"CHADD"};
 const orgOf=r=>ORG[new URL(r.u).host]||r.n.split(":")[0];
 const listings=a=>a.map(listing).join("");
+/* a short list first, with the rest one tap away */
+const shortList=(a,n=3)=>listings(a.slice(0,n))+(a.length>n?`<details class="morelist"><summary>Show ${a.length-n} more</summary>${listings(a.slice(n))}</details>`:"");
 $$("[data-list]").forEach(e=>e.innerHTML=listings(e.dataset.list.split(",").map(i=>byId[i])));
 $$("[data-note]").forEach(e=>e.outerHTML=NOTE);
 $("#hub-count").textContent=`Search and filter all ${RESOURCES.length} listings`;
@@ -144,52 +148,36 @@ const HUE={deep:["deep","deepb"],navy:["navyf","navyb"],lav:["lav","lavb"],pink:
 const hueOf=c=>c.hue||GROUPS[c.g][1];
 const pairs=a=>`<dl class="pairs">${a.map(([t,d])=>`<div><dt>${t}</dt><dd>${d}</dd></div>`).join("")}</dl>`;
 const guideFor={alzheimers:"guide-dementia",dementia:"guide-dementia",parkinsons:"guide-parkinsons","cerebral-palsy":"guide-cerebral-palsy"};
-function fullPage(k,c){
-  $("#condition").innerHTML=`<div class="head ${HUE[c.hue][1]}"><div class="wrap withart"><div><p class="crumb"><a href="#conditions">Conditions</a></p><h1>${c.name}</h1><p class="lead">${c.lead}</p></div>${ART[c.hue]}</div></div>
-<nav class="jump" aria-label="On this page"><div class="wrap scroll"><a href="#${k}-understand">Understanding</a><a href="#${k}-living">Living with it</a><a href="#${k}-care">Caregiver guidance</a><a href="#${k}-trusted">Trusted resources</a><a href="#${k}-further">Further assistance</a></div></nav>
-<div class="band" id="${k}-understand"><div class="wrap"><h2>Understanding ${low(c.name)}</h2><div class="split"><div><h3>What is it?</h3>${c.what.map(p=>`<p>${p}</p>`).join("")}<h3>How does it affect the nervous system?</h3><p>${c.how}</p></div><div><h3>Common signs</h3><ul class="dots signs">${c.signs.map(s=>`<li>${s}</li>`).join("")}</ul><p>Having one of these signs does not mean someone has this condition. A health professional can look for the cause.</p><h3>How can it affect daily life?</h3><p>${c.daily}</p></div></div>${NOTE}</div></div>
-<div class="band lilac" id="${k}-living"><div class="wrap"><h2>Living with the condition</h2>${pairs(c.living)}</div></div>
-<div class="band" id="${k}-care"><div class="wrap"><h2>Caregiver guidance</h2>${pairs(c.care)}<p class="after"><a href="#caregivers">More caregiver resources</a></p></div></div>
-<div class="band lilac" id="${k}-trusted"><div class="wrap"><h2>Trusted external resources</h2>${listings(c.res.map(i=>byId[i]))}</div></div>
-<div class="band pinkb" id="${k}-further"><div class="wrap split"><div><h2>Further assistance</h2><p>This page was written from information published by ${c.src.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n}<span class="vh"> (opens in a new tab)</span></a>`).join(", ")}. Details checked ${CHECKED}.</p></div><ul class="lines"><li><a href="#start-${k}">Everything for ${low(c.name)} on one page</a></li><li><a href="#financial">Financial assistance and practical support</a></li><li><a href="#local">Local organizations and healthcare services</a></li><li><a href="#find" data-cond="${c.key}">All listings for ${low(c.name)}</a></li><li><a href="#${guideFor[k]||"sheet-"+k}">Printable guide</a></li></ul></div></div>`;
-}
-/* Newer pages come in three shapes: "action" leads with emergency steps, "answers" is question and
-   answer with a help box beside it, "family" has tabs for each stage of life. */
+/* Every condition page has the same labelled sections. A small number beside a section links to the
+   source it came from. "cite" in the data lists source numbers per field; with none, it is source 1. */
 const srcOf=c=>[["MedlinePlus (National Library of Medicine)",`https://medlineplus.gov/${c.mp}.html`],...(c.src||[])];
+const cited=(c,f,i)=>{const s=srcOf(c),n=i===undefined?c.cite?.[f]||[1]:c.cite?.[f]?.[i]||[];return n.length?`<sup class="cite">${n.map(x=>`<a href="${s[x-1][1]}" target="_blank" rel="noopener" title="${esc(s[x-1][0])}"><span class="vh">Source </span>${x}<span class="vh">: ${esc(s[x-1][0])} (opens in a new tab)</span></a>`).join("")}</sup>`:""};
 const tabs=(id,a,label)=>`<div class="tabs" data-tabs><div role="tablist" aria-label="${label}">${a.map(([t],i)=>`<button type="button" role="tab" id="${id}-t${i}" aria-controls="${id}-p${i}" aria-selected="${!i}" tabindex="${i?-1:0}">${t}</button>`).join("")}</div>${a.map(([t,d],i)=>`<div role="tabpanel" id="${id}-p${i}" aria-labelledby="${id}-t${i}" ${i?"hidden":""}>${d}</div>`).join("")}</div>`;
 function selectTab(b,focus){const l=b.parentNode;l.querySelectorAll("[role=tab]").forEach(x=>{const on=x===b;x.setAttribute("aria-selected",on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute("aria-controls")).hidden=!on});if(focus)b.focus()}
 document.addEventListener("click",e=>{const b=e.target.closest("[role=tab]");if(b)selectTab(b)});
 document.addEventListener("keydown",e=>{const b=e.target.closest?.("[role=tab]"),d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(!b||!d)return;e.preventDefault();const a=[...b.parentNode.children];selectTab(a[(a.indexOf(b)+d+a.length)%a.length],true)});
 const ul=a=>`<ul class="dots">${a.map(s=>`<li>${s}</li>`).join("")}</ul>`,ps=a=>a.map(p=>`<p>${p}</p>`).join("");
 const NOTONE="<p>Having one of these does not mean someone has this condition. A health professional can look for the cause.</p>";
-const fold=(q,a,open)=>`<details class="qa" ${open?"open":""}><summary><h3>${q}</h3></summary><div>${a}</div></details>`;
-const actBox=c=>{const a=c.act;return`<div class="band act"><div class="wrap"><h2>${a.title}</h2>${a.kind==="letters"?`<ol class="letters">${a.items.map(([l,t,d])=>`<li><i aria-hidden="true">${l}</i> <b>${t}</b> <span>${d}</span></li>`).join("")}</ol>`:a.kind==="steps"?`<ol class="nums">${a.items.map(x=>`<li>${x[0]}</li>`).join("")}</ol>`:`<ul class="alerts">${a.items.map(x=>`<li>${x[0]}</li>`).join("")}</ul>`}<p class="actnote"><b>${a.note}</b></p></div></div>`};
-function askBox(k,c){return`<div class="askbox"><h2>Questions to ask the doctor</h2><ol>${c.ask.map(q=>`<li>${q}</li>`).join("")}</ol><p><a class="btn line" href="#sheet-${k}">Print a take-along sheet</a></p></div>`}
-function helpBox(c){const r=byId[c.res[0]];return`<aside class="helpbox"><h2>Talk to someone who knows</h2><p><b>${r.n}</b></p><p>${r.d}</p>${r.p?`<p class="tel"><a href="${tel(r.p)}">${r.p}</a></p>`:""}<p><a class="btn pink" href="${esc(r.u)}" target="_blank" rel="noopener">Visit website<span class="vh"> (opens in a new tab)</span></a></p></aside>`}
-function condition(k){const c=CONDITIONS[k];if(!c.lay)return fullPage(k,c);
-  const h=hueOf(c),n=low(c.name),sib=AZ.filter(([x,y])=>y.g===c.g&&x!==k);
-  const warn=c.warn?`<p class="callout warn"><b>Important:</b> ${c.warn}</p>`:"";
-  const types=c.types?`<h2>${c.types[0]}</h2><dl class="topics kinds">${c.types[1].map(([t,d])=>`<div><dt>${t}</dt><dd>${d}</dd></div>`).join("")}</dl>`:"";
-  const signs=c.signsTitle||"Common signs",cause=c.causeTitle||"Causes and risk";
-  let understand,living;
-  if(c.lay==="answers"){
-    understand=`<div class="aside"><div><h2>Understanding ${n}</h2>${warn}${fold("What is it?",ps(c.what),1)}${fold(signs,ul(c.signs)+NOTONE,1)}${c.how?fold("What happens in the body?",`<p>${c.how}</p>`):""}${c.types?fold(c.types[0],pairs(c.types[1])):""}${c.cause?fold(cause,`<p>${c.cause}</p>`):""}</div>${helpBox(c)}</div>`;
-    living=`<h2>Living with ${n}</h2>${pairs(c.living)}`;
-  }else if(c.lay==="family"){
-    understand=`<h2>Understanding ${n}</h2>${warn}<div class="split even"><div>${ps(c.what)}${c.how?`<p>${c.how}</p>`:""}${c.cause?`<p>${c.cause}</p>`:""}</div><div class="card"><h3>${signs}</h3>${ul(c.signs)}${NOTONE}</div></div>${types?`<div class="gap">${types}</div>`:""}`;
-    living=`<h2>Support at every age</h2>${tabs(k+"-age",c.stages.map(([t,d])=>[t,`<p class="big">${d}</p>`]),"Stage of life")}<h3 class="gap">Day to day</h3>${pairs(c.living)}`;
-  }else{
-    understand=`<div class="split even"><div><h2>Understanding ${n}</h2>${ps(c.what)}${c.cause?`<h3>${cause}</h3><p>${c.cause}</p>`:""}</div><div><h3>${signs}</h3>${ul(c.signs)}${NOTONE}</div></div>${types?`<div class="gap">${types}</div>`:""}`;
-    living=`<h2>Daily life and recovery</h2><ol class="steps three">${c.living.map(([t,d])=>`<li><b>${t}</b> ${d}</li>`).join("")}</ol>`;
-  }
-  $("#condition").innerHTML=`<div class="head ${HUE[h][1]}"><div class="wrap withart"><div><p class="crumb"><a href="#conditions">Conditions</a> / <a href="#conditions-${c.g}">${GROUPS[c.g][0]}</a></p><h1>${c.name}</h1><p class="lead">${c.lead}</p></div>${ART[h]}</div></div>
+const actBox=c=>{const a=c.act;return`<div class="band act"><div class="wrap"><h2>${a.title}</h2>${a.kind==="letters"?`<ol class="letters">${a.items.map(([l,t,d])=>`<li><i aria-hidden="true">${l}</i> <b>${t}</b> <span>${d}</span></li>`).join("")}</ol>`:a.kind==="steps"?`<ol class="nums">${a.items.map(x=>`<li>${x[0]}</li>`).join("")}</ol>`:`<ul class="alerts">${a.items.map(x=>`<li>${x[0]}</li>`).join("")}</ul>`}<p class="actnote"><b>${a.note}</b>${cited(c,"act")}</p></div></div>`};
+const chunk=(title,body,cite="")=>`<section class="chunk"><h3>${title}${cite}</h3><div>${body}</div></section>`;
+const tips=(c,f)=>`<dl class="tips">${c[f].map(([t,d],i)=>`<div><dt>${t}</dt><dd>${d}${cited(c,f,i)}</dd></div>`).join("")}</dl>`;
+function condition(k){const c=CONDITIONS[k],h=hueOf(c),n=low(c.name),g=c.g&&GROUPS[c.g],sib=c.lay?AZ.filter(([x,y])=>y.g===c.g&&x!==k):[],src=srcOf(c),ask=c.ask||GUIDES[guideFor[k]].ask,print=guideFor[k]||"sheet-"+k;
+  const understand=[
+    chunk("What is it?",ps(c.what),cited(c,"what")),
+    chunk(c.signsTitle||"Common signs",ul(c.signs)+NOTONE,cited(c,"signs")),
+    c.how&&chunk("What happens in the body?",`<p>${c.how}</p>`,cited(c,"how")),
+    c.types&&chunk(c.types[0],`<dl class="typelist">${c.types[1].map(([t,d])=>`<div><dt>${t}</dt><dd>${d}</dd></div>`).join("")}</dl>`,cited(c,"types")),
+    c.cause&&chunk(c.causeTitle||"Causes and risk",`<p>${c.cause}</p>`,cited(c,"cause")),
+    c.daily&&chunk("Effect on daily life",`<p>${c.daily}</p>`,cited(c,"daily"))].filter(Boolean).join("");
+  const general=`<p class="tipnote">General suggestions from Minds in Care. A small number marks a tip that comes from a listed source. Ask the care team what suits you.</p>`;
+  $("#condition").innerHTML=`<div class="head ${HUE[h][1]}"><div class="wrap withart"><div><p class="crumb"><a href="#conditions">Conditions</a>${g?` / <a href="#conditions-${c.g}">${g[0]}</a>`:""}</p><h1>${c.name}</h1><p class="lead">${c.lead}${cited(c,"lead")}</p></div>${ART[h]}</div></div>
 ${c.act?actBox(c):""}
-<nav class="jump" aria-label="On this page"><div class="wrap scroll"><a href="#${k}-understand">Understanding</a><a href="#${k}-living">Living with it</a><a href="#${k}-care">Caregiver guidance</a><a href="#${k}-trusted">Who can help</a><a href="#${k}-further">Further assistance</a></div></nav>
-<div class="band" id="${k}-understand"><div class="wrap">${understand}${NOTE}</div></div>
-<div class="band lilac" id="${k}-living"><div class="wrap">${living}</div></div>
-<div class="band" id="${k}-care"><div class="wrap split even"><div><h2>For caregivers and family</h2><dl class="stack">${c.care.map(([t,d])=>`<div><dt>${t}</dt><dd>${d}</dd></div>`).join("")}</dl><p class="after"><a href="#caregivers">More caregiver resources</a></p></div>${askBox(k,c)}</div></div>
-<div class="band lilac" id="${k}-trusted"><div class="wrap"><h2>Who can help</h2>${listings(c.res.map(i=>byId[i]))}</div></div>
-<div class="band pinkb" id="${k}-further"><div class="wrap split"><div><h2>Further assistance</h2><p>This page was written from information published by ${srcOf(c).map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n}<span class="vh"> (opens in a new tab)</span></a>`).join(", ")}. Written December 2026.</p></div><ul class="lines"><li><a href="#start-${k}">Everything for ${low(c.name)} on one page</a></li><li><a href="#financial">Financial assistance and practical support</a></li><li><a href="#local">Local organizations and healthcare services</a></li><li><a href="#find" data-cond="${c.key}">All listings for ${n}</a></li></ul></div>
+<nav class="jump" aria-label="On this page"><div class="wrap scroll"><a href="#${k}-understand">Understanding</a><a href="#${k}-living">Living with it</a><a href="#${k}-care">For caregivers</a><a href="#${k}-trusted">Who can help</a><a href="#${k}-further">Sources</a></div></nav>
+<div class="band" id="${k}-understand"><div class="wrap"><h2>Understanding ${n}</h2>${c.warn?`<p class="callout warn"><b>Important:</b> ${c.warn}${cited(c,"warn")}</p>`:""}<div class="chunks">${understand}</div>${NOTE}</div></div>
+<div class="band lilac" id="${k}-living"><div class="wrap"><h2>Living with it</h2>${general}${tips(c,"living")}${c.stages?`<h3 class="gap">Support at every age</h3>${tabs(k+"-age",c.stages.map(([t,d])=>[t,`<p class="big">${d}</p>`]),"Stage of life")}`:""}</div></div>
+<div class="band" id="${k}-care"><div class="wrap split even"><div><h2>For caregivers</h2>${tips(c,"care")}<p class="after"><a href="#caregivers">More caregiver resources</a></p></div><div class="askbox"><h2>Questions to ask the doctor</h2><ol>${ask.map(q=>`<li>${q}</li>`).join("")}</ol><p><a class="btn line" href="#${print}">Print a take-along sheet</a></p></div></div></div>
+<div class="band lilac" id="${k}-trusted"><div class="wrap"><h2>Who can help</h2>${shortList(c.res.map(i=>byId[i]))}</div></div>
+<div class="band" id="${k}-further"><div class="wrap split"><div><h2>Sources</h2><p>Minds in Care is not a medical organization. The facts on this page come from the sources below, checked ${CHECKED}.</p><ol class="srclist">${src.map(([n,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${n}<span class="vh"> (opens in a new tab)</span></a></li>`).join("")}</ol></div><div><h2>Keep going</h2><ul class="lines"><li><a href="#start-${k}">Everything for ${n} on one page</a></li><li><a href="#financial">Financial assistance and practical support</a></li><li><a href="#local">Local organizations and healthcare services</a></li><li><a href="#find" data-cond="${c.key}">All listings for ${n}</a></li></ul></div></div>
 ${sib.length?`<div class="wrap sib"><h3>Related conditions</h3><div class="chips">${sib.slice(0,7).map(([x,y])=>`<a class="chip" href="#${x}">${y.name}</a>`).join("")}</div></div>`:""}</div>`;
 }
 
