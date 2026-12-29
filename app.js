@@ -245,7 +245,7 @@ ${g.signs?`<h2>Signs to track</h2><ul class="dots signs">${g.signs.map(s=>`<li>$
 <h2>Who can help</h2>${g.org.map(org).join("")}
 ${g.groups.length?`<h2>${k==="guide-financial"?"Local agencies":"Support groups and connection"}</h2>${g.groups.map(org).join("")}`:""}
 <h2>Financial and practical help</h2>${g.money.map(org).join("")}
-<div class="qr">${qr}</div><p class="gap">Educational information, not medical advice. In an emergency, call 911. For emotional crisis support, call or text 988. Confirm eligibility, cost and hours with each provider. Details checked ${CHECKED}.</p></div>`;
+<div class="qr">${qr}</div><p class="gap">Educational information, not medical advice. In an emergency, call 911. For emotional crisis support, call or text 988. Confirm eligibility, cost and hours with each provider. Details checked ${CHECKED}.</p>${ck?`<p class="gap srcnote">Medical facts: ${srcOf(CONDITIONS[ck]).map(s=>s[0]).join("; ")}. The steps and questions are general suggestions.</p>`:""}</div>`;
   $("#print")?.addEventListener("click",()=>print());
 }
 

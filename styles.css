@@ -423,3 +423,5 @@ footer{padding-bottom:96px}
 @media(max-width:760px){.chunk{grid-template-columns:minmax(0,1fr);padding:22px}.res{padding:20px 22px}}
 /* search buttons in the header show a magnifier so they are easy to spot */
 .tsearch svg,.msearch svg{margin-right:7px;flex:none}
+
+.srcnote{font-size:.9rem;opacity:.9}.pinkb .srcnote,.lilac .srcnote{margin-top:14px}
