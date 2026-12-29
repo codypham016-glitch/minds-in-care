@@ -34,7 +34,7 @@ return `<!DOCTYPE html>
 <main id="main">
 ${body}
 </main>
-<footer><div class="wrap pfoot"><p><b>Minds in Care.</b> Educate. Support. Empower.</p><p>Minds in Care shares educational information, not medical advice. Listings are independent resources and do not imply partnership or endorsement. Affiliate links and sponsored items are always labeled.</p><p><a href="${up||"./"}">Home</a> <a href="${up}site-map.html">All pages</a> <a href="${up}contact.html">Contact</a></p></div></footer>
+<footer><div class="wrap pfoot"><p><b>Minds in Care.</b> Educate. Support. Empower.</p><p>Minds in Care shares educational information, not medical advice. Listings are independent resources and do not imply partnership or endorsement. Affiliate links and sponsored items are always labeled.</p><p><a href="${up||"./"}">Home</a> <a href="${up}site-map.html">All pages</a> <a href="${up}contact.html">Contact</a> <a href="${up||"./"}#rate">Rate this website</a></p></div></footer>
 </body>
 </html>
 `}

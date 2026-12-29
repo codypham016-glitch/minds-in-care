@@ -22,6 +22,13 @@ const CONFIG = {
   // { name: "", url: "", does: "", contributes: "", supports: "", helps: "" }
   partners: [],
 
+  // What visitors say about Minds in Care, shown on the home page. Left empty, that section stays hidden.
+  // Add only words a real person sent you (for example through the "Rate Minds in Care" box), and only with their
+  // permission to show them. Never write or reword one yourself. Each entry looks like:
+  // { quote: "Their exact words", who: "How they agreed to be named, e.g. Caregiver, Sugar Land", date: "January 2027" }
+  // Leave who as "" to show the quote with no name.
+  testimonials: [],
+
   // Leadership profiles, added with each person's consent.
   // bio: one or more paragraphs. leads: short list. link: a full LinkedIn address, or "" to hide the button.
   leaders: [
