@@ -385,6 +385,18 @@ footer{padding-bottom:96px}
   .rate-pop{left:12px;bottom:12px}
 }
 @media print{.rate-tab,.rate-pop{display:none!important}}
+/* ---------- not-a-diagnosis notices ---------- */
+.dx{background:var(--navy);color:#fff;border-radius:18px;padding:20px 24px;margin:0 0 22px;max-width:760px;box-shadow:0 0 0 4px var(--lav)}
+.dx p{margin:0 0 .6em;max-width:none}.dx p:last-child{margin-bottom:0}
+.dx a{color:#fff;text-decoration:underline;text-decoration-thickness:2px}
+.dx .dx-h{display:flex;align-items:center;gap:12px;font:600 1.35rem/1.2 var(--head);margin-bottom:.5em}
+.dx .dx-h::before{content:"!";flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--pinkh);color:var(--navy);font:700 1.3rem/1 var(--head)}
+.dx.small{padding:14px 16px;border-radius:14px;margin:0 0 12px;font-size:1rem;box-shadow:none}
+.dx-mini{background:#fff;color:var(--ink);border-left:6px solid var(--deep);border-radius:12px;padding:10px 16px;margin:14px 0 0;max-width:640px;font-size:1rem}
+.dx-mini a{color:var(--deep)}
+.notes-list{margin:0;padding:0;list-style:none}.notes-list li{padding:12px 0;border-bottom:1px solid #b98fc0}
+@media print{.dx{background:none;color:#000;border:3px solid #000;box-shadow:none}.dx a{color:#000}.dx-mini{border:2px solid #000}}
+
 /* caregiver stories */
 .stories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:24px}
 .story{background:#fff;border:2px solid var(--lav);border-radius:28px;padding:26px 28px 20px}
@@ -400,3 +412,5 @@ footer{padding-bottom:96px}
 #st-form .hint{margin:0 0 .4em;color:var(--mute);font-size:1rem}
 #st-form fieldset .err{clear:both}
 @media(max-width:900px){.stories,.helpeds{grid-template-columns:minmax(0,1fr)}}
+/* search buttons in the header show a magnifier so they are easy to spot */
+.tsearch svg,.msearch svg{margin-right:7px;flex:none}

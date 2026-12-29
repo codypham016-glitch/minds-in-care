@@ -12,7 +12,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fredoka:wght@500;600&display=swap">
-<link rel="stylesheet" href="styles.css?v=20261229c">
+<link rel="stylesheet" href="styles.css?v=20261229e">
 </head>
 <body>
 <!-- artwork traced from the logo -->
@@ -23,7 +23,7 @@
 <header class="top">
   <div class="wrap bar">
     <a class="brand" href="#home"><img src="assets/logo.svg" alt="Minds in Care, home" width="104" height="84"></a>
-    <a class="btn small line msearch" href="#find" data-focus-search>Search</a>
+    <a class="btn small line msearch" href="#find" data-focus-search><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5l5 5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>Search</a>
     <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav id="nav" aria-label="Main">
       <a href="#home">Home</a>
@@ -34,7 +34,7 @@
       <div class="drop"><a href="#partnerships">Partnerships</a><button type="button" aria-expanded="false" aria-controls="m-part" aria-label="Show the Partnerships menu"></button><div class="panel" id="m-part"></div></div>
       <div class="drop"><a href="#get-involved">Get Involved</a><button type="button" aria-expanded="false" aria-controls="m-give" aria-label="Show the Get Involved menu"></button><div class="panel" id="m-give"></div></div>
       <div class="drop"><a href="#about">About Us</a><button type="button" aria-expanded="false" aria-controls="m-about" aria-label="Show the About Us menu"></button><div class="panel" id="m-about"></div></div>
-      <a class="btn small" href="#find" data-focus-search>Search</a>
+      <a class="btn small tsearch" href="#find" data-focus-search><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5l5 5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>Search</a>
     </nav>
   </div>
 </header>
@@ -53,6 +53,7 @@
           <label for="home-q">Search conditions, services and support</label>
           <div><input id="home-q" type="search" placeholder="Try “caregiver respite”" autocomplete="off"><button class="btn">Search</button></div>
         </form>
+        <p class="dx-mini noprint" role="note"><b>Minds in Care does not diagnose.</b> Searching for a symptom shows pages to read, not an answer about what someone has. Only a doctor can diagnose a condition. <a href="#not-diagnosed">Not diagnosed yet?</a></p>
         <p class="acts"><a class="btn" href="#finder">Use the guided finder</a><a class="btn line" href="#hub">Explore the Resource Hub</a></p>
         <p class="more"><a href="#partnerships-join">Become a community partner</a></p>
       </div>
@@ -108,7 +109,7 @@
       <div><h2>Common questions</h2><p>Still stuck? <a href="#assistant">Ask the assistant</a> or <a href="#contact">send us a message</a>.</p></div>
       <div class="faq">
         <details><summary>Does it cost anything to use this website?</summary><p>No. Every page, guide and listing is free, and you don’t need an account. Some of the organizations we list charge for their services, and each listing says what we know about cost.</p></details>
-        <details><summary>I don’t know which condition we are dealing with. Where do I start?</summary><p>Start with a doctor, and write down the changes you have noticed and when they began. The <a href="#brain-health">brain health page</a> explains which changes need urgent care. The <a href="#caregivers">caregiver section</a> is useful with or without a diagnosis.</p></details>
+        <details><summary>I don’t know which condition we are dealing with. Where do I start?</summary><p>Start with a doctor, and write down the changes you have noticed and when they began. <a href="#not-diagnosed">Not diagnosed yet?</a> explains how to get checked and what to bring. The <a href="#brain-health">brain health page</a> explains which changes need urgent care. The <a href="#caregivers">caregiver section</a> is useful with or without a diagnosis.</p></details>
         <details><summary>How do I find help near me?</summary><p>Open <a href="#local">local services</a> for Sugar Land, Fort Bend, Harris County and Greater Houston. Elsewhere in Texas, dial 2-1-1 at any time.</p></details>
         <details><summary>Can Minds in Care give medical advice?</summary><p>No. We share general education from established sources. A health professional can answer questions about your own situation.</p></details>
         <details><summary>Do you store what I search for?</summary><p>No. We don’t receive what you type in search, the guided finder or the assistant. If you choose “Search the web” in the assistant, your question goes to Wikipedia.</p></details>
@@ -133,26 +134,55 @@
 
   <div class="band navy">
     <div class="wrap">
-      <h2>Browse support by need</h2>
-      <p class="home-intro">Choose a starting point for the information or help you need.</p>
+      <h2>Where would you like to go?</h2>
+      <p class="home-intro">Every main part of the site, in one place.</p>
       <ul class="quick">
-        <li><a href="#conditions"><i class="ic" data-ic="brain"></i><b>Understanding neurological conditions</b> <span>Plain-language guides to symptoms, daily life and care</span></a></li>
-        <li><a href="#caregivers"><i class="ic" data-ic="care"></i><b>Finding caregiver support</b> <span>Getting started, daily guidance, respite and support groups</span></a></li>
-        <li><a href="#financial"><i class="ic" data-ic="coin"></i><b>Financial assistance</b> <span>Benefits, medical costs, transportation, food and home access</span></a></li>
-        <li><a href="#local"><i class="ic" data-ic="pin"></i><b>Local organizations and services</b> <span>Sugar Land, Fort Bend, Harris County and Greater Houston</span></a></li>
-        <li><a href="#finder"><i class="ic" data-ic="people"></i><b>Family resources</b> <span>Answer three questions and get a short list for your family</span></a></li>
-        <li><a href="#brain-health"><i class="ic" data-ic="bulb"></i><b>Brain health education</b> <span>How the brain works and how to look after it</span></a></li>
+        <li><a href="#conditions"><i class="ic" data-ic="brain"></i><b>Conditions A to Z</b> <span>Plain-language guides to <span data-n="cond"></span> neurological conditions</span></a></li>
+        <li><a href="#not-diagnosed"><i class="ic" data-ic="pulse"></i><b>Not diagnosed yet?</b> <span>How to get checked by a doctor and what to bring</span></a></li>
+        <li><a href="#caregivers"><i class="ic" data-ic="care"></i><b>Help for caregivers</b> <span>Getting started, daily guidance, respite and support groups</span></a></li>
+        <li><a href="#financial"><i class="ic" data-ic="coin"></i><b>Help with costs</b> <span>Benefits, medical bills, rides, food and home access</span></a></li>
+        <li><a href="#local"><i class="ic" data-ic="pin"></i><b>Services near Houston</b> <span>Sugar Land, Fort Bend, Harris County and Greater Houston</span></a></li>
+        <li><a href="#stories"><i class="ic" data-ic="chat"></i><b>Caregiver stories</b> <span>Real experiences, shared with permission</span></a></li>
+        <li><a href="#finder"><i class="ic" data-ic="list"></i><b>Guided finder</b> <span>Answer three questions and get a short list</span></a></li>
+        <li><a href="#brain-health"><i class="ic" data-ic="bulb"></i><b>Brain health</b> <span>How the brain works and when to see a doctor</span></a></li>
+        <li><a href="#find" data-focus-search><i class="ic" data-ic="lens"></i><b>Search everything</b> <span>Every listing, with filters for place and kind of help</span></a></li>
       </ul>
     </div>
   </div>
 </section>
 
+<!-- NOT DIAGNOSED YET -->
+<section data-page="not-diagnosed" data-title="Not diagnosed yet?" hidden>
+  <div class="head lavb"><div class="wrap"><p class="crumb"><a href="#hub">Resource Hub</a></p><h1>Not diagnosed yet?</h1><p class="lead">How to get changes checked by a doctor, and what to write down and bring.</p></div></div>
+  <div class="band tight"><div class="wrap"><div class="dx" role="note"><p class="dx-h"><b>This is not a diagnosis.</b></p><p>Minds in Care can’t tell you what is causing a symptom, and neither can this page. Many common, treatable things can cause changes in memory, movement, mood or feeling. Only a doctor can diagnose a condition, so please talk to one about any new or worsening change.</p><p><b>Call <a href="tel:911">911</a> right away</b> for sudden face drooping, arm weakness, trouble speaking, sudden confusion, sudden vision loss, a sudden severe headache or a first seizure.</p></div></div></div>
+  <div class="band" id="not-diagnosed-start"><div class="wrap split"><div><h2>Start with a primary care doctor</h2></div><div class="prose">
+    <p>A family doctor, or a pediatrician for a child, is usually the first stop. They can look for common causes and, if needed, refer you to a neurologist, a doctor who focuses on the brain, spinal cord and nerves.</p>
+    <p>Some insurance plans need a written referral before a specialist visit. Call the number on the insurance card to ask, or ask the doctor’s office.</p>
+    <p>No regular doctor? In Texas, dial <a href="tel:211">2-1-1</a> to find low-cost clinics near you, or see <a href="#local">services near Houston</a>.</p></div></div></div>
+  <div class="band lilac" id="not-diagnosed-write"><div class="wrap split"><div><h2>Before the visit, write down</h2></div><ul class="notes-list">
+    <li>What changes you have noticed, and when they started</li>
+    <li>How often they happen, how long they last and how strong they are</li>
+    <li>What seems to set them off, and what helps</li>
+    <li>Every medicine, vitamin and supplement, with doses, including ones that didn’t work</li>
+    <li>Allergies, past illnesses and injuries, and family health history</li>
+    <li>The questions you most want answered, most important first</li></ul></div></div>
+  <div class="band" id="not-diagnosed-bring"><div class="wrap split"><div><h2>What to bring</h2></div><div class="prose">
+    <ul><li>Your notes and list of medicines</li><li>Insurance card and photo ID</li><li>A written referral, if your plan needs one</li><li>Results of any tests or scans already done</li></ul>
+    <p>If you can, bring a family member or friend to take notes. Before you leave, ask what happens next, whether any tests are needed and when to come back.</p>
+    <p><a href="#guides">Printable guides</a> have space for notes and questions.</p></div></div></div>
+  <div class="band lilac" id="not-diagnosed-more"><div class="wrap"><h2>While you wait</h2>
+    <ul class="lines"><li><a href="#brain-health-care">When to seek medical care</a></li><li><a href="#caregivers">Caregiver resources</a></li><li><a href="#financial">Help with costs, rides and medicine</a></li><li><a href="#conditions">Conditions A to Z</a>, for background reading</li></ul>
+    <p class="after">This page was written from information published by <a href="https://my.clevelandclinic.org/health/body/22277-neurologist" target="_blank" rel="noopener">Cleveland Clinic<span class="vh"> (opens in a new tab)</span></a> and <a href="https://www.houstonmethodist.org/neurology/patients/prepare-for-your-visit/" target="_blank" rel="noopener">Houston Methodist<span class="vh"> (opens in a new tab)</span></a>. Written December 2026.</p></div></div>
+</section>
+
 <!-- CONDITIONS -->
 <section data-page="conditions" data-title="Conditions" hidden>
   <div class="head lavb"><div class="wrap withart"><div><h1>Neurological conditions, A to Z</h1><p class="lead">Find a condition by name or type. Each page covers signs, daily life, caregiving, questions for the doctor, and who can help.</p>
-    <div class="f azf"><label for="az-q">Type a condition</label><input id="az-q" type="search" placeholder="Try “seizures” or “MS”" autocomplete="off"></div></div><div class="art" data-scene="az"></div></div></div>
+    <div class="f azf"><label for="az-q">Type a condition</label><input id="az-q" type="search" placeholder="Try “seizures” or “MS”" autocomplete="off"></div>
+    <p class="dx-mini noprint" role="note"><b>Minds in Care does not diagnose.</b> Searching for a symptom shows pages to read, not an answer about what someone has. Only a doctor can diagnose a condition. <a href="#not-diagnosed">Not diagnosed yet?</a></p></div><div class="art" data-scene="az"></div></div></div>
   <div class="band"><div class="wrap">
     <div class="chips" id="az-g" role="group" aria-label="Filter by type"></div>
+    <div id="az-dx"></div>
     <p class="count gap" id="az-n" role="status"></p>
     <div class="az" id="az"></div>
     <p class="after">Can’t find a condition? Read about it at <a href="https://www.ninds.nih.gov/health-information/disorders" target="_blank" rel="noopener">the National Institute of Neurological Disorders and Stroke<span class="vh"> (opens in a new tab)</span></a>, or <a href="#suggest">ask us to add it</a>.</p>
@@ -194,7 +224,8 @@
 <!-- DIRECTORY -->
 <section data-page="find" data-title="Find resources" hidden>
   <div class="head lavb slim"><div class="wrap"><h1>Find resources</h1>
-    <form class="search" id="q-form" role="search"><label for="q">Search conditions, services and support</label><div><input id="q" type="search" placeholder="Try “respite care near Houston”" autocomplete="off" enterkeyhint="search"><button class="btn">Search</button></div></form></div></div>
+    <form class="search" id="q-form" role="search"><label for="q">Search conditions, services and support</label><div><input id="q" type="search" placeholder="Try “respite care near Houston”" autocomplete="off" enterkeyhint="search"><button class="btn">Search</button></div></form>
+    <p class="dx-mini noprint" role="note"><b>Minds in Care does not diagnose.</b> Searching for a symptom shows pages to read, not an answer about what someone has. Only a doctor can diagnose a condition. <a href="#not-diagnosed">Not diagnosed yet?</a></p></div></div>
   <div class="band tight"><div class="wrap dir">
     <details class="fbox" id="fbox"><summary><span id="f-n">Filters</span></summary><form class="filters" id="filters" aria-label="Filter resources">
       <div class="f"><label for="f-c">Condition</label><select id="f-c"></select></div>
@@ -295,7 +326,7 @@
       <div><dt>“Nothing can be done after a diagnosis.”</dt><dd>Support, planning, therapy and medical care can improve daily life, even when there is no cure.</dd></div>
     </dl>
   </div></div>
-  <div class="band pinkb"><div class="wrap split"><div><h2>When to seek medical care</h2></div><div>
+  <div class="band pinkb" id="brain-health-care"><div class="wrap split"><div><h2>When to seek medical care</h2></div><div>
     <p><b>Call 911 right away</b> for sudden face drooping, arm weakness, trouble speaking, sudden confusion, sudden vision loss, a sudden severe headache or a first seizure.</p>
     <p><b>Make an appointment</b> for memory, movement, balance, mood or speech changes that last or get worse. Early evaluation can find treatable causes and gives families more time to plan.</p></div></div></div>
   <div class="band lilac"><div class="wrap"><h2>Words you may hear</h2><p class="sub">Plain meanings for terms that come up at appointments.</p><div class="f azf"><label for="term-q">Look up a word</label><input id="term-q" type="search" placeholder="Try “respite” or “MRI”" autocomplete="off"></div><dl class="terms" id="terms"></dl></div></div>
@@ -444,7 +475,7 @@
 
 <!-- CAREGIVER STORIES -->
 <section data-page="stories" data-title="Caregiver stories" id="stories" hidden>
-  <div class="head pinkh"><div class="wrap withart"><div><p class="crumb"><a href="#initiatives">Our initiatives</a></p><h1>Caregiver stories</h1><p class="lead">Real experiences from people who care for someone with a neurological condition, shared in their own words and with their permission.</p><p class="acts"><a class="btn" href="#stories-share">Share your story</a></p></div><div class="art" data-scene="gather"></div></div></div>
+  <div class="head pinkh"><div class="wrap withart"><div><p class="crumb"><a href="#initiatives">Our initiatives</a></p><h1>Caregiver stories</h1><p class="lead">Real experiences from people who care for someone with a neurological condition, shared in their own words and with their permission.</p><p class="acts" id="st-share-btn" hidden><a class="btn" href="#stories-share">Share your story</a></p></div><div class="art" data-scene="gather"></div></div></div>
   <div class="band" id="stories-read"><div class="wrap"><h2>In their own words</h2><p class="sub">Someone at Minds in Care reads every story before it appears here. Writers choose to sign with a first name or stay anonymous. <span id="st-n"></span></p><div id="st-list"></div></div></div>
   <div class="band lilac" id="stories-helped" hidden><div class="wrap"><h2>How Minds in Care helped</h2><p class="sub">Some writers also told us how this website helped them. We share that part only when they offered it.</p><div class="helpeds" id="st-helped"></div></div></div>
   <div class="band" id="stories-share"><div class="wrap formwrap"><div><h2>Share your story</h2><p>Caring for someone is hard to explain to people who haven’t done it. Your story can help another caregiver feel less alone.</p><ul class="dots"><li>Write as much or as little as you like.</li><li>Sign with your first name, or stay anonymous.</li><li>Leave out full names and anything that could identify the person you care for.</li><li>We read every story first and publish only what you agreed to.</li><li>To take a story down later, ask us through the <a href="#contact">contact form</a> and include its title or first line.</li></ul><p class="callout"><b>If you are struggling right now,</b> call or text <a href="tel:988">988</a> any time to reach the 988 Suicide &amp; Crisis Lifeline. In an emergency, call <a href="tel:911">911</a>. Stories are not read right away, so please don’t use this form to ask for urgent help.</p></div><div id="st-form-wrap"><form id="st-form" novalidate></form></div></div></div>
@@ -594,7 +625,7 @@
 <footer>
   <div class="wrap foot">
     <div><img src="assets/logo-light.svg" alt="Minds in Care" width="190" height="154" loading="lazy"><p>Educate. Support. Empower.</p></div>
-    <nav aria-label="Resource Hub"><h2>Resource Hub</h2><a href="#find">Find resources</a><a href="#finder">Guided finder</a><a href="#conditions">Conditions</a><a href="#caregivers">Caregiver resources</a><a href="#financial">Financial assistance</a><a href="#local">Local services</a><a href="#guides">Printable guides</a><a href="#supplies">Care supplies</a><a href="#offers">Discounts and offers</a></nav>
+    <nav aria-label="Resource Hub"><h2>Resource Hub</h2><a href="#find">Find resources</a><a href="#finder">Guided finder</a><a href="#conditions">Conditions</a><a href="#not-diagnosed">Not diagnosed yet?</a><a href="#caregivers">Caregiver resources</a><a href="#financial">Financial assistance</a><a href="#local">Local services</a><a href="#guides">Printable guides</a><a href="#supplies">Care supplies</a><a href="#offers">Discounts and offers</a></nav>
     <nav aria-label="Organization"><h2>Minds in Care</h2><a href="#about">About us</a><a href="#initiatives">Our initiatives</a><a href="#stories">Caregiver stories</a><a href="#partnerships">Partnerships</a><a href="#get-involved">Get involved</a><a href="#contact">Contact</a><a href="#business">For businesses</a><a href="#network">Resource Network</a><a href="#accessibility">Accessibility and privacy</a><a href="#rate">Rate this website</a><a href="site-map.html">All pages</a></nav>
     <div class="urgent"><h2>Need help now?</h2><p><b>9-1-1</b> for a medical emergency</p><p><b>9-8-8</b> call or text for emotional crisis support</p><p><b>2-1-1</b> for local services in Texas</p><a class="btn line light small" href="#assistant">Ask the assistant</a></div>
   </div>
@@ -627,16 +658,16 @@
 </section>
 <noscript><p class="callout">This page needs JavaScript. You can read everything without it on our <a href="site-map.html">simple pages</a>, including <a href="conditions/">conditions</a>, <a href="resources.html">resources</a> and <a href="about.html">about us</a>. For local help in Texas, dial 2-1-1. The Alzheimer’s Association helpline is 800-272-3900.</p></noscript>
 
-<script src="data/config.js?v=20261229c"></script>
-<script src="data/resources.js?v=20261229c"></script>
-<script src="data/conditions.js?v=20261229c"></script>
-<script src="data/conditions-more.js?v=20261229c"></script>
-<script src="data/benefits.js?v=20261229c"></script>
-<script src="assets/qrcode.js?v=20261229c"></script>
-<script src="visuals.js?v=20261229c"></script>
-<script src="benefits.js?v=20261229c"></script>
-<script src="stories.js?v=20261229c"></script>
-<script src="app.js?v=20261229c"></script>
-<script src="feedback.js?v=20261229c"></script>
+<script src="data/config.js?v=20261229e"></script>
+<script src="data/resources.js?v=20261229e"></script>
+<script src="data/conditions.js?v=20261229e"></script>
+<script src="data/conditions-more.js?v=20261229e"></script>
+<script src="data/benefits.js?v=20261229e"></script>
+<script src="assets/qrcode.js?v=20261229e"></script>
+<script src="visuals.js?v=20261229e"></script>
+<script src="benefits.js?v=20261229e"></script>
+<script src="stories.js?v=20261229e"></script>
+<script src="app.js?v=20261229e"></script>
+<script src="feedback.js?v=20261229e"></script>
 </body>
 </html>
