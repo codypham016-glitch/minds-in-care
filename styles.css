@@ -339,3 +339,29 @@ footer{padding-bottom:96px}
 [data-page="home"] .home-intro{color:#dfe2f5;margin:0}
 [data-page="home"] .home-intro+.quick{margin-top:18px}
 @media(max-width:680px){[data-page="home"] .hero-art{max-width:260px;justify-self:center}}
+
+/* ---------- feedback: listing "Was this helpful?", the rating box and visitor quotes ---------- */
+.helpful{display:inline-flex;flex-wrap:wrap;align-items:center;gap:0 14px;color:var(--mute)}
+.helpful .link[aria-pressed=true]{font-weight:700;text-decoration-thickness:3px;text-decoration-color:var(--vio)}
+.helpful.done{font-weight:700;color:var(--deep)}
+.hfb{grid-column:1/-1;background:var(--lilac);border-radius:20px;padding:20px 22px;max-width:640px}
+.hfb p{margin:0 0 10px}.hfb label{display:block;font-weight:700}.hfb textarea{min-height:96px;margin-block:6px 8px}
+.hfb .acts{margin-top:6px}.hfb .sent{padding:0;margin:0}
+.rate{background:var(--lilac);border-top:2px solid var(--lav);padding-block:clamp(28px,4vw,48px)}
+.rate-in{display:grid;gap:12px;max-width:760px}
+.rate fieldset{padding:0;background:none;border-radius:0}
+.rate legend{font-size:1.25rem;margin-bottom:.2em}
+.rate .sub{margin:0 0 6px}
+.rate label[for=rate-c]{display:block;font-weight:700}
+.rate textarea{min-height:110px;margin-block:6px 8px}
+.stars{display:flex;gap:4px}
+.stars label{display:grid;place-items:center;width:48px;height:48px;border-radius:12px;cursor:pointer;color:#8d85b5}
+.stars svg{fill:#fff;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
+.stars label.on{color:var(--deep)}.stars label.on svg{fill:var(--vio);stroke:var(--deep)}
+.stars input:focus-visible+label{outline:3px solid var(--navy);outline-offset:2px}
+#rate-out .sent{margin:0}
+.voices{list-style:none;padding:0;margin:24px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px}
+.voices li{background:var(--lilac);border-radius:20px;padding:22px 24px}
+.voices blockquote{margin:0}.voices blockquote p{font-size:1.12rem;margin:0}
+.voices .who{margin:12px 0 0;color:var(--mute);font-weight:700}
+@media(forced-colors:active){.stars label.on svg{fill:CanvasText}}

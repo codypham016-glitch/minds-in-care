@@ -121,3 +121,18 @@ Animations stay still for visitors whose device asks for reduced motion. Anyone 
 ## After changing a file
 
 In `index.html`, change the number after `?v=` (search for `?v=`) so visitors get the new version straight away.
+
+## Feedback and visitor quotes
+
+`feedback.js` adds three things. Nothing a visitor sends is ever posted on the site.
+
+- **Was this helpful?** Every Resource Hub listing has Yes and No buttons. Choosing one opens a short optional comment box,
+  and nothing is sent until the visitor presses Send. The message arrives through `formEndpoint` with the line
+  `form: Listing feedback`, plus the listing's name, `helpful: Yes` or `No`, and any comment.
+- **Rate Minds in Care.** A 1 to 5 star box sits above the footer on every page (the footer link "Rate this website" jumps to it).
+  It arrives as `form: Website rating` with `stars: 4 of 5` and any comment.
+- **What visitors say.** A home page section that stays hidden until you add a quote to `testimonials` in `data/config.js`.
+  Add only words a real person sent you, with their permission to show them, and never write or reword one yourself.
+
+Both kinds of feedback use the same Formspree form as the other forms, so they count toward its monthly message limit.
+In Formspree you can filter or sort submissions by the `form` line.

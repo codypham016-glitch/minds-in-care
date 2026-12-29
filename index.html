@@ -12,7 +12,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fredoka:wght@500;600&display=swap">
-<link rel="stylesheet" href="styles.css?v=20261224e">
+<link rel="stylesheet" href="styles.css?v=20261229a">
 </head>
 <body>
 <!-- artwork traced from the logo -->
@@ -168,6 +168,8 @@
       </div>
     </div>
   </div>
+
+  <div class="band" id="home-voices" hidden><div class="wrap"><h2>What visitors say</h2><p class="sub">Shared with Minds in Care and shown with permission.</p><ul class="voices" id="voices"></ul></div></div>
 
   <div class="band pinkb">
     <div class="wrap split">
@@ -595,18 +597,35 @@
 <section data-page="accessibility" data-title="Accessibility and privacy" hidden>
   <div class="head lavb"><div class="wrap"><h1>Accessibility and privacy</h1></div></div>
   <div class="band"><div class="wrap split"><div><h2>Accessibility</h2></div><div class="prose"><p>This site is built to work with keyboards, screen readers and browser zoom. Body text is set in Atkinson Hyperlegible, a typeface designed by the Braille Institute for readers with low vision.</p><p>If something is hard to use, <a href="#contact">please tell us</a> which page and what happened.</p></div></div></div>
-  <div class="band lilac"><div class="wrap split"><div><h2>Privacy</h2></div><div class="prose"><p>The guided finder, search and assistant do not ask for names, diagnoses or medical histories, and what you type or choose is not sent to us. Saved resources and checklist ticks are kept only in your own browser. The assistant is an automated helper that searches this website. If you choose “Search the web”, it sends that question, and later ones this site can’t answer, to Wikipedia until you leave or reload the page. Wikipedia’s own privacy policy then applies. It is not a person.</p><p>If you send a form, it reaches us through an outside form delivery service, and we receive what you type in it. Please leave out private health information. Fonts are loaded from Google Fonts, and links to other organizations follow their own privacy policies.</p></div></div></div>
+  <div class="band lilac"><div class="wrap split"><div><h2>Privacy</h2></div><div class="prose"><p>The guided finder, search and assistant do not ask for names, diagnoses or medical histories, and what you type or choose is not sent to us. Saved resources and checklist ticks are kept only in your own browser. The assistant is an automated helper that searches this website. If you choose “Search the web”, it sends that question, and later ones this site can’t answer, to Wikipedia until you leave or reload the page. Wikipedia’s own privacy policy then applies. It is not a person.</p><p>If you send a form, it reaches us through an outside form delivery service, and we receive what you type in it. Listing feedback and website ratings travel the same way, only when you press Send, and are never posted on this site. Please leave out private health information. Fonts are loaded from Google Fonts, and links to other organizations follow their own privacy policies.</p></div></div></div>
   <div class="band"><div class="wrap split"><div><h2>Businesses, offers and products</h2></div><div class="prose"><p>We do not sell visitor information or share health information with businesses. We do not collect diagnoses or medical histories for marketing. Looking at an offer or the Benefits Card does not tell us who you are. If you follow a link, that business’s own privacy policy applies.</p><p>Affiliate links and sponsored items are labeled where they appear. Payment does not change the order of offers or products, or what the Resource Hub includes.</p><p>When a business fills in the partnership form, we use the details to review and answer the request. An offer is published only after someone at Minds in Care has reviewed and approved it.</p></div></div></div>
   <div class="band lilac"><div class="wrap split"><div><h2>Medical information</h2></div><div class="prose"><p>Content on this site is for general education. It is not medical advice, diagnosis or treatment, and Minds in Care does not provide clinical guidance. Always speak with a qualified health professional about your situation.</p></div></div></div>
 </section>
 <div class="onward noprint" id="next"></div>
+<section class="rate noprint" id="rate" aria-labelledby="rate-h">
+  <form class="wrap rate-in" id="rate-f" novalidate>
+    <fieldset aria-describedby="rate-s"><legend id="rate-h">How is this website working for you?</legend>
+      <p class="sub" id="rate-s">Rate Minds in Care from 1 to 5 stars. Your rating goes only to our team and is never posted.</p>
+      <div class="stars"><input type="radio" class="vh" name="stars" id="rate-1" value="1"><label for="rate-1"><svg viewBox="0 0 24 24" width="36" height="36" aria-hidden="true" focusable="false"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9z"/></svg><span class="vh">1 star, poor</span></label><input type="radio" class="vh" name="stars" id="rate-2" value="2"><label for="rate-2"><svg viewBox="0 0 24 24" width="36" height="36" aria-hidden="true" focusable="false"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9z"/></svg><span class="vh">2 stars</span></label><input type="radio" class="vh" name="stars" id="rate-3" value="3"><label for="rate-3"><svg viewBox="0 0 24 24" width="36" height="36" aria-hidden="true" focusable="false"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9z"/></svg><span class="vh">3 stars</span></label><input type="radio" class="vh" name="stars" id="rate-4" value="4"><label for="rate-4"><svg viewBox="0 0 24 24" width="36" height="36" aria-hidden="true" focusable="false"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9z"/></svg><span class="vh">4 stars</span></label><input type="radio" class="vh" name="stars" id="rate-5" value="5"><label for="rate-5"><svg viewBox="0 0 24 24" width="36" height="36" aria-hidden="true" focusable="false"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9z"/></svg><span class="vh">5 stars, excellent</span></label></div>
+      <p class="note" id="rate-done" hidden>You rated this site before on this device. You are welcome to rate it again.</p>
+    </fieldset>
+    <div id="rate-more" hidden>
+      <label for="rate-c">Anything we should fix or add? (optional)</label>
+      <textarea id="rate-c" name="comment" maxlength="1000" aria-describedby="rate-n"></textarea>
+      <p class="note" id="rate-n">Please leave out names, health details and anything else private.</p>
+      <div hidden><input name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true"></div>
+      <button class="btn">Send rating</button>
+    </div>
+    <div id="rate-out" role="status"></div>
+  </form>
+</section>
 </main>
 
 <footer>
   <div class="wrap foot">
     <div><img src="assets/logo-light.svg" alt="Minds in Care" width="190" height="154" loading="lazy"><p>Educate. Support. Empower.</p></div>
     <nav aria-label="Resource Hub"><h2>Resource Hub</h2><a href="#find">Find resources</a><a href="#finder">Guided finder</a><a href="#conditions">Conditions</a><a href="#caregivers">Caregiver resources</a><a href="#financial">Financial assistance</a><a href="#local">Local services</a><a href="#guides">Printable guides</a><a href="#supplies">Care supplies</a><a href="#offers">Discounts and offers</a></nav>
-    <nav aria-label="Organization"><h2>Minds in Care</h2><a href="#about">About us</a><a href="#initiatives">Our initiatives</a><a href="#partnerships">Partnerships</a><a href="#get-involved">Get involved</a><a href="#contact">Contact</a><a href="#business">For businesses</a><a href="#network">Resource Network</a><a href="#accessibility">Accessibility and privacy</a><a href="site-map.html">All pages</a></nav>
+    <nav aria-label="Organization"><h2>Minds in Care</h2><a href="#about">About us</a><a href="#initiatives">Our initiatives</a><a href="#partnerships">Partnerships</a><a href="#get-involved">Get involved</a><a href="#contact">Contact</a><a href="#business">For businesses</a><a href="#network">Resource Network</a><a href="#accessibility">Accessibility and privacy</a><a href="#rate">Rate this website</a><a href="site-map.html">All pages</a></nav>
     <div class="urgent"><h2>Need help now?</h2><p><b>9-1-1</b> for a medical emergency</p><p><b>9-8-8</b> call or text for emotional crisis support</p><p><b>2-1-1</b> for local services in Texas</p><a class="btn line light small" href="#assistant">Ask the assistant</a></div>
   </div>
   <p class="wrap fine">Minds in Care shares educational information, not medical advice. Listings are independent resources and do not imply partnership or endorsement. Affiliate links and sponsored items are always labeled. <button type="button" class="link" id="motion">Pause animations</button></p>
@@ -619,14 +638,15 @@
 </section>
 <noscript><p class="callout">This page needs JavaScript. You can read everything without it on our <a href="site-map.html">simple pages</a>, including <a href="conditions/">conditions</a>, <a href="resources.html">resources</a> and <a href="about.html">about us</a>. For local help in Texas, dial 2-1-1. The Alzheimer’s Association helpline is 800-272-3900.</p></noscript>
 
-<script src="data/config.js?v=20261224c"></script>
-<script src="data/resources.js?v=20261224c"></script>
-<script src="data/conditions.js?v=20261224c"></script>
-<script src="data/conditions-more.js?v=20261224c"></script>
-<script src="data/benefits.js?v=20261224c"></script>
-<script src="assets/qrcode.js?v=20261224c"></script>
-<script src="visuals.js?v=20261224c"></script>
-<script src="benefits.js?v=20261224c"></script>
-<script src="app.js?v=20261224c"></script>
+<script src="data/config.js?v=20261229a"></script>
+<script src="data/resources.js?v=20261229a"></script>
+<script src="data/conditions.js?v=20261229a"></script>
+<script src="data/conditions-more.js?v=20261229a"></script>
+<script src="data/benefits.js?v=20261229a"></script>
+<script src="assets/qrcode.js?v=20261229a"></script>
+<script src="visuals.js?v=20261229a"></script>
+<script src="benefits.js?v=20261229a"></script>
+<script src="app.js?v=20261229a"></script>
+<script src="feedback.js?v=20261229a"></script>
 </body>
 </html>
