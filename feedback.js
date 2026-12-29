@@ -52,10 +52,15 @@ document.addEventListener("click",async e=>{
   }
 });
 
-/* ---------- Rate Minds in Care, on every page ---------- */
-const f=$("#rate-f");
-if(f){
-  const stars=$$("#rate-f [name=stars]"),more=$("#rate-more"),out=$("#rate-out");
+/* ---------- Rate Minds in Care: the box above the footer and the small "Rate this site" button ---------- */
+const tab=$("#rate-open"),pop=$("#rate-pop"),box=$("#rate");
+const LATER=30*864e5; /* "Not now" hides the button for 30 days */
+let boxSeen=false,opener=null;
+const tabOK=()=>!store.get("mic-site-rated",false)&&Date.now()-store.get("mic-rate-later",0)>LATER;
+const showTab=()=>{if(tab)tab.hidden=!tabOK()||boxSeen||!pop.hidden};
+function closePop(back=true){if(!pop||pop.hidden)return;pop.hidden=true;tab.setAttribute("aria-expanded","false");showTab();if(back)(tab.hidden?opener||box:tab).focus({preventScroll:true})}
+function rating(f){
+  const stars=[...f.querySelectorAll("[name=stars]")],more=f.querySelector(".rate-more"),out=f.querySelector(".rate-out");
   const paint=n=>stars.forEach(s=>s.nextElementSibling.classList.toggle("on",+s.value<=n));
   const picked=()=>+(stars.find(s=>s.checked)?.value||0);
   stars.forEach(s=>{
@@ -63,16 +68,29 @@ if(f){
     s.nextElementSibling.addEventListener("pointerenter",()=>paint(+s.value));
     s.nextElementSibling.addEventListener("pointerleave",()=>paint(picked()));
   });
-  if(store.get("mic-site-rated",false))$("#rate-done").hidden=false;
-  f.addEventListener("submit",async e=>{e.preventDefault();const n=picked(),go=f.querySelector(".btn");
+  f.addEventListener("submit",async e=>{e.preventDefault();const n=picked(),go=more.querySelector(".btn");
     if(!n){out.innerHTML=`<p class="err">Please choose from 1 to 5 stars.</p>`;stars[0].focus();return}
     if(f.querySelector("[name=_gotcha]").value)return;
     go.disabled=true;
-    try{await send("Website rating",{stars:`${n} of 5`,comment:$("#rate-c").value.trim()});
+    try{await send("Website rating",{stars:`${n} of 5`,comment:f.querySelector("textarea").value.trim(),where:f.id==="rp-f"?"Rate this site button":"Box above the footer"});
       store.set("mic-site-rated",true);f.reset();paint(0);more.hidden=true;
-      out.innerHTML=`<p class="sent"><b>Thank you. Your rating was sent.</b></p>`}
+      out.innerHTML=`<p class="sent"><b>Thank you. Your rating was sent.</b></p>`;
+      if(f.id==="rp-f")f.querySelector(".rp-later").hidden=true}
     catch(m){out.innerHTML=`<p class="err">${esc(m)}</p>`}
     go.disabled=false});
+}
+$$(".rate-form").forEach(rating);
+if(store.get("mic-site-rated",false)&&$("#rate-done"))$("#rate-done").hidden=false;
+if(tab&&pop){
+  /* the button steps aside while the box above the footer is on screen, so the two never show together */
+  if(box&&"IntersectionObserver" in window)new IntersectionObserver(([e])=>{boxSeen=e.isIntersecting;if(boxSeen)closePop(false);showTab()}).observe(box);
+  showTab();
+  tab.addEventListener("click",()=>{if(!pop.hidden)return closePop();if($("#chat")&&!$("#chat").hidden)$("#chat-x").click();opener=document.activeElement;pop.hidden=false;tab.setAttribute("aria-expanded","true");tab.hidden=true;pop.querySelector("[name=stars]").focus()});
+  $("#rate-x").addEventListener("click",()=>closePop());
+  $("#rate-later").addEventListener("click",()=>{store.set("mic-rate-later",Date.now());closePop(false);tab.hidden=true;(opener&&opener.isConnected?opener:$("#main")).focus({preventScroll:true})});
+  pop.addEventListener("keydown",e=>{if(e.key==="Escape"){e.stopPropagation();closePop()}});
+  /* keep the two out of each other's way: opening the assistant closes this panel */
+  $("#chat-open")?.addEventListener("click",()=>closePop(false));
 }
 
 /* ---------- visitor quotes on the home page, only those added to data/config.js ---------- */

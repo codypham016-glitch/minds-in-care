@@ -131,6 +131,9 @@ In `index.html`, change the number after `?v=` (search for `?v=`) so visitors ge
   `form: Listing feedback`, plus the listing's name, `helpful: Yes` or `No`, and any comment.
 - **Rate Minds in Care.** A 1 to 5 star box sits above the footer on every page (the footer link "Rate this website" jumps to it).
   It arrives as `form: Website rating` with `stars: 4 of 5` and any comment.
+  A small "Rate this site" button in the bottom left corner opens the same rating in a panel. It steps aside while the
+  box above the footer is on screen, disappears once someone has rated, and "Not now" hides it for 30 days on that device.
+  Each rating says which one it came from (`where`).
 - **What visitors say.** A home page section that stays hidden until you add a quote to `testimonials` in `data/config.js`.
   Add only words a real person sent you, with their permission to show them, and never write or reword one yourself.
 
