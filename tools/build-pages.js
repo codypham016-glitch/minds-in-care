@@ -28,14 +28,13 @@ return `<!DOCTYPE html>
 </head>
 <body class="plain">
 <a class="skip" href="#main">Skip to main content</a>
-<div class="quickbar"><div class="wrap"><p><b>Help now</b> <a href="tel:911">9-1-1<span class="x">emergency</span></a> <a href="tel:988">9-8-8<span class="x">crisis support</span></a> <a href="tel:211">2-1-1<span class="x">Texas services</span></a></p></div></div>
 <header class="phead"><div class="wrap"><a class="brand" href="${up||"./"}"><img src="${up}assets/logo.svg" alt="Minds in Care, home" width="104" height="84"></a>
 <nav aria-label="Main"><a href="${up}conditions/">Conditions</a><a href="${up}resources.html">Resources</a><a href="${up}caregivers.html">Caregivers</a><a href="${up}benefits.html">Benefits</a><a href="${up}about.html">About us</a><a href="${up}site-map.html">All pages</a></nav>
 <a class="btn small" href="${up||"./"}${live}">Open the full website</a></div></header>
 <main id="main">
 ${body}
 </main>
-<footer><div class="wrap pfoot"><p><b>Minds in Care.</b> Educate. Support. Empower.</p><p>Minds in Care shares educational information, not medical advice. Listings are independent resources and do not imply partnership or endorsement. Affiliate links and sponsored items are always labeled.</p><p><a href="${up||"./"}">Home</a> <a href="${up}site-map.html">All pages</a> <a href="${up}contact.html">Contact</a></p></div></footer>
+<footer><div class="wrap pfoot"><p><b>Minds in Care.</b> Educate. Support. Empower.</p><p>Minds in Care shares educational information, not medical advice. Listings are independent resources and do not imply partnership or endorsement. Affiliate links and sponsored items are always labeled.</p><p><a href="${up||"./"}">Home</a> <a href="${up}site-map.html">All pages</a> <a href="${up}contact.html">Contact</a> <a href="${up||"./"}#rate">Rate this website</a></p></div></footer>
 </body>
 </html>
 `}
